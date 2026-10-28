@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 /artifacts/
-/models/
+/models/*
+!/models/download_model.sh
 /data/
 /results/
