@@ -9,6 +9,9 @@ research assistance, reviews, and debugging guidance.
   models, dependencies, build files, or experiment configuration without an
   explicit exception for the specific task. Do not install dependencies under
   the default policy.
+- Requests for explanations, examples, comments, docstrings, or conventions
+  default to guidance and snippets for contributors to apply themselves. Modify
+  repository files only when explicitly asked to edit them.
 - Read-only inspection and diagnostics are allowed. Documentation edits require
   a request.
 - Do not stage, commit, publish, or delegate to other agents unless requested.

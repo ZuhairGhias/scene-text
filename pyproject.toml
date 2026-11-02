@@ -7,6 +7,7 @@ dependencies = [
     "iree-base-compiler[onnx]==3.11.0",
     "iree-base-runtime==3.11.0",
     "numpy",
+    "opencv-python==4.12.0.88",
     "torch==2.8.0",
     "torchvision==0.23.0",
 ]
