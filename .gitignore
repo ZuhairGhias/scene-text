@@ -8,5 +8,6 @@ __pycache__/
 /artifacts/
 /models/*
 !/models/download_model.sh
-/data/
+/data/*
+!/data/download_icdar2015.sh
 /results/
