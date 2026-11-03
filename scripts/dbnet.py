@@ -3,38 +3,132 @@
 Reference architecture and inference behavior:
 - MMOCR v1.0.1: configs/textdet/dbnet/_base_dbnet_resnet18_fpnc.py
 - MMDetection v3.1.0: mmdet/models/backbones/resnet.py
+- MMOCR v1.0.1: mmocr/models/textdet/necks/fpn_cat.py
 
 Local adaptation: use TorchVision's ResNet-18 backbone and expose its four
 stage outputs. Numerical agreement with the official implementation must
 be checked separately.
 """
 
+import torch
 from torch import nn
 from torchvision.models import resnet18
+import torch.nn.functional as F
+
+class ConvOnly(nn.Module):
+    """Match the convolution-only modules used by MMOCR's FPNC neck."""
+
+    def __init__(self, in_channels, out_channels, kernel_size):
+        """Construct a convolution without normalization or activation.
+
+        Args:
+            in_channels: Number of input feature channels.
+            out_channels: Number of output feature channels.
+            kernel_size: Odd filter size: 1 for projection, 3 for smoothing.
+        """
+        super().__init__()
+
+        # Keep the 'conv' name to match checkpoint keys ending in .conv.weight.
+        self.conv = nn.Conv2d(
+            in_channels,
+            out_channels,
+            kernel_size,
+            padding=kernel_size // 2,
+            bias=False,
+        )
+
+    def forward(self, x):
+        """Apply the convolution.
+
+        Args:
+            x: Tensor shaped (batch, in_channels, height, width).
+
+        Returns:
+            Tensor shaped (batch, out_channels, height, width).
+        """
+        return self.conv(x)
+
+
+class FPNC(nn.Module):
+    """Combine backbone features using MMOCR's FPNC architecture."""
+
+    def __init__(self):
+        """Construct lateral projections and smoothing convolutions."""
+        super().__init__()
+
+        # Equal channel counts allow features to be added during fusion.
+        self.lateral_convs = nn.ModuleList(
+            ConvOnly(channels, 256, 1)
+            for channels in (64, 128, 256, 512)
+        )
+        # Each fused level contributes 64 channels to the final concatenation.
+        self.smooth_convs = nn.ModuleList(
+            ConvOnly(256, 64, 3)
+            for _ in range(4)
+        )
+
+    def forward(self, inputs):
+        """Project and fuse features from coarse to fine resolutions.
+
+        Args:
+            inputs: Four backbone tensors, ordered from finest to
+                coarsest resolution, with 64/128/256/512 channels.
+
+        Returns:
+            Tensor shaped (batch, 256, height, width), using the
+            spatial resolution of the finest backbone feature map.
+        """
+        laterals = [
+            layer(feature)
+            for layer, feature in zip(self.lateral_convs, inputs)
+        ]
+
+        # Each finer map receives the accumulated coarser features.
+        for index in range(len(laterals) - 1, 0, -1):
+            laterals[index - 1] = laterals[index - 1] + F.interpolate(
+                laterals[index],
+                size=laterals[index - 1].shape[2:],
+                mode="nearest",
+            )
+
+        outputs = [
+            layer(feature)
+            for layer, feature in zip(self.smooth_convs, laterals)
+        ]
+
+        # Align spatial sizes before joining the four 64-channel maps.
+        target_size = outputs[0].shape[2:]
+        outputs = [
+            F.interpolate(feature, size=target_size, mode="nearest")
+            for feature in outputs
+        ]
+        return torch.cat(outputs, dim=1)
 
 
 class DBNet(nn.Module):
     """Inference adapter for the pretrained DBNet architecture."""
 
     def __init__(self):
-        """Construct the backbone without loading weights."""
+        """Construct the backbone and neck without loading weights."""
         super().__init__()
 
         # The DBNet checkpoint will supply weights, not TorchVision's ImageNet model.
         self.backbone = resnet18(weights=None)
+        self.neck = FPNC()
 
         # Detection needs spatial features rather than a classification vector.
         del self.backbone.avgpool
         del self.backbone.fc
 
     def forward(self, x):
-        """Extract features at four spatial resolutions.
+        """Extract and fuse backbone features.
 
         Args:
             x: Input tensor with shape (batch, 3, height, width).
 
         Returns:
-            List of feature maps from ResNet stages 1 through 4.
+            Tensor with 256 channels at one-quarter input resolution
+            for inputs whose dimensions are divisible by 32.
         """
         net = self.backbone
         x = net.maxpool(net.relu(net.bn1(net.conv1(x))))
@@ -44,4 +138,5 @@ class DBNet(nn.Module):
             x = layer(x)
             features.append(x)
 
-        return features
+        return self.neck(features)
+
