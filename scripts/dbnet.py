@@ -172,3 +172,46 @@ class DBNet(nn.Module):
 
         return self.det_head(self.neck(features))
 
+
+def read_checkpoint(path):
+    """Read the official checkpoint verified by our downloader.
+
+    Args:
+        path: Path to the verified MMOCR checkpoint.
+
+    Returns:
+        Dictionary mapping parameter and buffer names to CPU tensors.
+    """
+    # MMEngine metadata requires weights_only=False.
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    return checkpoint["state_dict"]
+
+def load_model(path):
+    """Load pretrained DBNet weights for CPU inference.
+
+    Args:
+        path: Path to the official checkpoint verified by our downloader.
+
+    Returns:
+        Pretrained DBNet model in evaluation mode.
+
+    Raises:
+        RuntimeError: If inference weights do not match the model.
+    """
+    state = read_checkpoint(path)
+
+    # Our preprocessing module already applies these constants.
+    state.pop("data_preprocessor.mean")
+    state.pop("data_preprocessor.std")
+
+    # The threshold branch is only used during training.
+    inference_state = {
+        name: value
+        for name, value in state.items()
+        if not name.startswith("det_head.threshold.")
+    }
+
+    model = DBNet()
+    model.load_state_dict(inference_state, strict=True)
+    model.eval()
+    return model
