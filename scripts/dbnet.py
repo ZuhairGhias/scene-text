@@ -4,6 +4,7 @@ Reference architecture and inference behavior:
 - MMOCR v1.0.1: configs/textdet/dbnet/_base_dbnet_resnet18_fpnc.py
 - MMDetection v3.1.0: mmdet/models/backbones/resnet.py
 - MMOCR v1.0.1: mmocr/models/textdet/necks/fpn_cat.py
+- MMOCR v1.0.1: mmocr/models/textdet/heads/db_head.py
 
 Local adaptation: use TorchVision's ResNet-18 backbone and expose its four
 stage outputs. Numerical agreement with the official implementation must
@@ -104,31 +105,62 @@ class FPNC(nn.Module):
         ]
         return torch.cat(outputs, dim=1)
 
+class DBHead(nn.Module):
+    """Implement MMOCR's DBNet probability-map prediction path."""
+
+    def __init__(self):
+        """Construct the prediction layers without loading weights."""
+        super().__init__()
+
+        # Preserve upstream names and ordering for checkpoint compatibility.
+        self.binarize = nn.Sequential(
+            nn.Conv2d(256, 64, 3, padding=1, bias=False),
+            nn.BatchNorm2d(64),
+            nn.ReLU(inplace=True),
+            nn.ConvTranspose2d(64, 64, 2, stride=2),
+            nn.BatchNorm2d(64),
+            nn.ReLU(inplace=True),
+            nn.ConvTranspose2d(64, 1, 2, stride=2),
+        )
+
+    def forward(self, x):
+        """Convert fused features into text probabilities.
+
+        Args:
+            x: Tensor shaped (batch, 256, height, width).
+
+        Returns:
+            Probabilities shaped (batch, 4*height, 4*width).
+        """
+        logits = self.binarize(x).squeeze(1)
+        return logits.sigmoid()
 
 class DBNet(nn.Module):
     """Inference adapter for the pretrained DBNet architecture."""
 
     def __init__(self):
-        """Construct the backbone and neck without loading weights."""
+        """Construct the backbone, neck, and head without loading weights."""        
         super().__init__()
 
         # The DBNet checkpoint will supply weights, not TorchVision's ImageNet model.
         self.backbone = resnet18(weights=None)
         self.neck = FPNC()
+        self.det_head = DBHead()
 
         # Detection needs spatial features rather than a classification vector.
         del self.backbone.avgpool
         del self.backbone.fc
 
+
     def forward(self, x):
-        """Extract and fuse backbone features.
+        """Produce a text probability map.
 
         Args:
-            x: Input tensor with shape (batch, 3, height, width).
+            x: Tensor shaped (batch, 3, height, width), with spatial
+                dimensions padded to multiples of 32.
 
         Returns:
-            Tensor with 256 channels at one-quarter input resolution
-            for inputs whose dimensions are divisible by 32.
+            Probabilities shaped (batch, height, width).
         """
         net = self.backbone
         x = net.maxpool(net.relu(net.bn1(net.conv1(x))))
@@ -138,5 +170,5 @@ class DBNet(nn.Module):
             x = layer(x)
             features.append(x)
 
-        return self.neck(features)
+        return self.det_head(self.neck(features))
 
