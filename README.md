@@ -5,20 +5,23 @@ detection on mobile devices. The detector identifies boxes or polygons containin
 text. The research will evaluate inference speed and detection accuracy using a
 pretrained model, IREE, and potentially ApproxMLIR.
 
-DBNet with a ResNet-18 backbone is the current candidate. The checkpoint,
-implementation, and compiler change will be selected after feasibility checks.
+The current reference is pretrained MMOCR DBNet with a ResNet-18 backbone.
+The compiler transformation and primary mobile backend remain to be selected
+from compatibility checks and measurements.
 Training, text recognition, translation, tracking, and application development
 are outside the current scope.
 
 ## Current Status
 
-The repository contains a reproducible Python environment and an ONNX-to-IREE
-CPU smoke test. The test has previously passed. A detector baseline, ApproxMLIR
-integration, and mobile execution have not yet been implemented.
+This branch includes pretrained DBNet inference, ICDAR2015 test-data setup,
+single-image detections, CPU/CUDA latency measurement, and GPU module profiling.
+The ONNX-to-IREE CPU setup smoke test has also passed. Upstream agreement,
+full-test-set accuracy, actual DBNet execution through IREE, ApproxMLIR
+integration, and mobile execution still need reproducible evidence on this branch.
 
-The instructor has given positive feedback on the general direction. The precise
-research contribution remains to be confirmed. See [CURRENT_PLAN.md](CURRENT_PLAN.md)
-for the tasks leading to the proposal and baseline.
+See [CURRENT_PLAN.md](CURRENT_PLAN.md) for the active project plan and team
+checklist, including provisional owners, dependencies, completion criteria, and
+course milestones. The exact compiler contribution remains to be confirmed.
 
 ## Getting Started
 
@@ -46,7 +49,7 @@ checked separately before setting up that compiler workflow.
 ## Repository Layout
 
 - `AGENTS.md`: agent assistance and editing policy.
-- `CURRENT_PLAN.md`: milestones, checklists, and course deadlines.
+- `CURRENT_PLAN.md`: active project plan, team tasks, owners, and completion criteria.
 - `pyproject.toml`, `uv.lock`, `.python-version`: Python environment specification.
 - `scripts/smoke_test.py`: initial compiler/runtime check.
 - `artifacts/`, `models/`, `data/`, `results/`: ignored local outputs and downloads.
