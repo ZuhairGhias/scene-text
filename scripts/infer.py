@@ -5,12 +5,13 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
+import json
 
 from dbnet import load_model
 from preprocess import prepare_image
 
 from postprocess import make_text_mask
-from postprocess import make_text_mask, find_text_contours, approximate_contour, score_polygon
+from postprocess import make_text_mask, find_text_contours, approximate_contour, score_polygon, expand_polygon, fit_text_box
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,12 +62,54 @@ def main():
             polygons.append(points)
 
     scores = [score_polygon(probability, points) for points in polygons]
+
+    regions = []
+    for points, score in zip(polygons, scores):
+        # Match MMOCR's default minimum region confidence.
+        if score < 0.3:
+            continue
+
+        expanded = expand_polygon(points)
+        if expanded is not None:
+            regions.append({"points": expanded, "score": score})
+
+    boxes = []
+    for region in regions:
+        points = fit_text_box(region["points"])
+        if points is not None:
+            boxes.append({"points": points, "score": region["score"]})
+
+    # Undo resizing; padding did not change the coordinate origin.
+    scale = np.asarray(meta["scale_xy"], dtype=np.float32)
+    detections = [
+        {
+            "quad": (box["points"] / scale).tolist(),
+            "score": box["score"],
+        }
+        for box in boxes
+    ]
+
+    with (output_dir / "detections.json").open("w") as stream:
+        json.dump(detections, stream, indent=2)
+
+    annotated = image.copy()
+    original_contours = [
+        np.rint(contour / scale).astype(np.int32)
+        for contour in contours
+    ]
+    cv2.drawContours(annotated, original_contours, -1, (0, 255, 255), 1)
+
+    for detection in detections:
+        corners = np.rint(detection["quad"]).astype(np.int32).reshape(4, 1, 2)
+        cv2.polylines(annotated, [corners], True, (0, 255, 0), 2)
+
+    if not cv2.imwrite(str(output_dir / "boxes.png"), annotated):
+        raise OSError("Could not save annotated image")
     
+    scores_text = ", ".join(f"{d['score']:.3f}" for d in detections)
     print(
-        f"{image_path.name}: {len(contours)} contours, "
-        f"{len(polygons)} polygons\n"
-        f"  Input: {tuple(tensor.shape)} | map: {probability.shape}\n"
-        f"  Scores: {', '.join(f'{score:.3f}' for score in scores)}\n"
+        f"{image_path.name}: {len(detections)} detections\n"
+        f"  Scores: {scores_text}\n"
         f"  Saved: {output_dir}"
     )
 

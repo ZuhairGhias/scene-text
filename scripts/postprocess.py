@@ -6,6 +6,9 @@ Reference: mmocr/models/textdet/postprocessors/db_postprocessor.py
 import numpy as np
 import cv2
 
+import pyclipper
+from shapely.geometry import Polygon
+
 def make_text_mask(probability, threshold=0.3):
     """Select pixels likely to belong to text.
 
@@ -70,3 +73,49 @@ def score_polygon(probability, points):
 
     crop = probability[y0:y1 + 1, x0:x1 + 1]
     return float(cv2.mean(crop, mask)[0])
+
+
+def expand_polygon(points, ratio=1.5):
+    """Expand a candidate polygon using MMOCR's unclip formula.
+
+    Args:
+        points: Integer polygon vertices shaped (number_of_vertices, 2).
+        ratio: Expansion factor matching MMOCR's default.
+
+    Returns:
+        Expanded float32 vertices shaped (number_of_vertices, 2),
+        or None if expansion cannot produce one usable polygon.
+    """
+    polygon = Polygon(points)
+    if polygon.area == 0 or polygon.length == 0:
+        return None
+
+    distance = polygon.area * ratio / polygon.length
+    offset = pyclipper.PyclipperOffset()
+    offset.AddPath(
+        points.tolist(),
+        pyclipper.JT_ROUND,
+        pyclipper.ET_CLOSEDPOLYGON,
+    )
+    paths = offset.Execute(distance)
+
+    # Skip empty results or results split into multiple polygons.
+    if len(paths) != 1:
+        return None
+
+    return np.asarray(paths[0], dtype=np.float32)
+
+def fit_text_box(points, min_width=5):
+    """Fit a rotated rectangle around an expanded text region.
+
+    Args:
+        points: Float32 polygon vertices shaped (number_of_vertices, 2).
+        min_width: Minimum shorter side in resized-image pixels.
+
+    Returns:
+        Float32 corners shaped (4, 2), or None for a region too small.
+    """
+    rectangle = cv2.minAreaRect(points)
+    if min(rectangle[1]) < min_width:
+        return None
+    return cv2.boxPoints(rectangle)
