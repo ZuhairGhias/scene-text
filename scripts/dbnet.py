@@ -16,6 +16,7 @@ from torch import nn
 from torchvision.models import resnet18
 import torch.nn.functional as F
 
+
 class ConvOnly(nn.Module):
     """Match the convolution-only modules used by MMOCR's FPNC neck."""
 
@@ -59,14 +60,10 @@ class FPNC(nn.Module):
 
         # Equal channel counts allow features to be added during fusion.
         self.lateral_convs = nn.ModuleList(
-            ConvOnly(channels, 256, 1)
-            for channels in (64, 128, 256, 512)
+            ConvOnly(channels, 256, 1) for channels in (64, 128, 256, 512)
         )
         # Each fused level contributes 64 channels to the final concatenation.
-        self.smooth_convs = nn.ModuleList(
-            ConvOnly(256, 64, 3)
-            for _ in range(4)
-        )
+        self.smooth_convs = nn.ModuleList(ConvOnly(256, 64, 3) for _ in range(4))
 
     def forward(self, inputs):
         """Project and fuse features from coarse to fine resolutions.
@@ -80,8 +77,7 @@ class FPNC(nn.Module):
             spatial resolution of the finest backbone feature map.
         """
         laterals = [
-            layer(feature)
-            for layer, feature in zip(self.lateral_convs, inputs)
+            layer(feature) for layer, feature in zip(self.lateral_convs, inputs)
         ]
 
         # Each finer map receives the accumulated coarser features.
@@ -93,8 +89,7 @@ class FPNC(nn.Module):
             )
 
         outputs = [
-            layer(feature)
-            for layer, feature in zip(self.smooth_convs, laterals)
+            layer(feature) for layer, feature in zip(self.smooth_convs, laterals)
         ]
 
         # Align spatial sizes before joining the four 64-channel maps.
@@ -104,6 +99,7 @@ class FPNC(nn.Module):
             for feature in outputs
         ]
         return torch.cat(outputs, dim=1)
+
 
 class DBHead(nn.Module):
     """Implement MMOCR's DBNet probability-map prediction path."""
@@ -135,11 +131,12 @@ class DBHead(nn.Module):
         logits = self.binarize(x).squeeze(1)
         return logits.sigmoid()
 
+
 class DBNet(nn.Module):
     """Inference adapter for the pretrained DBNet architecture."""
 
     def __init__(self):
-        """Construct the backbone, neck, and head without loading weights."""        
+        """Construct the backbone, neck, and head without loading weights."""
         super().__init__()
 
         # The DBNet checkpoint will supply weights, not TorchVision's ImageNet model.
@@ -150,7 +147,6 @@ class DBNet(nn.Module):
         # Detection needs spatial features rather than a classification vector.
         del self.backbone.avgpool
         del self.backbone.fc
-
 
     def forward(self, x):
         """Produce a text probability map.
@@ -185,6 +181,7 @@ def read_checkpoint(path):
     # MMEngine metadata requires weights_only=False.
     checkpoint = torch.load(path, map_location="cpu", weights_only=False)
     return checkpoint["state_dict"]
+
 
 def load_model(path):
     """Load pretrained DBNet weights for CPU inference.

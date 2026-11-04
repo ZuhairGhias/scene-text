@@ -11,7 +11,14 @@ from dbnet import load_model
 from preprocess import prepare_image
 
 from postprocess import make_text_mask
-from postprocess import make_text_mask, find_text_contours, approximate_contour, score_polygon, expand_polygon, fit_text_box
+from postprocess import (
+    make_text_mask,
+    find_text_contours,
+    approximate_contour,
+    score_polygon,
+    expand_polygon,
+    fit_text_box,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,7 +37,8 @@ def main():
 
     tensor, meta = prepare_image(image)
     model = load_model(
-        ROOT / "models"
+        ROOT
+        / "models"
         / "dbnet_resnet18_fpnc_1200e_icdar2015_20220825_221614-7c0e94f2.pth"
     )
 
@@ -48,9 +56,7 @@ def main():
         raise OSError("Could not save probability preview")
 
     mask = make_text_mask(probability)
-    if not cv2.imwrite(
-        str(output_dir / "mask.png"), mask[:height, :width]
-    ):
+    if not cv2.imwrite(str(output_dir / "mask.png"), mask[:height, :width]):
         raise OSError("Could not save text mask")
 
     contours = find_text_contours(mask)
@@ -94,8 +100,7 @@ def main():
 
     annotated = image.copy()
     original_contours = [
-        np.rint(contour / scale).astype(np.int32)
-        for contour in contours
+        np.rint(contour / scale).astype(np.int32) for contour in contours
     ]
     cv2.drawContours(annotated, original_contours, -1, (0, 255, 255), 1)
 
@@ -105,7 +110,7 @@ def main():
 
     if not cv2.imwrite(str(output_dir / "boxes.png"), annotated):
         raise OSError("Could not save annotated image")
-    
+
     scores_text = ", ".join(f"{d['score']:.3f}" for d in detections)
     print(
         f"{image_path.name}: {len(detections)} detections\n"
