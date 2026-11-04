@@ -10,6 +10,7 @@ from dbnet import load_model
 from preprocess import prepare_image
 
 from postprocess import make_text_mask
+from postprocess import make_text_mask, find_text_contours, approximate_contour, score_polygon
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,9 +52,23 @@ def main():
     ):
         raise OSError("Could not save text mask")
 
-    print("Input:", tuple(tensor.shape))
-    print("Probability map:", probability.shape)
-    print("Saved to:", output_dir)
+    contours = find_text_contours(mask)
+
+    polygons = []
+    for contour in contours:
+        points = approximate_contour(contour)
+        if len(points) >= 4:
+            polygons.append(points)
+
+    scores = [score_polygon(probability, points) for points in polygons]
+    
+    print(
+        f"{image_path.name}: {len(contours)} contours, "
+        f"{len(polygons)} polygons\n"
+        f"  Input: {tuple(tensor.shape)} | map: {probability.shape}\n"
+        f"  Scores: {', '.join(f'{score:.3f}' for score in scores)}\n"
+        f"  Saved: {output_dir}"
+    )
 
 
 if __name__ == "__main__":
