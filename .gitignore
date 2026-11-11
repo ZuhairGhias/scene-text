@@ -6,6 +6,8 @@ __pycache__/
 .ruff_cache/
 .DS_Store
 /artifacts/
-/models/
-/data/
+/models/*
+!/models/download_model.sh
+/data/*
+!/data/download_icdar2015.sh
 /results/
