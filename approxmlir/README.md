@@ -64,7 +64,7 @@ repository root.
 python -m venv .venv-approxmlir && source .venv-approxmlir/bin/activate
 pip install -r approxmlir/requirements.txt
 
-sh setup_assets.sh                                # checkpoint and ICDAR2015 images
+sh setup_assets.sh                                # checkpoint and ICDAR2015 images (needs unzip)
 python approxmlir/convert_weights.py              # writes models/dbnet_resnet18_weights.npz
 python approxmlir/check_jax_port.py               # must print PASS
 python approxmlir/run_precision.py --device cuda  # add --all for all 16 choices
@@ -87,14 +87,50 @@ hand; it only checks the rest of the script on a machine without `approx-opt`.
 
 - [x] `approx-opt` builds on a DeltaAI GH200 node (LLVM and MLIR in about 5.5
   minutes on 72 cores) and lists the ApproxMLIR passes.
-- [x] JAX model matches the PyTorch model on random weights stored in the
-  checkpoint's format: largest probability difference 1.3e-06 on a 736x1312
-  input, in JAX and after compiling with IREE 3.13.0 for the CPU.
-- [ ] JAX model matches PyTorch with the pretrained checkpoint on `img_5`.
-- [x] `run_precision.py` runs all 16 stage choices on the CPU.
-- [ ] `run_precision.py` GPU numbers with the pretrained weights.
-- [x] `run_knob.py --no-approx-opt` runs for stages 1 and 3 on the CPU.
+- [x] JAX model matches the PyTorch model with the pretrained checkpoint on
+  `img_5` (input 1x3x736x1312, CPU): largest probability difference 1.25e-06,
+  0 of 965,632 mask pixels differ.
+- [x] `run_precision.py` runs on an RTX 4060 Laptop GPU (CUDA, WSL) with the
+  pretrained weights; results below.
+- [x] `run_knob.py --no-approx-opt` swaps each of stages 1-4 on the CPU, and its
+  output matches the same configuration in `run_precision.py`.
 - [ ] `run_knob.py` with the real `approx-opt` on the GH200.
+
+## First GPU results (pretrained weights, img_5)
+
+RTX 4060 Laptop GPU, WSL2, IREE 3.13.0, `--iree-cuda-target=sm_89`, input
+1x3x736x1312, median of 10 runs after 3 warmups.
+
+| Stages in FP16 | Latency (ms) | Speedup | Max diff | Pixels changed |
+| --- | --- | --- | --- | --- |
+| none (FP32) | 185.95 | 1.00x | 0 | 0% |
+| stage 3 | 188.17 | 0.99x | 3.0e-01 | 0.009% |
+| stage 2 | 229.50 | 0.81x | 7.8e-01 | 0.028% |
+| stage 1 | 274.11 | 0.68x | 1.7e-03 | 0% |
+
+Run `python approxmlir/run_precision.py --device cuda --cuda-target sm_89 --all`
+for all 16 choices.
+
+FP16 stages do not make the real model faster on this GPU, and the FP32
+baseline itself is slow for a 4060. Before treating FP16 as the optimization,
+compare stock IREE against PyTorch on the same GPU (Z4/Z5) and profile the
+compiled dispatches (S3): the casts at each stage boundary may cost more than
+the FP16 convolutions save while stock IREE leaves the GPU underused.
+
+## CUDA notes
+
+- **Casts need `optimization_barrier`.** Without it, an FP16 stage followed by
+  an FP32 stage compiles with IREE 3.13 but fails at runtime on CUDA with
+  `hal.device.queue.dealloca: INVALID_ARGUMENT` (IREE 3.9 rejects the same
+  program at compile time). `iree_utils.fp16_stage` adds the barriers.
+- **Async allocations are turned off.** `iree_utils` sets
+  `--cuda_async_allocations=false` for CUDA; set
+  `IREE_CUDA_ASYNC_ALLOCATIONS=1` to turn them back on.
+- **One process per configuration.** `run_precision.py` runs each choice in
+  its own process, so a runtime failure is reported as `FAILED` instead of
+  stopping the sweep.
+- **WSL:** run `export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH` so IREE
+  finds the CUDA driver.
 
 ## Limits of these experiments
 
