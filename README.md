@@ -46,6 +46,8 @@ not measure detector performance. CUDA and Android tools are unnecessary for it.
 ApproxMLIR compatibility with this IREE version and the ONNX import path must be
 checked separately before setting up that compiler workflow.
 
+See the [DBNet layer3 experiment](docs/approxmlir-stage3.md) for the StableHLO function-substitution workflow and local IREE measurements.
+
 ## Repository Layout
 
 - `AGENTS.md`: agent assistance and editing policy.
