@@ -43,6 +43,28 @@ It records FP16 tensor drift and warm invocation timings for the isolated stage
 on the same local CPU runtime. Detection F1 and phone performance require
 separate whole-detector experiments.
 
+## Verified WSL measurements
+
+The two inputs are ICDAR2015 test images. Timings are median warm
+invocation times on a Ryzen 7 3700X under WSL2, with IREE 3.11.0, the
+LLVM CPU backend, four runtime threads, and five repetitions per case.
+
+| Image | Stock FP32 (ms) | Knob 0 FP32 (ms) | Knob 1 FP16 (ms) | Stock / FP16 | FP16 relative L2 vs stock |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| img_5.jpg | 1662.36 | 1630.18 | 3683.79 | 0.451× | 0.468% |
+| img_1.jpg | 1307.88 | 1593.59 | 3574.09 | 0.366× | 0.481% |
+
+In both runs, the real ApproxMLIR pass kept the FP32 call for knob 0
+and selected the FP16 function for knob 1. Both FP32 cases passed the
+PyTorch tolerance check (largest absolute error 5.01e-06).
+The FP16 stage outputs were finite.
+
+The stock and knob 0 outputs were bitwise identical for both images. The rewrite driver also rearranged constants in the knob 0 IR. The timing gap on img_1 persisted when the two FP32 benchmarks were repeated in reverse order (1352 ms stock and 1624 ms knob 0). The cause of that gap is unresolved. The FP16 variant took about 2.2 times as long as knob 0 on both images under the same ApproxMLIR path.
+
+Raw results and rewritten IR are under
+`artifacts/approxmlir_stage3_img5/verified/` and
+`artifacts/approxmlir_stage3_img1/verified/`.
+
 ## Compiler build used for the WSL run
 
 The build uses ApproxMLIR

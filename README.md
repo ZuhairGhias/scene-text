@@ -16,8 +16,9 @@ are outside the current scope.
 This branch includes pretrained DBNet inference, ICDAR2015 test-data setup,
 single-image detections, CPU/CUDA latency measurement, and GPU module profiling.
 The ONNX-to-IREE CPU setup smoke test has also passed. Upstream agreement,
-full-test-set accuracy, actual DBNet execution through IREE, ApproxMLIR
-integration, and mobile execution still need reproducible evidence on this branch.
+full-test-set accuracy, whole-detector execution through IREE, and mobile
+execution still need reproducible evidence on this branch. The ApproxMLIR
+experiment below verifies substitution for one pretrained DBNet stage.
 
 See [CURRENT_PLAN.md](CURRENT_PLAN.md) for the active project plan and team
 checklist, including provisional owners, dependencies, completion criteria, and
