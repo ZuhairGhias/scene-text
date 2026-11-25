@@ -154,11 +154,38 @@ FP32 for the math, which matches what the Pixel disassembly showed. Results go
 to `results/profile_<mode>_<device>/summary.md` and `summary.json`; the whole
 call is timed separately without profiling.
 
-Example (random weights in the checkpoint's format, x86 CPU with
-`avx512_fp16`, stage 3 alone): FP16 is 3.1x faster, the convolutions drop from
-6.7 ms to 1.7 ms, and the casts cost 0.015 ms. On CPUs without FP16 arithmetic
-and on CUDA the same table shows whether the casts or the convolutions are the
-cost.
+On CUDA, IREE 3.13 has no native profiler ("CUDA HAL-native profiling is not
+implemented"), so the script falls back to Nsight Systems (`nsys`) when it is
+installed (the GH200 has it). Without `nsys` it reports only whole-call times.
+
+### Results: stage 3, pretrained weights, `img_5`
+
+| Device | FP32 (ms) | FP16 (ms) | Speedup |
+| --- | ---: | ---: | ---: |
+| Ryzen 5 7640HS CPU (no FP16 arithmetic) | 268.18 | 605.87 | 0.44x |
+| RTX 4060 Laptop GPU (`sm_89`) | 22.90 | 28.88 | 0.79x |
+
+Ryzen CPU, kernel time by kind (ms per call):
+
+| Kind | FP32 | FP16 | Difference |
+| --- | ---: | ---: | ---: |
+| convolution/matmul | 273.86 | 620.58 | +346.72 |
+| copy/transpose | 2.42 | 3.70 | +1.28 |
+| precision cast | 0 | 5.03 | +5.03 |
+| all kernels | 276.27 | 629.30 | +353.02 |
+
+**The casts are not the problem on this CPU.** They cost 5 ms of 629 ms. The
+FP16 convolutions themselves are 2.3x slower than FP32, because this CPU has
+no FP16 arithmetic and LLVM widens each value to FP32 for the math (the same
+widening seen in the Pixel disassembly). This replaces the earlier guess that
+cast overhead explains the slowdown.
+
+For comparison, on an x86 CPU that does have FP16 arithmetic (`avx512_fp16`;
+random weights in the checkpoint's format), stage 3 in FP16 was 3.1x faster
+and the casts cost 0.015 ms. So whether FP16 pays off depends on the target
+having FP16 arithmetic and on the compiler being told about it. Next: per-kernel
+CUDA times with `nsys`, and the Arm check with `--cpu-features +fullfp16` on the
+GH200.
 
 ## Limits of these experiments
 

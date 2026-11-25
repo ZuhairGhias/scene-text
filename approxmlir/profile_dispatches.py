@@ -28,8 +28,11 @@ Writes results/profile_<mode>_<device>/summary.md and summary.json.
 import argparse
 import json
 import os
+import csv
+import io
 import platform
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -138,6 +141,8 @@ def profile_dispatches(vmfb, input_npy, workdir, args):
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode != 0 or not bundle.exists():
         print(f"  profiling ({mode}) failed: {(result.stderr.strip().splitlines() or ['?'])[-1]}")
+        if args.device == "cuda":
+            return profile_with_nsys(vmfb, input_npy, workdir, args)
         return []
 
     report = subprocess.run(
@@ -151,6 +156,43 @@ def profile_dispatches(vmfb, input_npy, workdir, args):
                            "avg_ms": record["avg_ns"] / 1e6})
     if not groups:
         print(f"  profiling ({mode}) recorded no dispatches on this device")
+    return groups
+
+
+def profile_with_nsys(vmfb, input_npy, workdir, args):
+    """CUDA fallback: IREE 3.13's CUDA HAL has no native profiler, so time the
+    kernels with Nsight Systems (nsys) instead. Kernel names are the same
+    dispatch names IREE uses on the CPU."""
+    nsys = shutil.which("nsys")
+    if not nsys:
+        print("  nsys not found: install Nsight Systems (or run on the GH200, which has it)"
+              " to get per-kernel CUDA times")
+        return []
+    report = workdir / f"{vmfb.stem}_nsys"
+    command = [nsys, "profile", "--trace=cuda", "--force-overwrite=true",
+               f"--output={report}",
+               *benchmark_command(vmfb, input_npy, args, ["--benchmark_repetitions=1"])]
+    result = subprocess.run(command, capture_output=True, text=True)
+    rep = Path(f"{report}.nsys-rep")
+    if result.returncode != 0 or not rep.exists():
+        print(f"  nsys profile failed: {(result.stderr.strip().splitlines() or ['?'])[-1]}")
+        return []
+    stats = subprocess.run([nsys, "stats", "--report", "cuda_gpu_kern_sum", "--format", "csv",
+                            "--output", "-", str(rep)], capture_output=True, text=True)
+    text = stats.stdout
+    start = text.find('"Time')
+    if start < 0:
+        start = text.find("Time")
+    if start < 0:
+        print("  nsys stats returned no kernel table")
+        return []
+    groups = []
+    for row in csv.DictReader(io.StringIO(text[start:])):
+        name, count, avg = row.get("Name"), row.get("Instances"), row.get("Avg (ns)")
+        if name and count and avg:
+            groups.append({"name": name, "count": int(float(count)),
+                           "avg_ms": float(avg) / 1e6})
+    print(f"  per-kernel CUDA times from nsys ({len(groups)} kernels)")
     return groups
 
 
@@ -259,16 +301,24 @@ def main():
         f"{labels[0]} {base['latency_ms']:.2f} ms, {labels[1]} {other['latency_ms']:.2f} ms "
         f"({base['latency_ms'] / other['latency_ms']:.2f}x).",
         "",
-        "## Kernel time by kind (ms per call, from the profiler)",
-        "",
-        f"| Kind | {labels[0]} | {labels[1]} | Difference |",
-        "| --- | ---: | ---: | ---: |",
     ]
+    if not kinds:
+        lines += ["No per-kernel times on this device (see the messages above); "
+                  "only the whole-call latency is available."]
+    else:
+        lines += [
+            "## Kernel time by kind (ms per call, from the profiler)",
+            "",
+            f"| Kind | {labels[0]} | {labels[1]} | Difference |",
+            "| --- | ---: | ---: | ---: |",
+        ]
     for kind in kinds:
         a, b = base["by_kind_ms"].get(kind, 0.0), other["by_kind_ms"].get(kind, 0.0)
         lines.append(f"| {kind} | {a:.3f} | {b:.3f} | {b - a:+.3f} |")
     total_a, total_b = sum(base["by_kind_ms"].values()), sum(other["by_kind_ms"].values())
-    lines.append(f"| **all kernels** | **{total_a:.3f}** | **{total_b:.3f}** | **{total_b - total_a:+.3f}** |")
+    if kinds:
+        lines.append(
+            f"| **all kernels** | **{total_a:.3f}** | **{total_b:.3f}** | **{total_b - total_a:+.3f}** |")
     for label in labels:
         lines += ["", f"## {label} kernels", "", "| Kernel | Kind | Type | Calls | Avg ms |",
                   "| --- | --- | --- | ---: | ---: |"]
