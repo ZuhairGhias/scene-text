@@ -1,8 +1,8 @@
 """Save the pretrained PyTorch DBNet weights as a NumPy .npz file for JAX.
 
-Run from the repository root (environment: approxmlir/requirements.txt):
+Run from the repository root (environment: the project's uv environment):
 
-    python approxmlir/convert_weights.py
+    uv run --locked python approxmlir/convert_weights.py
 
 Reads the checkpoint that models/download_model.sh downloads and writes
 models/dbnet_resnet18_weights.npz. Names are kept exactly as in PyTorch.

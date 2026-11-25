@@ -28,7 +28,6 @@ and the same weight names, and loads the same pretrained weights.
 | `iree_utils.py` | Shared helpers: export to StableHLO, compile with IREE, time, compare |
 | `run_precision.py` | Plain IREE: speed and output change for FP16 backbone stages |
 | `run_knob.py` | ApproxMLIR: swaps one stage for its FP16 version with function substitution |
-| `requirements.txt` | Python packages for these scripts |
 
 ## Tool versions
 
@@ -51,32 +50,31 @@ gave these results:
 | 3.12.0 | compiles | compiles | accepted |
 | 3.13.0 | compiles | compiles | accepted |
 
-The repository currently pins IREE 3.11.0, which cannot compile the JAX model.
+The project now pins IREE 3.13.0 in pyproject.toml (it previously pinned 3.11.0, which cannot compile the JAX model).
 `scripts/smoke_test.py` passes on 3.13.0. `sm_90` (Hopper) is rejected by every
 version tested, so the GH200 uses `sm_80`.
 
 ## How to run
 
-Tested layout: one Python 3.12 virtual environment, commands run from the
-repository root.
+Commands run from the repository root, in the project's uv environment
+(`pyproject.toml` / `uv.lock`, which pin IREE 3.13.0 and JAX for the whole
+project).
 
 ```bash
-python -m venv .venv-approxmlir && source .venv-approxmlir/bin/activate
-pip install -r approxmlir/requirements.txt
-
-sh setup_assets.sh                                # checkpoint and ICDAR2015 images (needs unzip)
-python approxmlir/convert_weights.py              # writes models/dbnet_resnet18_weights.npz
-python approxmlir/check_jax_port.py               # must print PASS
-python approxmlir/run_precision.py --device cuda  # add --all for all 16 choices
+uv sync --locked
+sh setup_assets.sh                                         # checkpoint and ICDAR2015 images (needs unzip)
+uv run --locked python approxmlir/convert_weights.py       # writes models/dbnet_resnet18_weights.npz
+uv run --locked python approxmlir/check_jax_port.py        # must print PASS
+uv run --locked python approxmlir/run_precision.py --device cuda   # add --all for all 16 choices
 ```
 
 For the ApproxMLIR experiment, build the tool once and point the runtime at it:
 
 ```bash
 bash approxmlir/build_approxmlir.sh               # run it where the build should live
-pip install -e <build folder>/approxMLIR/runtime
+uv pip install -e <build folder>/approxMLIR/runtime   # not on PyPI, so not in uv.lock
 export APPROX_OPT_ML=<build folder>/approxMLIR/build/bin/approx-opt
-python approxmlir/run_knob.py --stage 3 --device cuda
+uv run python approxmlir/run_knob.py --stage 3 --device cuda
 ```
 
 Use `--device cpu` on a machine without an NVIDIA GPU, and `--cuda-target sm_89`
