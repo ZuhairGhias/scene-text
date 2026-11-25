@@ -28,6 +28,7 @@ and the same weight names, and loads the same pretrained weights.
 | `iree_utils.py` | Shared helpers: export to StableHLO, compile with IREE, time, compare |
 | `run_precision.py` | Plain IREE: speed and output change for FP16 backbone stages |
 | `run_knob.py` | ApproxMLIR: swaps one stage for its FP16 version with function substitution |
+| `profile_dispatches.py` | Times every compiled IREE kernel in the FP32 and FP16 versions (S3) |
 
 ## Tool versions
 
@@ -129,6 +130,35 @@ the FP16 convolutions save while stock IREE leaves the GPU underused.
   stopping the sweep.
 - **WSL:** run `export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH` so IREE
   finds the CUDA driver.
+
+## Where the FP16 time goes (S3)
+
+`profile_dispatches.py` compiles the FP32 and FP16 versions of one backbone
+stage (`--stage N`, using that stage's real input on `img_5`) or of the whole
+detector (`--config 0010`), then times every compiled kernel with IREE's HAL
+profiler (`--device_profiling_mode`, read back with `iree-profile`). Kernels are
+grouped by the kind IREE puts in their names: convolution/matmul, precision
+cast (`f32xf16` / `f16xf32`), copy/transpose and elementwise.
+
+```bash
+uv run --locked python approxmlir/profile_dispatches.py --stage 3 --device cpu
+uv run --locked python approxmlir/profile_dispatches.py --stage 3 --device cuda --cuda-target sm_89
+uv run --locked python approxmlir/profile_dispatches.py --config 0010 --device cpu
+# Arm CPUs (GH200, phones): also ask LLVM for FP16 arithmetic
+uv run --locked python approxmlir/profile_dispatches.py --stage 3 --device cpu --cpu-features +fullfp16
+```
+
+It also reports whether the CPU has FP16 arithmetic (`avx512_fp16` on x86,
+`fphp`/`asimdhp` on Arm). This matters: without it, LLVM widens FP16 values to
+FP32 for the math, which matches what the Pixel disassembly showed. Results go
+to `results/profile_<mode>_<device>/summary.md` and `summary.json`; the whole
+call is timed separately without profiling.
+
+Example (random weights in the checkpoint's format, x86 CPU with
+`avx512_fp16`, stage 3 alone): FP16 is 3.1x faster, the convolutions drop from
+6.7 ms to 1.7 ms, and the casts cost 0.015 ms. On CPUs without FP16 arithmetic
+and on CUDA the same table shows whether the casts or the convolutions are the
+cost.
 
 ## Limits of these experiments
 
