@@ -100,21 +100,31 @@ hand; it only checks the rest of the script on a machine without `approx-opt`.
 RTX 4060 Laptop GPU, WSL2, IREE 3.13.0, `--iree-cuda-target=sm_89`, input
 1x3x736x1312, median of 10 runs after 3 warmups.
 
+Each digit is one backbone stage (1 to 4); 1 means that stage runs in FP16.
+
 | Stages in FP16 | Latency (ms) | Speedup | Max diff | Pixels changed |
 | --- | --- | --- | --- | --- |
-| none (FP32) | 185.95 | 1.00x | 0 | 0% |
-| stage 3 | 188.17 | 0.99x | 3.0e-01 | 0.009% |
-| stage 2 | 229.50 | 0.81x | 7.8e-01 | 0.028% |
-| stage 1 | 274.11 | 0.68x | 1.7e-03 | 0% |
+| 0000 | 181.98 | 1.00x | 0 | 0.000% |
+| 0001 | 171.58 | 1.06x | 3.0e-01 | 0.010% |
+| 0010 | 201.17 | 0.90x | 3.0e-01 | 0.009% |
+| 0011 | 190.38 | 0.96x | 4.1e-01 | 0.018% |
+| 0100 | 230.32 | 0.79x | 7.8e-01 | 0.028% |
+| 0101 | 216.43 | 0.84x | 7.4e-01 | 0.024% |
+| 0110 | 233.44 | 0.78x | 7.2e-01 | 0.032% |
+| 0111 | 227.74 | 0.80x | 6.5e-01 | 0.028% |
+| 1000 | 265.71 | 0.68x | 1.7e-03 | 0.000% |
+| 1001 | 259.50 | 0.70x | 3.0e-01 | 0.010% |
+| 1010 | 296.47 | 0.61x | 3.0e-01 | 0.009% |
+| 1011 | 273.69 | 0.66x | 4.1e-01 | 0.018% |
+| 1100 | 300.82 | 0.60x | 7.8e-01 | 0.028% |
+| 1101 | 297.14 | 0.61x | 7.4e-01 | 0.024% |
+| 1110 | 324.99 | 0.56x | 7.1e-01 | 0.032% |
+| 1111 | 304.13 | 0.60x | 6.5e-01 | 0.027% |
 
-Run `python approxmlir/run_precision.py --device cuda --cuda-target sm_89 --all`
-for all 16 choices.
-
-FP16 stages do not make the real model faster on this GPU, and the FP32
-baseline itself is slow for a 4060. Before treating FP16 as the optimization,
-compare stock IREE against PyTorch on the same GPU (Z4/Z5) and profile the
-compiled dispatches (S3): the casts at each stage boundary may cost more than
-the FP16 convolutions save while stock IREE leaves the GPU underused.
+Only stage 4 alone is faster (1.06x); every choice that includes stage 1 is
+0.56x to 0.70x. No choice changes more than 0.032% of mask pixels. The FP32
+baseline is also slow for a 4060. "Where the FP16 time goes" below profiles
+the compiled kernels: on CPU the casts are a small part of the cost.
 
 ## CUDA notes
 
