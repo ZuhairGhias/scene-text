@@ -1,0 +1,152 @@
+# ApproxMLIR track (tasks S1 and S2)
+
+This folder holds the compiler-side work: building ApproxMLIR, a JAX version of
+our pretrained DBNet, and two experiments that run backbone stages in FP16.
+
+## Why a JAX model
+
+ApproxMLIR's ML path takes JAX programs exported as StableHLO. The ONNX import
+used elsewhere in this repository does not fit it for two reasons:
+
+- `iree-import-onnx` produces the `torch` MLIR dialect, which `approx-opt` does
+  not register, so it cannot read the file.
+- The import is one flat function. ApproxMLIR's function substitution works by
+  redirecting a call, so the block to approximate must be its own function.
+
+`dbnet_jax.py` therefore repeats `scripts/dbnet.py` in JAX, with the same layers
+and the same weight names, and loads the same pretrained weights.
+`check_jax_port.py` compares the two models on one image.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `build_approxmlir.sh` | Builds `approx-opt` from source, with three fixes the upstream repository needs |
+| `dbnet_jax.py` | DBNet (ResNet-18, FPNC, DB head) in JAX |
+| `convert_weights.py` | Saves the PyTorch checkpoint's weights as `.npz` for JAX |
+| `check_jax_port.py` | Checks JAX output against PyTorch on `img_5` and saves the prepared input |
+| `iree_utils.py` | Shared helpers: export to StableHLO, compile with IREE, time, compare |
+| `run_precision.py` | Plain IREE: speed and output change for FP16 backbone stages |
+| `run_knob.py` | ApproxMLIR: swaps one stage for its FP16 version with function substitution |
+
+## Tool versions
+
+| Tool | Version |
+| --- | --- |
+| ApproxMLIR | commit `2bb01c4` (April 23, 2026) |
+| LLVM / MLIR | commit `5e14916fa6ab`, the one ApproxMLIR's StableHLO asks for |
+| StableHLO | commit `0dc0fd71ccb5`, pinned by ApproxMLIR |
+| IREE compiler and runtime | 3.13.0 |
+| JAX | 0.12.0.1 |
+| Python | 3.12 |
+
+IREE version matters for the JAX path. Compiling a JAX convolution for the CPU
+gave these results:
+
+| IREE | JAX convolution | FP16 stage next to FP32 convolution | CUDA target `sm_89` |
+| --- | --- | --- | --- |
+| 3.9.0 | compiles | compile error unless an `optimization_barrier` follows each cast | rejected |
+| 3.10.0, 3.11.0 | compile error (`linalg.conv_2d_nhwc_hwcf` attribute constraint) | not reached | rejected |
+| 3.12.0 | compiles | compiles | accepted |
+| 3.13.0 | compiles | compiles | accepted |
+
+The project now pins IREE 3.13.0 in pyproject.toml (it previously pinned 3.11.0, which cannot compile the JAX model).
+`scripts/smoke_test.py` passes on 3.13.0. `sm_90` (Hopper) is rejected by every
+version tested, so the GH200 uses `sm_80`.
+
+## How to run
+
+Commands run from the repository root, in the project's uv environment
+(`pyproject.toml` / `uv.lock`, which pin IREE 3.13.0 and JAX for the whole
+project).
+
+```bash
+uv sync --locked
+sh setup_assets.sh                                         # checkpoint and ICDAR2015 images (needs unzip)
+uv run --locked python approxmlir/convert_weights.py       # writes models/dbnet_resnet18_weights.npz
+uv run --locked python approxmlir/check_jax_port.py        # must print PASS
+uv run --locked python approxmlir/run_precision.py --device cuda   # add --all for all 16 choices
+```
+
+For the ApproxMLIR experiment, build the tool once and point the runtime at it:
+
+```bash
+bash approxmlir/build_approxmlir.sh               # run it where the build should live
+uv pip install -e <build folder>/approxMLIR/runtime   # not on PyPI, so not in uv.lock
+export APPROX_OPT_ML=<build folder>/approxMLIR/build/bin/approx-opt
+uv run python approxmlir/run_knob.py --stage 3 --device cuda
+```
+
+Use `--device cpu` on a machine without an NVIDIA GPU, and `--cuda-target sm_89`
+on an RTX 40-series card. `run_knob.py --no-approx-opt` redirects the call by
+hand; it only checks the rest of the script on a machine without `approx-opt`.
+
+## Status
+
+- [x] `approx-opt` builds on a DeltaAI GH200 node (LLVM and MLIR in about 5.5
+  minutes on 72 cores) and lists the ApproxMLIR passes.
+- [x] JAX model matches the PyTorch model with the pretrained checkpoint on
+  `img_5` (input 1x3x736x1312, CPU): largest probability difference 1.25e-06,
+  0 of 965,632 mask pixels differ.
+- [x] `run_precision.py` runs on an RTX 4060 Laptop GPU (CUDA, WSL) with the
+  pretrained weights; results below.
+- [x] `run_knob.py --no-approx-opt` swaps each of stages 1-4 on the CPU, and its
+  output matches the same configuration in `run_precision.py`.
+- [ ] `run_knob.py` with the real `approx-opt` on the GH200.
+
+## First GPU results (pretrained weights, img_5)
+
+RTX 4060 Laptop GPU, WSL2, IREE 3.13.0, `--iree-cuda-target=sm_89`, input
+1x3x736x1312, median of 10 runs after 3 warmups.
+
+| Stages in FP16 | Latency (ms) | Speedup | Max diff | Pixels changed |
+| --- | --- | --- | --- | --- |
+| none (FP32) | 185.95 | 1.00x | 0 | 0% |
+| stage 3 | 188.17 | 0.99x | 3.0e-01 | 0.009% |
+| stage 2 | 229.50 | 0.81x | 7.8e-01 | 0.028% |
+| stage 1 | 274.11 | 0.68x | 1.7e-03 | 0% |
+
+Run `python approxmlir/run_precision.py --device cuda --cuda-target sm_89 --all`
+for all 16 choices.
+
+FP16 stages do not make the real model faster on this GPU, and the FP32
+baseline itself is slow for a 4060. Before treating FP16 as the optimization,
+compare stock IREE against PyTorch on the same GPU (Z4/Z5) and profile the
+compiled dispatches (S3): the casts at each stage boundary may cost more than
+the FP16 convolutions save while stock IREE leaves the GPU underused.
+
+## CUDA notes
+
+- **Casts need `optimization_barrier`.** Without it, an FP16 stage followed by
+  an FP32 stage compiles with IREE 3.13 but fails at runtime on CUDA with
+  `hal.device.queue.dealloca: INVALID_ARGUMENT` (IREE 3.9 rejects the same
+  program at compile time). `iree_utils.fp16_stage` adds the barriers.
+- **Async allocations are turned off.** `iree_utils` sets
+  `--cuda_async_allocations=false` for CUDA; set
+  `IREE_CUDA_ASYNC_ALLOCATIONS=1` to turn them back on.
+- **One process per configuration.** `run_precision.py` runs each choice in
+  its own process, so a runtime failure is reported as `FAILED` instead of
+  stopping the sweep.
+- **WSL:** run `export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH` so IREE
+  finds the CUDA driver.
+
+## Limits of these experiments
+
+- "Max diff" and "pixels changed" compare one image's probability map against
+  the FP32 output. They show how much FP16 changes the output, not detection
+  accuracy. Precision, recall and F1 need the shared ICDAR2015 evaluator (Z3).
+- Each FP16 stage keeps FP32 inputs and outputs, so the casts at its borders
+  are part of the measured time. This is the same boundary ApproxMLIR's
+  function substitution uses.
+- The knobs are static: the choice is fixed at compile time. ApproxMLIR's
+  runtime decision trees need an integer state input, which DBNet does not have.
+- ApproxMLIR's bundled tests and examples are out of date (they miss the
+  required `state_function` attribute), so inputs are generated with its
+  Python runtime instead.
+- `run_knob.py` uses `_extract_and_rename_func`, a private helper of
+  `approx_runtime`. The helper copies only the top-level function of an export,
+  so the FP16 stage must not create helper functions (this is why `dbnet_jax.py`
+  uses `jnp.maximum` instead of `jax.nn.relu`).
+
+AI assistance (Claude) was used to write and test this code. Srijan reviewed
+it and is responsible for the results reported from it.
