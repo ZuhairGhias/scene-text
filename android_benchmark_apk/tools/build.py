@@ -2,11 +2,41 @@
 """Offline APK builder using installed SDK/NDK/JDK and a pinned IREE source checkout."""
 import argparse, os, pathlib, shutil, subprocess, zipfile, json, hashlib, sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-REV='e4a3b0405d7d23554da26403658d0e8c3c5ecf25'
+from package_model import EXPECTED_COMPILER_REVISION
+REV=EXPECTED_COMPILER_REVISION
+
+def record_native_build(directory, abi):
+    record=dict(runtime_revision=REV, target_abi=abi,
+                library_sha256=hashlib.sha256((directory/'libbenchmark.so').read_bytes()).hexdigest())
+    (directory/'runtime-build.json').write_text(json.dumps(record,indent=2)+'\n')
+
+def validate_native_build(directory, abi):
+    try:
+        record=json.loads((directory/'runtime-build.json').read_text())
+        digest=hashlib.sha256((directory/'libbenchmark.so').read_bytes()).hexdigest()
+        valid=(record.get('runtime_revision')==REV and record.get('target_abi')==abi
+               and record.get('library_sha256')==digest)
+    except (OSError,ValueError,AttributeError):
+        valid=False
+    if not valid:
+        raise ValueError(f'Unverified or stale native library for {abi}; expected IREE {REV}. Run a full native build without --skip-native.')
+
+def validate_runtime_assets():
+    source=(ROOT/'src/org/cs521/benchmark/Fixtures.java').read_text()
+    if f'REVISION="{REV}"' not in source:
+        raise ValueError('Fixtures.java runtime revision differs from the compiler pin')
+    for abi in ('arm64-v8a','x86_64'):
+        directory=ROOT/'assets/smoke'/abi
+        manifest=json.loads((directory/'manifest.json').read_text())
+        if (manifest.get('runtime_revision')!=REV
+            or manifest.get('compilation_settings',{}).get('compiler_revision')!=REV
+            or manifest.get('model_sha256')!=hashlib.sha256((directory/'add.vmfb').read_bytes()).hexdigest()):
+            raise ValueError(f'Regenerate {abi} smoke assets with IREE {REV}')
 def run(args,**kw):
     print('+',' '.join(map(str,args)),flush=True);subprocess.run(list(map(str,args)),check=True,**kw)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--abis',default='arm64-v8a,x86_64');p.add_argument('--skip-native',action='store_true');p.add_argument('--tests',action='store_true');a=p.parse_args()
+    validate_runtime_assets()
     abis=a.abis.split(',')
     if not abis or any(x not in ('arm64-v8a','x86_64') for x in abis):p.error('unsupported ABI')
     sdk=pathlib.Path(os.environ.get('ANDROID_SDK_ROOT',str(pathlib.Path.home()/'Library/Android/sdk')))
@@ -21,6 +51,9 @@ def main():
         for abi in abis:
             run(['cmake','-S',ROOT/'native','-B',build/f'native-{abi}','-G','Ninja',f'-DIREE_SOURCE_DIR={src}',f'-DIREE_HOST_BIN_DIR={host}',f'-DCMAKE_TOOLCHAIN_FILE={ndk}/build/cmake/android.toolchain.cmake',f'-DANDROID_ABI={abi}','-DANDROID_PLATFORM=android-29','-DCMAKE_BUILD_TYPE=Release','-DANDROID_STL=c++_static'],env=env)
             run(['cmake','--build',build/f'native-{abi}','--target','cs521_benchmark','--parallel',os.environ.get('BUILD_JOBS','2')],env=env)
+            record_native_build(build/f'native-{abi}',abi)
+    for abi in abis:
+        validate_native_build(build/f'native-{abi}',abi)
     classes=build/'classes';dex=build/'dex'
     for d in [classes,dex]:
         if d.exists():shutil.rmtree(d)

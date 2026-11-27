@@ -40,7 +40,7 @@ uv sync --locked
 uv run --locked python scripts/smoke_test.py
 ```
 
-The environment pins CPU PyTorch 2.8.0, TorchVision 0.23.0, and IREE 3.11.0.
+The environment pins CPU PyTorch 2.8.0, TorchVision 0.23.0, and IREE 3.13.0.
 The first sync downloads packages. The existing smoke test checks a tiny
 ONNX-to-IREE computation. No CUDA or Android setup is required for local work.
 

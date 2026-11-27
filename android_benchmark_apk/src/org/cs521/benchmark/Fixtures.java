@@ -4,7 +4,7 @@ import java.io.*;
 import java.nio.*;
 import org.json.*;
 public final class Fixtures {
-  public static final String REVISION="e4a3b0405d7d23554da26403658d0e8c3c5ecf25";
+  public static final String REVISION="89ece87b89852100c0a4ac3d515e14842d090967";
   public static final String DBNET="dbnet-small-v1", ADD="addition-v1";
   public static int[] inputShape(String fixture){return ADD.equals(fixture)?new int[]{4}:new int[]{1,3,192,320};}
   public static int[] outputShape(String fixture){return ADD.equals(fixture)?new int[]{4}:new int[]{1,192,320};}

@@ -2,9 +2,11 @@
 
 A small, offline Android app for running repeatable IREE CPU benchmarks on a phone or emulator. Teammates import a compiled model bundle, run a fixed input/reference check, measure latency, and export a readable report with raw samples. The APK contains the runtime and test fixtures; DBNet weights are distributed separately.
 
-The app supports built-in addition and DBNet cases plus importable test packs with pack-level selection and expandable individual cases. It targets Android API 29+ and includes ARM64/x86-64 native libraries. Execution has been verified on an API 33 ARM64 emulator; physical phones and x86-64 execution remain unverified. See [current verification](docs/VERIFICATION.md).
+The app supports built-in addition and DBNet cases plus importable test packs with pack-level selection and expandable individual cases. It targets Android API 29+ and includes ARM64/x86-64 native libraries. Execution has been verified on an API 33 ARM64 emulator; physical phones and x86-64 execution remain unverified. See [verification records](docs/VERIFICATION_3_13.md).
 
 The build is self-contained in this repository’s `android_benchmark_apk/` directory. Running the APK needs no compiler, Python, Docker, or development environment on the phone.
+
+See [changes by version](docs/CHANGES.md) and the [detailed usage guide](docs/USAGE.md).
 
 ## Choose the instructions you need
 
@@ -18,9 +20,10 @@ The build is self-contained in this repository’s `android_benchmark_apk/` dire
 Source, tests, build scripts, licenses, and required assets are tracked directly here.
 Run development commands from this directory. The source ZIP is retired. Build
 outputs, signing keys, model bundles, and external toolchains are not source.
-The previously committed APK is the old handoff binary; build version 0.2.0 to use
-importable packs. IREE 3.13 runtime migration and compiler-revision enforcement
-remain deferred; current native libraries are still pinned to 3.11.
+Version 0.3.0 uses IREE 3.13.0, JDK 13 for builds, importable packs, and strict
+compiler revision checks. Old 3.11 model bundles must be recompiled and re-imported.
+The expected compiler/runtime revision is `89ece87b89852100c0a4ac3d515e14842d090967`.
+See [migration and build instructions](docs/MIGRATION_3_13.md).
 
 See [Importable test packs](docs/FIXTURE_PACKS.md) for selection, file format,
 compatibility, and per-case exports.
@@ -69,9 +72,9 @@ Cancellation is checked between invocations. Leaving the foreground requests can
 
 ## Build prerequisites
 
-Use Python 3, JDK **13**, Android SDK platform 33 and build-tools **33.0.1**, NDK **25.1.8937393/r25b**, CMake **3.29.3**, and Ninja. Set JAVA_HOME to your JDK 13 home; installing it alone does not switch the active build toolchain. Build scripts use standard SDK command-line tools instead of requiring Gradle downloads.
+Use Python 3, JDK **13**, Android SDK platform 33 and build-tools **33.0.1**, NDK **25.1.8937393/r25b**, CMake **3.26+**, and Ninja. Set JAVA_HOME to your JDK 13 home; installing it alone does not switch the active build toolchain. Build scripts use standard SDK command-line tools instead of requiring Gradle downloads.
 
-Obtain IREE source revision `e4a3b0405d7d23554da26403658d0e8c3c5ecf25`, with its runtime submodules initialized. Build matching host `iree-flatcc-cli` and `iree-c-embed-data` first. This project's build does not fetch dependencies or modify the IREE source checkout. Existing sibling setup paths may be reused read-only. The compiler is needed separately to regenerate models/smoke modules, not for normal APK packaging.
+Obtain IREE source revision `89ece87b89852100c0a4ac3d515e14842d090967`, with its runtime submodules initialized. Build matching host `iree-flatcc-cli` and `iree-c-embed-data` first. This project's build does not fetch dependencies or modify the IREE source checkout. Existing sibling setup paths may be reused read-only. The compiler is needed separately to regenerate models/smoke modules, not for normal APK packaging.
 
 Set these variables for your own machine:
 
@@ -85,7 +88,7 @@ export PATH=/path/to/ninja-directory:$PATH
 python3 tools/build.py
 ```
 
-Default ABIs: `arm64-v8a,x86_64`. Use `--abis arm64-v8a` for an ARM64-only APK. `--skip-native` only repackages already-built libraries. Native builds use two jobs by default (`BUILD_JOBS` overrides). Native libraries use static libc++ and 16 KiB linker alignment; actual newer-device compatibility still requires device testing.
+Default ABIs: `arm64-v8a,x86_64`. Use `--abis arm64-v8a` for an ARM64-only APK. `--skip-native` reuses libraries only when their recorded revision, ABI, and SHA-256 match the current build pin; missing/stale records require a full build. Native builds use two jobs by default (`BUILD_JOBS` overrides). Native libraries use static libc++ and 16 KiB linker alignment; actual newer-device compatibility still requires device testing.
 
 The build creates `build/development.keystore` once and reuses it. Preserve it privately if teammates should install future updates without uninstalling. Its standard development password is not suitable for public release signing. Dependency/base-image reproducibility is outside this APK builder; use the pinned runtime/container workflow for obtaining source/toolchains.
 
@@ -97,7 +100,7 @@ Use this path for a baseline or optimized DBNet model that still implements the 
 
 | Requirement | Existing DBNet test |
 | --- | --- |
-| Runtime/compiler revision | `e4a3b0405d7d23554da26403658d0e8c3c5ecf25` |
+| Runtime/compiler revision | `89ece87b89852100c0a4ac3d515e14842d090967` |
 | Entry point | `module.dbnet` |
 | Input | One float32 tensor, `[1, 3, 192, 320]` |
 | Output | One float32 tensor, `[1, 192, 320]` |
@@ -128,7 +131,7 @@ Record the actual compilation in `build/candidate/compilation-settings.json`. Fo
 
 ```json
 {
-  "compiler_revision": "e4a3b0405d7d23554da26403658d0e8c3c5ecf25",
+  "compiler_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
   "source_mlir_sha256": "REPLACE_WITH_SHA256_OF_THE_ACTUAL_INPUT_MLIR",
   "flags": [
     "--iree-hal-target-backends=llvm-cpu",
@@ -144,7 +147,7 @@ Calculate the input hash with:
 python3 -c "import hashlib; from pathlib import Path; print(hashlib.sha256(Path('/path/to/candidate.mlir').read_bytes()).hexdigest())"
 ```
 
-Include any additional flags or transformations actually used. This record documents provenance; the packager does not verify the claims or compile the model.
+Include any additional flags or transformations actually used. The packager requires compiler_revision to exactly match the top-level EXPECTED_COMPILER_REVISION constant in tools/package_model.py before creating the output directory or ZIP. It does not independently infer the compiler from bytecode, verify other provenance claims, or compile the model.
 
 ### 3. Package, import, and compare
 

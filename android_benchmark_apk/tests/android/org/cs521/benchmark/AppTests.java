@@ -27,6 +27,11 @@ public class AppTests extends Instrumentation {
     try(FileInputStream in=new FileInputStream(model.model);FileOutputStream out=new FileOutputStream(new File(temporary,"model.vmfb"))){byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1)out.write(b,0,n);}
     write(new File(temporary,"manifest.json"),bad.toString());
     try{ModelBundle.load(temporary,Build.SUPPORTED_ABIS[0]);throw new AssertionError("Wrong runtime accepted");}catch(IOException expected){}
+    for(Object revision:new Object[]{null,JSONObject.NULL,13,"","3.13.0","e4a3b0405d7d23554da26403658d0e8c3c5ecf25"}){
+      JSONObject invalid=new JSONObject(original.toString());JSONObject settings=invalid.getJSONObject("compilation_settings");if(revision==null)settings.remove("compiler_revision");else settings.put("compiler_revision",revision);
+      write(new File(temporary,"manifest.json"),invalid.toString());
+      try{ModelBundle.load(temporary,Build.SUPPORTED_ABIS[0]);throw new AssertionError("Bad compiler revision accepted");}catch(IOException expected){check(expected.getMessage().contains(Fixtures.REVISION),"Expected revision missing from error");}
+    }
     bad=new JSONObject(original.toString());bad.put("model_sha256","bad");write(new File(temporary,"manifest.json"),bad.toString());
     try{ModelBundle.load(temporary,Build.SUPPORTED_ABIS[0]);throw new AssertionError("Wrong checksum accepted");}catch(IOException expected){}
     // Correct manifest hash cannot make invalid VMFB content executable.

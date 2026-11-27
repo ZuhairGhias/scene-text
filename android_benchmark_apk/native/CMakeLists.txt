@@ -15,7 +15,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_subdirectory(${IREE_SOURCE_DIR} iree EXCLUDE_FROM_ALL)
 add_library(cs521_benchmark SHARED benchmark.cc)
 set_property(TARGET cs521_benchmark PROPERTY CXX_STANDARD 17)
-target_link_libraries(cs521_benchmark PRIVATE iree::runtime iree::hal::drivers::local_task::task_driver iree::hal::local::loaders::embedded_elf_loader iree::task::api log)
+target_link_libraries(cs521_benchmark PRIVATE iree::runtime iree::async::util::proactor_pool iree::hal::drivers::local_task::task_driver iree::hal::local::loaders::embedded_elf_loader iree::task::api log)
 target_link_options(cs521_benchmark PRIVATE "-Wl,-z,max-page-size=16384")
 
 set_target_properties(cs521_benchmark PROPERTIES OUTPUT_NAME benchmark)

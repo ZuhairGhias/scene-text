@@ -1,4 +1,4 @@
-# Fixture implementation verification — 2026-11-27
+# Fixture implementation verification — 2026-11-27 (historical 3.11 runtime)
 
 Scope: source formerly distributed in a ZIP is now exposed directly; imported
 fixture packs, pack-first selection with expandable cases, wrapping controls,
@@ -52,10 +52,12 @@ The normal non-test version 0.2.0 preview APK also built and verified successful
 `db412f917524c98e7277c45c17362385f4593bbf365309c892126079db7bf4ed`.
 It remains an ignored local build artifact. The committed handoff APK is unchanged.
 
-## Remaining release work
+## Release work identified at that checkpoint
 
 Upgrade the compiler/runtime together to IREE 3.13, identify the exact matching
 revision, add the named expected-compiler-revision constant and enforce it before
 ZIP creation and at import. Rebuild native libraries and regenerate smoke/model
 artifacts. Physical-device and x86-64 execution checks remain outstanding.
 The preview APK from this work still embeds the existing 3.11 runtime.
+
+The follow-up 3.13 migration is documented in MIGRATION_3_13.md; this record describes the earlier 0.2.0 build, not the migrated APK.

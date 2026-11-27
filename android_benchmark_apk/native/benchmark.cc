@@ -3,6 +3,8 @@
 #include <memory>
 #include <vector>
 #include "iree/runtime/api.h"
+#include "iree/async/util/proactor_pool.h"
+#include "iree/base/threading/numa.h"
 #include "iree/modules/hal/types.h"
 #include "iree/hal/drivers/local_task/task_device.h"
 #include "iree/hal/local/loaders/embedded_elf_loader.h"
@@ -36,7 +38,14 @@ static iree_status_t make_device(iree_hal_device_t** out){
   iree_hal_allocator_t* allocator=nullptr;
   auto name=iree_make_cstring_view("local-task");
   if(iree_status_is_ok(status))status=iree_hal_allocator_create_heap(name,a,a,&allocator);
-  if(iree_status_is_ok(status))status=iree_hal_task_device_create(name,&params,1,&executor,1,&loader,allocator,a,out);
+  // IREE 3.13 requires a shared async I/O pool. The device retains it.
+  iree_async_proactor_pool_t* pool=nullptr;
+  if(iree_status_is_ok(status))status=iree_async_proactor_pool_create(
+      iree_numa_node_count(),nullptr,iree_async_proactor_pool_options_default(),a,&pool);
+  auto create_params=iree_hal_device_create_params_default();
+  create_params.proactor_pool=pool;
+  if(iree_status_is_ok(status))status=iree_hal_task_device_create(name,&params,1,&executor,1,&loader,allocator,&create_params,a,out);
+  iree_async_proactor_pool_release(pool);
   iree_hal_allocator_release(allocator);iree_task_executor_release(executor);iree_hal_executable_loader_release(loader);
   return status;
 }

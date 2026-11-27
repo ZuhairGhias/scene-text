@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.12.*"
 resolution-markers = [
     "(platform_machine != 'aarch64' and sys_platform == 'linux') or (platform_python_implementation != 'CPython' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')",
@@ -67,8 +67,8 @@ validation = [
 
 [package.metadata]
 requires-dist = [
-    { name = "iree-base-compiler", extras = ["onnx"], specifier = "==3.11.0" },
-    { name = "iree-base-runtime", specifier = "==3.11.0" },
+    { name = "iree-base-compiler", extras = ["onnx"], specifier = "==3.13.0" },
+    { name = "iree-base-runtime", specifier = "==3.13.0" },
     { name = "mmengine", specifier = "==0.10.7" },
     { name = "numpy", specifier = ">=2,<2.3" },
     { name = "opencv-python", specifier = "==4.12.0.88" },
@@ -131,17 +131,17 @@ wheels = [
 
 [[package]]
 name = "iree-base-compiler"
-version = "3.11.0"
+version = "3.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "sympy" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/1f/ae45ccb7edef9eead14eacb0e8b472ce3d72ee3863a0f9eb6c916e09e6e3/iree_base_compiler-3.11.0-cp312-abi3-macosx_13_0_universal2.whl", hash = "sha256:2e9fc888b9044662a14eeba01b6302d75a6118f68874699dcf8f9c7e991a4ee2", size = 71963066, upload-time = "2026-03-19T23:20:15.961Z" },
-    { url = "https://files.pythonhosted.org/packages/24/a3/67dda13e131479d17a5f8c63c0e43bd6674ddc5ff84d49f77b9155a917f8/iree_base_compiler-3.11.0-cp312-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1aea934fdc2ebe1dd64e5f2063a96de675a35f0b4856f9ddb76b2df58dfefb87", size = 82753538, upload-time = "2026-03-19T23:20:20.781Z" },
-    { url = "https://files.pythonhosted.org/packages/47/9c/f7cd82016c869ceb37b787b628608b68225c9e7bc46e0de9f18a9932ef3c/iree_base_compiler-3.11.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:99fc3369375405485f11da541a75ef2b153d529fa3712c1d9771c98a35e2669e", size = 83137835, upload-time = "2026-03-19T23:20:26.161Z" },
-    { url = "https://files.pythonhosted.org/packages/ce/9f/f8c8cd7ed546a59266e2e76847f4795549d1451b6be1e3c4bea62192f2e4/iree_base_compiler-3.11.0-cp312-abi3-win_amd64.whl", hash = "sha256:67b3656c473d6dd3059b9ad9676190591f11b77c6e2f785d55e79730be677be7", size = 57917646, upload-time = "2026-03-19T23:20:30.796Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/ed/14d46d679d3cb0c0674480fb8643cf1dbde40050a6f8a1dfeb87fab80466/iree_base_compiler-3.13.0-cp312-abi3-macosx_13_0_universal2.whl", hash = "sha256:31143d2b12736b37e3ad197aeb65bb18ef42baa18eb78db1243f2d882c1e46ec", size = 68153284, upload-time = "2026-10-19T11:12:41.028Z" },
+    { url = "https://files.pythonhosted.org/packages/62/2d/d470fc9278ecbc4dfd0d43dea6f45557f6b190d8c49eb29481888108e7aa/iree_base_compiler-3.13.0-cp312-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:230aec9b5d63c49f3f1ba228c35a7ce950075ce7b7780b786c85fa6fb0be3dbb", size = 84974273, upload-time = "2026-10-19T11:13:28.384Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/82/a6fa7086b3bb0ffc5453a2133de6141f82dfe502ed4d0634138c3c5a7cea/iree_base_compiler-3.13.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d09d2ebd8955d3eeeab5677007c3d26830c8585c61a0e0ccdfc020b63c129e6f", size = 83634623, upload-time = "2026-10-19T11:13:42.262Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/23/5f7ddd5fb3cbeb662357a0964cc7649f6b5961f0e645eee661440b6e2e25/iree_base_compiler-3.13.0-cp312-abi3-win_amd64.whl", hash = "sha256:0b3dfcacef9e889e97365d94f2751893371ae92396fb8b27a790cfb8b2c14d8b", size = 62501131, upload-time = "2026-10-19T11:13:53.783Z" },
 ]
 
 [package.optional-dependencies]
@@ -151,17 +151,17 @@ onnx = [
 
 [[package]]
 name = "iree-base-runtime"
-version = "3.11.0"
+version = "3.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ml-dtypes" },
     { name = "numpy" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/9f/123ed3bc84f3a390ac7594a5219a70ae2ae35ac0b58ed54c0c0711c6d881/iree_base_runtime-3.11.0-cp312-abi3-macosx_13_0_universal2.whl", hash = "sha256:5f30d5666b6d007a781d9f7b6094664c64e3c30a379d1c1011b8ee299422c61e", size = 4101155, upload-time = "2026-03-19T23:20:54.707Z" },
-    { url = "https://files.pythonhosted.org/packages/10/21/4e7907106c2ebef71f607ed9b6250b6337c4fedec3a230d84b1912d04e70/iree_base_runtime-3.11.0-cp312-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:7b428bebe14ba5f16f838c6651c3d3ed8ff36c1933c0ec212c2dc8d212a0e919", size = 8432745, upload-time = "2026-03-19T23:20:56.369Z" },
-    { url = "https://files.pythonhosted.org/packages/20/dc/c1db63d258ff5e484f1c739aa5cafd9ad9fcc7e8ffd914869937b6fc28ca/iree_base_runtime-3.11.0-cp312-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:b3ff2b214780871d5677994b82332f9d1bae365a2e115c928464bd15ab5a5098", size = 8308112, upload-time = "2026-03-19T23:20:58.799Z" },
-    { url = "https://files.pythonhosted.org/packages/0f/f4/1269abdde6e65b25e6468c6eef9e8c90c402cb951fcb5bb44969c97851de/iree_base_runtime-3.11.0-cp312-abi3-win_amd64.whl", hash = "sha256:796f999394bb573b69edf47d45d7d221554704f30363f9d5553d170ea2f58054", size = 6528550, upload-time = "2026-03-19T23:21:00.981Z" },
+    { url = "https://files.pythonhosted.org/packages/97/6a/f8b6a7adf8ff691bfc198732eec18b69aa8f150341a9d80e7a6686bcacb9/iree_base_runtime-3.13.0-cp312-abi3-macosx_13_0_universal2.whl", hash = "sha256:1e7761c5b3f8210d86774e6ef6b5eb05d0f0dea22dde14ff11cb728a84da0e3c", size = 8070468, upload-time = "2026-10-19T11:15:26.968Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/2f/001955c5c4681fcc032a5f456a76b2b89020690bc4ac28346261b65e4064/iree_base_runtime-3.13.0-cp312-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2a46a517c7dbdaa8701f9ee324dd94089af51a8251f36bd689949ee37e30d1d1", size = 15488841, upload-time = "2026-10-19T11:15:31.424Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/23/c08210f1bedb87e66d1bf815efc42daaeb8ddbe18c0edc47dd69750352d8/iree_base_runtime-3.13.0-cp312-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:e342bf407010dd42ee2fb431ab763d97c6ebbcad0762c1e843806db3db31572c", size = 15120024, upload-time = "2026-10-19T11:15:36.499Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/b9/b78c9e1551811620940cffdb16ccf8d30d5eb72da0f1220069fa47012ca1/iree_base_runtime-3.13.0-cp312-abi3-win_amd64.whl", hash = "sha256:7e850a228ae1f7db46f3af8b212d3dce1bd0ac654bc017e2e3f413fc1bae31dd", size = 12612448, upload-time = "2026-10-19T11:15:40.999Z" },
 ]
 
 [[package]]

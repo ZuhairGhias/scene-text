@@ -12,7 +12,7 @@ public final class ModelBundle {
     JSONObject m=new JSONObject(Fixtures.text(mf));
     if(m.getInt("format_version")!=1)throw new IOException("Unsupported bundle format");
     for(String key:new String[]{"name","variant","entry_point","fixture_id","runtime_revision","target_abi","cpu_target","model_sha256"})if(m.getString(key).isEmpty()||m.getString(key).length()>256)throw new IOException("Invalid "+key);
-    if(!Fixtures.REVISION.equals(m.getString("runtime_revision")))throw new IOException("IREE runtime revision mismatch");
+    if(!Fixtures.REVISION.equals(m.getString("runtime_revision")))throw new IOException("IREE runtime revision mismatch: expected "+Fixtures.REVISION+"; got "+m.getString("runtime_revision"));
     if(!abi.equals(m.getString("target_abi")))throw new IOException("Model targets "+m.getString("target_abi")+"; this APK runs "+abi);
     if(!"generic".equals(m.getString("cpu_target")))throw new IOException("Only generic CPU targets are supported");
     if(!"float32".equals(m.getString("input_dtype"))||!"float32".equals(m.getString("output_dtype")))throw new IOException("Only float32 interfaces are supported");
@@ -21,7 +21,8 @@ public final class ModelBundle {
     if(!entry.equals(m.getString("entry_point")))throw new IOException("Unsupported entry point");
     if(m.getInt("input_count")!=(Fixtures.ADD.equals(id)?2:1))throw new IOException("Input count mismatch");
     checkShape(m.getJSONArray("input_shape"),Fixtures.inputShape(id));checkShape(m.getJSONArray("output_shape"),Fixtures.outputShape(id));
-    if(m.getJSONObject("compilation_settings").length()==0)throw new IOException("Missing compilation provenance");
+    JSONObject settings=m.optJSONObject("compilation_settings");Object compiler=settings==null?null:settings.opt("compiler_revision");
+    if(!(compiler instanceof String)||!Fixtures.REVISION.equals(compiler))throw new IOException("compiler_revision mismatch: expected "+Fixtures.REVISION+"; got "+String.valueOf(compiler));
     File model=new File(d,"model.vmfb");if(!model.isFile()||model.length()==0||model.length()>128L*1024*1024)throw new IOException("Invalid model size");
     if(!Core.sha256(model).equals(m.getString("model_sha256")))throw new IOException("Model checksum mismatch");
     return new ModelBundle(d,m);

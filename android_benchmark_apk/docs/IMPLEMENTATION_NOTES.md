@@ -1,13 +1,16 @@
 # Implementation decisions
 
-Approved scope: importable VMFB bundles, pinned CPU IREE runtime, built-in addition/DBNet fixture, two workers, 10 warmups/50 measurements, numerical agreement distinct from detection quality, offline APK, Markdown/JSON export.
+The APK source is maintained directly in this repository. The source ZIP was retired.
 
-- Standalone directory requested by user: no changes to `cs521-scene-text`.
-- Java platform UI and manual SDK build replace the proposed Kotlin/Gradle scaffold. This avoids adding network dependencies and uses the installed API 33 toolchain. Native execution remains JNI plus IREE as designed.
-- Runtime execution is a private secondary app process, not an Android isolated-UID service (which would lose direct access to imported files). This protects UI availability after a native crash; it is not a security sandbox for untrusted native code.
-- Import bounds and CPU-generic-only policy reduce accidental incompatibility; declared target features cannot prove a malicious model is safe.
-- No timing aggregates for incomplete runs. Finite numerical mismatch permits timing with a conspicuous agreement FAIL; invalid/non-finite output stops the run.
-- Default APK uses a local development signing key and targets API 33; internal sideload distribution only. New Android versions/16 KiB devices require additional physical-device validation.
-- Original repository and upstream source are read-only inputs; native build outputs stay under this directory.
+- Java platform UI and manual SDK build use JDK 13, Android API 33 tools and Java 8-compatible output. Native execution uses JNI and IREE 3.13.0 CPU local-task.
+- Models and fixtures are separate imports. A model's legacy fixture_id identifies its semantic interface contract; a selected case has its own pack/case identity and actual tensor hashes.
+- Packs are the primary selection level. Individual cases are collapsed by default. Controls fill available width, wrap text, and grow above their minimum touch heights.
+- Cases run sequentially, each with a correctness check, 10 warmups and 50 measurements at two workers. Reports retain each case independently and never combine different-case latencies.
+- Execution completion and numerical agreement are separate. Finite mismatch permits timing with agreement FAIL. Invalid/nonfinite output stops execution. Incomplete cases have no summary statistics.
+- The service runs in a private secondary app process to keep the UI available after native failure. It is not a security sandbox for untrusted compiled models.
+- The compiler revision constant is EXPECTED_COMPILER_REVISION in tools/package_model.py. The builder imports it; Java's matching pin and smoke assets are checked before packaging. Model packager and importer reject missing/mismatched compiler records.
+- Native reuse requires revision/ABI/hash build provenance. Full builds use the matching source and host generators. Old bytecode and libraries are rebuilt, never relabeled.
+- Imported packs are immutable by ID. Changed inputs/references/provenance need new versioned IDs. Hashes detect corruption but do not authenticate a pack or prove model semantics.
+- Signing keys, downloaded toolchains and intermediate builds stay ignored. The APK is internally sideloaded; physical phones, x86-64 execution and newer-device compatibility require separate validation.
 
-Verification observations and any limitations are recorded in `VERIFICATION.md` when testing is complete.
+See USAGE.md for the user workflow, MIGRATION_3_13.md for rebuilding, and the verification records for actual test evidence.

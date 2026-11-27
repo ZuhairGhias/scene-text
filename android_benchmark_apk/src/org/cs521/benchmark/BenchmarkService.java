@@ -61,7 +61,7 @@ public class BenchmarkService extends Service {
     JSONObject r=new JSONObject();JSONArray samples=new JSONArray();long handle=0;
     try{
       ModelBundle model=ModelBundle.load(new File(b.getString("model")),Build.SUPPORTED_ABIS[0]);String id=model.manifest.getString("fixture_id");
-      r.put("schema_version",1).put("app_version","0.2.0").put("status","RUNNING").put("execution","NOT EVALUATED").put("agreement","NOT EVALUATED");
+      r.put("schema_version",1).put("app_version","0.3.0").put("status","RUNNING").put("execution","NOT EVALUATED").put("agreement","NOT EVALUATED");
       r.put("model_name",model.manifest.getString("name")).put("variant",model.manifest.getString("variant")).put("model_sha256",model.manifest.getString("model_sha256")).put("model_manifest",model.manifest);
       r.put("device",Build.MANUFACTURER+" "+Build.MODEL).put("device_fingerprint",Build.FINGERPRINT).put("android",Build.VERSION.RELEASE+" / API "+Build.VERSION.SDK_INT).put("abi",Build.SUPPORTED_ABIS[0]);
       r.put("runtime_revision",Fixtures.REVISION).put("fixture_id",id).put("input_shape",model.manifest.getJSONArray("input_shape")).put("workers",2).put("backend","local-task").put("preset","cpu-2w-10warmup-50measure-v1");

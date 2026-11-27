@@ -88,7 +88,7 @@ References remain numerical checks, not labeled detection-quality evaluation.
 
 ## Reproduce the built-in smoke modules
 
-Use the compiler matching the current runtime pin (the 3.13 migration is pending):
+Use IREE 3.13.0 matching the current runtime pin:
 
 ```bash
 iree-compile assets/fixtures/add.mlir --iree-hal-target-backends=llvm-cpu \
