@@ -5,30 +5,23 @@ numerical precision through a compiler transformation, reducing inference latenc
 while preserving useful detection accuracy. IREE is the initial compiler/runtime;
 ApproxMLIR provides relevant background and is optional infrastructure.
 
-The baseline is pretrained **MMOCR DBNet / ResNet-18 / FPNC on ICDAR2015**. It
-locates text regions as quadrilaterals. This existing model uses standard
-convolutions and unchanged pretrained weights. Training, recognition, translation,
-tracking, and application development are outside scope.
+The current reference is pretrained MMOCR DBNet with a ResNet-18 backbone.
+The compiler transformation and primary mobile backend remain to be selected
+from compatibility checks and measurements.
+Training, text recognition, translation, tracking, and application development
+are outside the current scope.
 
 ## Current Status
 
-- The pretrained detector runs locally and produces probability maps and boxes.
-- The inference adapter matches pinned upstream inference modules exactly on
-  two synthetic inputs and one real scene image; the demo has 22 matching regions.
-- Stock IREE compiles and executes the unchanged network. Its maximum probability
-  difference on the demo is about 4.23e-6; all 22 region geometries match.
-- Local PyTorch block/operator profiles and stock-IREE kernel benchmarks exist.
-- A one-command labeled evaluation/profiling runner is available. On all 500
-  ICDAR2015 test images, PyTorch achieved best-threshold F1 0.8159 versus the
-  checkpoint's published 0.8169. This is close, not exact reproduction.
-- An IREE smoke comparison on five identical labeled images had no measured
-  precision/recall/F1 loss and all prediction-agreement checks passed.
-- Mobile execution, full compiled-dataset evaluation, and the precision
-  transformation remain upcoming work. See [CURRENT_PLAN.md](CURRENT_PLAN.md).
+This branch includes pretrained DBNet inference, ICDAR2015 test-data setup,
+single-image detections, CPU/CUDA latency measurement, and GPU module profiling.
+The ONNX-to-IREE CPU setup smoke test has also passed. Upstream agreement,
+full-test-set accuracy, actual DBNet execution through IREE, ApproxMLIR
+integration, and mobile execution still need reproducible evidence on this branch.
 
-These are feasibility checks and pilot measurements, not published benchmark
-results. The initial IREE control needs further checks of existing compiler
-settings before choosing the final performance baseline.
+See [CURRENT_PLAN.md](CURRENT_PLAN.md) for the active project plan and team
+checklist, including provisional owners, dependencies, completion criteria, and
+course milestones. The exact compiler contribution remains to be confirmed.
 
 ## Getting Started
 
@@ -199,9 +192,11 @@ notices are in `scripts/dbnet.py`; the upstream license is retained in
 
 ## Repository and Reproducibility
 
-`AGENTS.md` defines the default assistance policy. `CURRENT_PLAN.md` tracks work.
-`scripts/` contains setup, detector, validation, and profiling entry points.
-`pyproject.toml` and `uv.lock` specify the reproducible environment.
+- `AGENTS.md`: agent assistance and editing policy.
+- `CURRENT_PLAN.md`: active project plan, team tasks, owners, and completion criteria.
+- `pyproject.toml`, `uv.lock`, `.python-version`: Python environment specification.
+- `scripts/smoke_test.py`: initial compiler/runtime check.
+- `artifacts/`, `models/`, `data/`, `results/`: ignored local outputs and downloads.
 
 Environments, cached source, weights, datasets, generated models, and results
 are ignored. Each run records sources, checksums, precision, shapes, CPU/thread
