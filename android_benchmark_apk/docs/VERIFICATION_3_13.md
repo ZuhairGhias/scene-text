@@ -33,7 +33,20 @@
   non-string, empty, old and version-only compiler-record rejection with expected
   revision in errors; existing ABI/runtime/hash checks; fixture import/selection;
   two-case execution and per-case exports; single/batch cancellation.
-- DBNet imported-pack and built-in regression: running at this checkpoint.
+- DBNet imported pack: **PASS**, 10 warmups and 50 measurements, maximum absolute
+  output difference 3.337860107421875e-6, zero thresholded-pixel changes. The pack
+  was unchanged from the earlier runtime and loaded with the recompiled model.
+- Built-in DBNet regression: **PASS**, including 50 measurements, numerical
+  agreement, runtime/compiler/ABI/hash validation, and export. The overall
+  instrumentation suite explicitly reported PASS for dbnet-small-v1.
+
+## Artifact consistency
+
+Both ABI model bundles were checked for matching compiler/runtime revisions, ABI,
+and VMFB SHA-256. The distribution APK was checked to contain the newly built
+libraries for both ABIs. APK SHA-256:
+`188de32fb0b15310723919580cc32fee745adc11a558beb63ce1806002955301`.
+The lockfile also passes `uv lock --check --offline`.
 
 ## Interpretation and remaining limits
 

@@ -24,6 +24,8 @@ counted as additional benchmark workers.
 4. Perform a full native APK build for both ABIs. Do not reuse 3.11 libraries.
 5. Recompile models with `.venv/bin/iree-compile` from the updated environment,
    record the actual revision/flags/source hash, and package fresh model ZIPs.
+   The repository handoff includes the ARM64 bundle; x86-64 bundles are generated
+   locally and remain ignored build artifacts.
 6. Install the new APK, run addition smoke, and import the new model ZIPs.
    Compatible fixture packs remain usable because their float32 contracts and
    data have not changed. Old imported models intentionally fail validation.
