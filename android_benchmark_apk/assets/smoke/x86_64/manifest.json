@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "name": "Addition smoke test",
+  "variant": "exact",
+  "runtime_revision": "e4a3b0405d7d23554da26403658d0e8c3c5ecf25",
+  "target_abi": "x86_64",
+  "cpu_target": "generic",
+  "entry_point": "module.add",
+  "fixture_id": "addition-v1",
+  "input_count": 2,
+  "input_shape": [
+    4
+  ],
+  "output_shape": [
+    4
+  ],
+  "input_dtype": "float32",
+  "output_dtype": "float32",
+  "model_sha256": "33e7b59172e3588cd13cc59a35573928f3f28d4200bcac45daec67b264c6c6a2",
+  "compilation_settings": {
+    "backend": "llvm-cpu",
+    "cpu": "generic",
+    "api": 29
+  }
+}

@@ -2,9 +2,9 @@
 
 A small, offline Android app for running repeatable IREE CPU benchmarks on a phone or emulator. Teammates import a compiled model bundle, run a fixed input/reference check, measure latency, and export a readable report with raw samples. The APK contains the runtime and test fixtures; DBNet weights are distributed separately.
 
-The initial app supports a built-in addition smoke test and one small DBNet reference fixture. It targets Android API 29+ and includes ARM64/x86-64 native libraries. Execution has been verified on an API 33 ARM64 emulator; physical phones and x86-64 execution remain unverified. See [verification records](verification/VERIFICATION.md).
+The app supports built-in addition and DBNet cases plus importable test packs with pack-level selection and expandable individual cases. It targets Android API 29+ and includes ARM64/x86-64 native libraries. Execution has been verified on an API 33 ARM64 emulator; physical phones and x86-64 execution remain unverified. See [current verification](docs/VERIFICATION.md).
 
-This project is standalone, outside `cs521-scene-text`. Running the APK needs no compiler, Python, Docker, or development environment on the phone.
+The build is self-contained in this repository’s `android_benchmark_apk/` directory. Running the APK needs no compiler, Python, Docker, or development environment on the phone.
 
 ## Choose the instructions you need
 
@@ -12,10 +12,18 @@ This project is standalone, outside `cs521-scene-text`. Running the APK needs no
 | --- | --- | --- |
 | Run the supplied benchmark | APK + matching DBNet bundle; see **Install and use** | No |
 | Compare another compatible DBNet model | Matching compiler/exported model + packager; see **Change a model without rebuilding the APK** | No |
-| Replace the built-in input/reference | Source ZIP + build prerequisites; see **Change a built-in test fixture** | Yes |
-| Add shapes, model interfaces, or a test set | Source changes; see **Different shapes, interfaces, or multiple test cases** | Yes |
+| Import or select new input/reference cases | [Fixture pack guide](docs/FIXTURE_PACKS.md) | No |
+| Add shapes or model interfaces | Source changes; see **Different shapes, interfaces, or multiple test cases** | Yes |
 
-For a teammate handoff, provide this README, `dist/android_benchmark_apk.apk`, the matching `bundles/dbnet-small-fp32-<abi>.zip`, and `dist/android_benchmark_apk-source.zip` if they will modify the app. Extract the source ZIP and run development commands from its `android_benchmark_apk/` directory. The source ZIP excludes model bundles, APKs, native build outputs, signing keys, and external toolchains; obtain those separately.
+Source, tests, build scripts, licenses, and required assets are tracked directly here.
+Run development commands from this directory. The source ZIP is retired. Build
+outputs, signing keys, model bundles, and external toolchains are not source.
+The previously committed APK is the old handoff binary; build version 0.2.0 to use
+importable packs. IREE 3.13 runtime migration and compiler-revision enforcement
+remain deferred; current native libraries are still pinned to 3.11.
+
+See [Importable test packs](docs/FIXTURE_PACKS.md) for selection, file format,
+compatibility, and per-case exports.
 
 Shell examples use Bash on macOS/Linux. On Windows, use a Linux build environment such as WSL with Linux toolchains; the current build script is not validated for native PowerShell. Use host Android tools for device access. Replace `DEVICE_SERIAL` with a value from `adb devices`.
 
@@ -49,6 +57,7 @@ Cancellation is checked between invocations. Leaving the foreground requests can
 - `assets/smoke/<abi>/`: compiled addition modules and manifests.
 - `tools/build.py`: APK build/sign/verify using installed Android tools; no Gradle or third-party Android UI libraries.
 - `tools/package_model.py`: compiled model bundle packager.
+- `tools/package_fixtures.py`: validated input/reference pack creator.
 - `tests/CoreTest.java`: portable unit tests.
 - `tests/android/`: debug-only on-device integration tests, excluded from the distributable APK.
 - `bundles/`: separate model downloads; not part of APK.
@@ -57,7 +66,7 @@ Cancellation is checked between invocations. Leaving the foreground requests can
 
 ## Build prerequisites
 
-Use Python 3, JDK **11**, Android SDK platform 33 and build-tools **33.0.1**, NDK **25.1.8937393/r25b**, CMake **3.29.3**, and Ninja. JDK 21 caused a dex-tool failure with this installed build-tools version; JDK 11 was used successfully. Build scripts use standard SDK command-line tools instead of requiring Gradle downloads.
+Use Python 3, JDK **11**, Android SDK platform 33 and build-tools **33.0.1**, NDK **25.1.8937393/r25b**, CMake **3.29.3**, and Ninja. JDK 21/22 caused a dex-tool failure with this installed build-tools version; JDK 11 was used successfully. Build scripts use standard SDK command-line tools instead of requiring Gradle downloads.
 
 Obtain IREE source revision `e4a3b0405d7d23554da26403658d0e8c3c5ecf25`, with its runtime submodules initialized. Build matching host `iree-flatcc-cli` and `iree-c-embed-data` first. This project's build does not fetch dependencies or modify the IREE source checkout. Existing sibling setup paths may be reused read-only. The compiler is needed separately to regenerate models/smoke modules, not for normal APK packaging.
 
@@ -150,7 +159,9 @@ Copy the ZIP to the phone, choose **Import model bundle**, run the benchmark, an
 
 The already-installed APK keeps its own copy of each imported bundle. Changing a ZIP on your computer or phone does not update that copy: import the new ZIP again.
 
-## Change a built-in test fixture
+## Change a built-in test fixture (developer-only alternative)
+
+For normal test swapping use [importable packs](docs/FIXTURE_PACKS.md); no rebuild is needed. The following changes the APK’s built-in fallback only.
 
 A **fixture** is the fixed input tensor plus the expected output from a trusted reference. It is stored inside the APK. The current app has one addition fixture and one DBNet fixture; it does not import image datasets, let the user select arbitrary fixtures, or iterate over a test set.
 
@@ -261,10 +272,10 @@ These are code extensions, not just asset replacements:
 | Different entry point or input count | Allowed interface in `ModelBundle.java`; fixture inputs in `Fixtures.java`; packager manifest; native interface if needed |
 | Non-float32 data or multiple outputs | `ModelBundle.java`, packager, JNI bridge, and `native/benchmark.cc`; native output reading currently requires exactly one float32 output |
 | Inputs with different shapes | Extend the JNI input contract: it currently applies one shared shape to every input |
-| Several fixtures in one APK | Replace the addition-versus-DBNet branches with explicit fixture definitions; extend importer/packager validation, metadata loading, and report identity for each fixture |
-| Automatically benchmark a test set | Add a fixture iteration workflow in `BenchmarkService.java`, per-fixture results/export, progress and cancellation rules, and a clear aggregation policy |
+| Several same-contract fixtures | Import a fixture pack; no rebuild needed |
+| Benchmark a selected test set | Select packs or expand individual tests; each case runs and exports separately |
 
-For a test set, define whether each case gets its own warmup and measurement session. Report each case separately before any dataset aggregate; do not mix 50 repeats of one image with one pass over 50 different images as if they measured the same workload. Each reference must correspond to its own exact input. Labeled precision/recall/F1 still requires a separate evaluation pipeline.
+Each selected case gets its own warmup and measurement session. Report each case separately before any dataset aggregate; do not mix 50 repeats of one image with one pass over 50 different images as if they measured the same workload. Each reference must correspond to its own exact input. Labeled precision/recall/F1 still requires a separate evaluation pipeline.
 
 ## Change the benchmark preset
 
