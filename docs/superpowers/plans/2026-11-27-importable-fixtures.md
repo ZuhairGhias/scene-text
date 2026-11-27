@@ -9,8 +9,10 @@ User authorized implementation and testing on November 27; IREE 3.13 migration a
 - [x] Write failing packager tests for multi-case round trip, malformed metadata, nonfinite/wrong-sized tensors, duplicate identities, and no output on rejection. Implement tools/package_fixtures.py with standard library only.
 - [x] Write Android tests for pack import, integrity/compatibility rejection, and sequential per-case execution/export/cancellation. Implement FixturePack.java with bounded flat extraction and exact entry-set validation.
 - [x] Wire individual checkboxes and per-pack select/clear controls; persist imports, snapshot selection at start, block changes during run. Extend service and reports for batches while retaining single-run smoke compatibility.
-- [ ] Run Python/JVM checks, compile Java, build test APK using existing native libraries, run Android instrumentation when a device is available. Document precisely what was verified.
+- [x] Run Python/JVM checks, compile Java, build test APK using existing native libraries, run Android instrumentation when a device is available. Document precisely what was verified.
 
 Review focus: path traversal and ZIP expansion; duplicate identities; reference mismatch and finite values; stale selection when model changes; cancelled batches must not report completion or aggregate latency. Imported content is versioned and immutable. Contract declarations are provenance assertions, not independent proof of model semantics.
 
 Ruling: user requested pack-first UI with lower-level case selection and wrapping controls. Implemented collapsed case lists and full-width, wrap-content controls. No runtime revision changes in this pass.
+
+Completed: host APK tests and emulator addition/imported-DBNet suites pass; normal preview built. Repository detector suite blocked by missing optional mmeval. Native rebuild and IREE 3.13 migration remain deferred. Implementation committed as f96743a following user instruction to commit completed tasks.

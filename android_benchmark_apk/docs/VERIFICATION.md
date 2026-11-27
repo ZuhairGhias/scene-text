@@ -39,7 +39,18 @@ The new batch test was first run against the old service and failed because no
 `cases` result existed, then passed after batch support was implemented. Packager
 tests first failed with the new module missing and passed after implementation.
 
-DBNet imported-pack integration: pending final run at time of this note.
+DBNet imported-pack integration also explicitly reported PASS. A pack generated
+by tools/package_fixtures.py from the bundled input/reference loaded into the APK
+without rebuilding or repackaging the model. Both the imported case and built-in
+regression completed 10 warmups and 50 measurements with numerical agreement PASS.
+The imported case recorded max absolute difference 3.21865e-6 and zero thresholded
+pixel changes. These emulator checks establish execution and numerical agreement,
+not physical-phone performance or labeled detection accuracy.
+
+The normal non-test version 0.2.0 preview APK also built and verified successfully:
+`dist/android_benchmark_apk-fixtures-preview.apk` (1,058,285 bytes), SHA-256
+`db412f917524c98e7277c45c17362385f4593bbf365309c892126079db7bf4ed`.
+It remains an ignored local build artifact. The committed handoff APK is unchanged.
 
 ## Remaining release work
 
