@@ -141,6 +141,11 @@ the compiled kernels: on CPU the casts are a small part of the cost.
 - **WSL:** run `export LD_LIBRARY_PATH=/usr/lib/wsl/lib:$LD_LIBRARY_PATH` so IREE
   finds the CUDA driver.
 
+- **DeltaAI / Slurm:** inside an `srun` job, IREE's runtime sees the MPI
+  environment variables Slurm sets and fails with "MPI runtime library not
+  available". Clear them first:
+  `for v in $(env | grep -oE '^(PMI|PMIX|OMPI|MPI|I_MPI|SLURM_MPI)[A-Za-z0-9_]*'); do unset $v; done`
+
 ## Where the FP16 time goes (S3)
 
 `profile_dispatches.py` compiles the FP32 and FP16 versions of one backbone
@@ -170,10 +175,16 @@ installed (the GH200 has it). Without `nsys` it reports only whole-call times.
 
 ### Results: stage 3, pretrained weights, `img_5`
 
-| Device | FP32 (ms) | FP16 (ms) | Speedup |
-| --- | ---: | ---: | ---: |
-| Ryzen 5 7640HS CPU (no FP16 arithmetic) | 268.18 | 605.87 | 0.44x |
-| RTX 4060 Laptop GPU (`sm_89`) | 22.90 | 28.88 | 0.79x |
+| Device | FP16 arithmetic | FP32 (ms) | FP16 (ms) | Speedup | Casts (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Ryzen 5 7640HS CPU (laptop) | no | 268.18 | 605.87 | 0.44x | 5.03 |
+| GH200 Grace Arm CPU (`target-cpu=host`) | yes | 111.91 | 62.94 | **1.78x** | 0.15 |
+| GH200 Grace Arm CPU (`host` + `+fullfp16`) | yes | 172.36 | 124.59 | 1.38x | 0.17 |
+| RTX 4060 Laptop GPU (`sm_89`, laptop) | yes | 22.90 | 28.88 | 0.79x | n/a |
+| GH200 Hopper GPU (`sm_80`, via nsys) | yes | 3.38 | 3.49 | 0.97x | 0.02 |
+
+Whole-call medians of 5 runs; casts are per-call kernel time from the
+profiler. GH200 runs on an NCSA DeltaAI node (IREE 3.13.0, Python 3.12).
 
 Ryzen CPU, kernel time by kind (ms per call):
 
@@ -184,18 +195,32 @@ Ryzen CPU, kernel time by kind (ms per call):
 | precision cast | 0 | 5.03 | +5.03 |
 | all kernels | 276.27 | 629.30 | +353.02 |
 
-**The casts are not the problem on this CPU.** They cost 5 ms of 629 ms. The
+**On the laptop CPU, the casts are not the problem.** They cost 5 ms of 629 ms. The
 FP16 convolutions themselves are 2.3x slower than FP32, because this CPU has
 no FP16 arithmetic and LLVM widens each value to FP32 for the math (the same
 widening seen in the Pixel disassembly). This replaces the earlier guess that
 cast overhead explains the slowdown.
 
+**On an Arm CPU with FP16 arithmetic, FP16 pays off.** On the GH200's Grace
+CPU, compiled for `host`, FP16 stage 3 is 1.78x faster: the convolutions drop
+from 126 ms to 68 ms and the casts cost 0.15 ms. Adding
+`--iree-llvmcpu-target-cpu-features=+fullfp16` made both versions slower (FP32
+112 ms to 172 ms), which suggests the flag replaces the detected feature list
+instead of adding to it; `host` already includes FP16 there. For the phone,
+compile for the phone's actual CPU (`--iree-llvmcpu-target-cpu=<core>` or its
+full feature list) rather than adding `+fullfp16` alone.
+
+**On the GH200 GPU, FP16 is about even (0.97x).** Casts are 0.02 ms, but the
+FP16 convolutions are barely faster than FP32 (2.93 ms to 2.84 ms), so IREE's
+CUDA code for these convolutions is not getting the usual FP16 speedup. This
+is a code-generation question to follow up (tensor-core use, `sm_80` target on
+Hopper).
+
 For comparison, on an x86 CPU that does have FP16 arithmetic (`avx512_fp16`;
 random weights in the checkpoint's format), stage 3 in FP16 was 3.1x faster
 and the casts cost 0.015 ms. So whether FP16 pays off depends on the target
-having FP16 arithmetic and on the compiler being told about it. Next: per-kernel
-CUDA times with `nsys`, and the Arm check with `--cpu-features +fullfp16` on the
-GH200.
+having FP16 arithmetic and on the compiler targeting it. Across every device
+the casts are a small part of the cost.
 
 ## Limits of these experiments
 
