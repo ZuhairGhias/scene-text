@@ -1,0 +1,30 @@
+{
+  "format_version": 1,
+  "name": "Addition smoke",
+  "variant": "fp32",
+  "runtime_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
+  "target_abi": "x86_64",
+  "cpu_target": "generic",
+  "entry_point": "module.add",
+  "fixture_id": "addition-v1",
+  "input_count": 2,
+  "input_shape": [
+    4
+  ],
+  "output_shape": [
+    4
+  ],
+  "input_dtype": "float32",
+  "output_dtype": "float32",
+  "model_sha256": "89d1d1a437bac1a61a65755756f1a51c7ed31d4d5192ab00ea47995fb8b50ee1",
+  "compilation_settings": {
+    "compiler_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
+    "compiler_version": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+    "source_mlir_sha256": "dc915406cbae76f2dbc12b62f3a1c604d4e94d1bad436bec192d39ebc9c50a00",
+    "flags": [
+      "--iree-hal-target-backends=llvm-cpu",
+      "--iree-llvmcpu-target-triple=x86_64-none-linux-android29",
+      "--iree-llvmcpu-target-cpu=generic"
+    ]
+  }
+}

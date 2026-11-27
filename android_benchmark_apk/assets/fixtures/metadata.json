@@ -1,0 +1,63 @@
+{
+  "model": "MMOCR DBNet ResNet18 FPNC ICDAR2015",
+  "source_version": "MMOCR v1.0.1",
+  "adapter": "inference-only; upstream inference-module checks are separate from dataset evaluation",
+  "checkpoint_url": "https://download.openmmlab.com/mmocr/textdet/dbnet/dbnet_resnet18_fpnc_1200e_icdar2015/dbnet_resnet18_fpnc_1200e_icdar2015_20220825_221614-7c0e94f2.pth",
+  "checkpoint_sha256": "7c0e94f2f52e014fa423f489e059640e10f765f3c34f38b80454d7b850174cfb",
+  "loaded_tensors": 143,
+  "excluded_training_branch_tensors": 15,
+  "image_url": "https://raw.githubusercontent.com/open-mmlab/mmocr/v1.0.1/demo/demo_text_det.jpg",
+  "image_sha256": "b3b83c612a0e05196b15ccf503563711267766cc6a47b5622c44e102ac4c6a92",
+  "original_hw": [
+    276,
+    460
+  ],
+  "resized_hw": [
+    192,
+    320
+  ],
+  "input_shape": [
+    1,
+    3,
+    192,
+    320
+  ],
+  "scale_xy": [
+    0.6956521739130435,
+    0.6956521739130435
+  ],
+  "precision": "float32",
+  "mask_threshold": 0.3,
+  "score_threshold": 0.3,
+  "unclip_ratio": 1.5,
+  "cpu": "Apple M1 Pro",
+  "platform": "macOS-26.2-arm64-arm-64bit",
+  "logical_cpus": 10,
+  "threads": 2,
+  "interop_threads": 1,
+  "opencv_threads": 1,
+  "mkldnn_enabled": true,
+  "versions": {
+    "torch": "2.8.0",
+    "torchvision": "0.23.0",
+    "numpy": "2.2.6",
+    "opencv-python": "4.12.0.88",
+    "iree-base-compiler": "3.11.0"
+  },
+  "warmups": 1,
+  "iterations": 3,
+  "profile_iterations": 1,
+  "timing_scope": "CPU warm inference; excludes downloads, model load and image decoding",
+  "profile_note": "Disjoint block inclusive times; profiler adds overhead. Use uninstrumented timing for latency.",
+  "accuracy_note": "Demo has no ground truth; no detection accuracy metric has been measured.",
+  "mobile_note": "Local development machine only; not mobile performance.",
+  "git_base_commit": "fadec4be8a5d4452e47c02ac2951f01fa6d6be3e",
+  "source_sha256": {
+    "dbnet.py": "f4d82d10905426c71911ccf95f2a45784a4d78a253de0d4ffdcc858cb6b647eb",
+    "profile_detector.py": "c131ae0df80c453e99ddfdb2117547bdaab8fe0f323414a5c2795922f3f1d8b0"
+  },
+  "created_utc": "2026-10-28T22:20:24.800339+00:00",
+  "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+  "reference_sha256": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085",
+  "fixture_id": "dbnet-small-v1"
+}

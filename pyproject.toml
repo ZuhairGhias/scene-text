@@ -1,7 +1,7 @@
 [project]
 name = "cs521-scene-text"
 version = "0.1.0"
-description = "Early IREE experiments for English scene-text detection on mobile"
+description = "Selective reduced-precision compilation for mobile scene-text detection"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "iree-base-compiler[onnx]==3.13.0",
@@ -15,6 +15,10 @@ dependencies = [
     "torch==2.8.0",
     "torchvision==0.23.0",
 ]
+
+[dependency-groups]
+validation = ["mmcv-lite==2.0.1"]
+evaluation = ["mmeval==0.2.1", "scipy==1.16.2"]
 
 [tool.uv]
 package = false
