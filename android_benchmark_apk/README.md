@@ -29,11 +29,14 @@ Shell examples use Bash on macOS/Linux. On Windows, use a Linux build environmen
 
 ## Install and use
 
-1. Install `dist/android_benchmark_apk.apk` on Android API 29 or newer. This is an internally distributed, development-key-signed APK, not a Play Store release.
-2. Open **Model Benchmark** and run **Run built-in addition test**. Require COMPLETE and numerical agreement PASS.
-3. Copy `bundles/dbnet-small-fp32-arm64-v8a.zip` to an ARM64 phone (or use the x86_64 bundle on an x86_64 emulator).
-4. Choose **Import model bundle**, select the ZIP, and choose **Run benchmark**.
-5. Keep the app foregrounded until completion. Choose **Export report ZIP** and select a destination in Android's file picker. The ZIP contains `report.md`, `results.json`, and `samples.csv`.
+1. Install `dist/android_benchmark_apk.apk` on Android API 29+ and run **Run built-in addition test**. Require COMPLETE and agreement PASS.
+2. Transfer the model ZIP for your device ABI and choose **Import model bundle**.
+3. Use the built-in reference, or choose **Import test pack** and select compatible packs. **Select all / clear all** operates per pack; **Choose individual tests** expands case checkboxes for a subset.
+4. Choose **Run selected tests** and keep the app in the foreground. Every case gets its own correctness check, 10 warmups and 50 measured invocations.
+5. Choose **Export report ZIP**. Batches contain per-case reports and raw samples, without combined timing statistics.
+
+See the [step-by-step usage guide](docs/USAGE.md) for install/transfer commands,
+NumPy conversion, pack creation, selection rules, cancellation, exports, and troubleshooting.
 
 The app needs no network, camera, or broad storage permissions. Model loading executes native compiled code: only import bundles from trusted teammates. Format checks and hashes detect incompatibility/corruption; they do not establish trust.
 
@@ -45,7 +48,7 @@ Inputs are prepared before timing. Model loading, prior-output release, preproce
 
 DBNet fixture: float32 `[1,3,192,320]` input and `[1,192,320]` output. Numerical agreement requires `abs(actual-reference) <= 1e-4 + 1e-4*abs(reference)`. Non-finite or wrongly shaped outputs fail execution. Finite outputs outside tolerance can finish timing, but agreement remains FAIL. Addition requires exact output `[11,22,33,44]`.
 
-This one unlabeled fixture does not measure detection precision, recall, or F1. It does not implement preprocessing/postprocessing timings or PyTorch block rankings. Compare runs only on the same device, fixture, runtime, and preset. Thermal state is recorded before/after; it cannot prove constant clocks throughout a run.
+These numerical fixture checks do not measure detection precision, recall, or F1. It does not implement preprocessing/postprocessing timings or PyTorch block rankings. Compare runs only on the same device, fixture, runtime, and preset. Thermal state is recorded before/after; it cannot prove constant clocks throughout a run.
 
 Cancellation is checked between invocations. Leaving the foreground requests cancellation. A stalled operation exceeding 120 seconds or cancellation that cannot finish within three seconds terminates the benchmark process. Such runs are incomplete; abrupt termination can lose samples since the last persistent record. The UI lives in a different process.
 
@@ -66,14 +69,14 @@ Cancellation is checked between invocations. Leaving the foreground requests can
 
 ## Build prerequisites
 
-Use Python 3, JDK **11**, Android SDK platform 33 and build-tools **33.0.1**, NDK **25.1.8937393/r25b**, CMake **3.29.3**, and Ninja. JDK 21/22 caused a dex-tool failure with this installed build-tools version; JDK 11 was used successfully. Build scripts use standard SDK command-line tools instead of requiring Gradle downloads.
+Use Python 3, JDK **13**, Android SDK platform 33 and build-tools **33.0.1**, NDK **25.1.8937393/r25b**, CMake **3.29.3**, and Ninja. Set JAVA_HOME to your JDK 13 home; installing it alone does not switch the active build toolchain. Build scripts use standard SDK command-line tools instead of requiring Gradle downloads.
 
 Obtain IREE source revision `e4a3b0405d7d23554da26403658d0e8c3c5ecf25`, with its runtime submodules initialized. Build matching host `iree-flatcc-cli` and `iree-c-embed-data` first. This project's build does not fetch dependencies or modify the IREE source checkout. Existing sibling setup paths may be reused read-only. The compiler is needed separately to regenerate models/smoke modules, not for normal APK packaging.
 
 Set these variables for your own machine:
 
 ```bash
-export JAVA_HOME=/path/to/jdk-11
+export JAVA_HOME=/path/to/jdk-13
 export ANDROID_SDK_ROOT=/path/to/android-sdk
 export ANDROID_NDK=/path/to/android-ndk-r25b
 export IREE_SOURCE_DIR=/path/to/pinned-iree-source
@@ -163,7 +166,7 @@ The already-installed APK keeps its own copy of each imported bundle. Changing a
 
 For normal test swapping use [importable packs](docs/FIXTURE_PACKS.md); no rebuild is needed. The following changes the APK’s built-in fallback only.
 
-A **fixture** is the fixed input tensor plus the expected output from a trusted reference. It is stored inside the APK. The current app has one addition fixture and one DBNet fixture; it does not import image datasets, let the user select arbitrary fixtures, or iterate over a test set.
+A **fixture** is the fixed input tensor plus the expected output from a trusted reference. It is stored inside the APK. The app ships one addition fixture and one DBNet fixture and also imports compatible preprocessed cases in packs. Raw image datasets are not decoded by the APK.
 
 The simplest supported development change is to replace the DBNet test image while retaining its current shapes. This requires an APK rebuild and a new fixture ID. The steps below describe that replacement, not a feature already available in the GUI.
 
