@@ -129,11 +129,15 @@ have no latency summary.
 ## 6. Export and share
 
 Choose **Export report ZIP**, select a destination, and transfer that file back
-to your computer. A single built-in case exports `results.json`, `report.md`, and
-`samples.csv`. An imported batch exports top-level batch JSON/Markdown plus
+to your computer. A single DBNet case exports `results.json`, `report.md`,
+`samples.csv`, and `output.f32`; the last file is the correctness-invocation
+probability map in little-endian float32 `[1,192,320]` order. Its SHA-256 is in
+`results.json`. Addition cases have no probability map. An imported batch exports top-level batch JSON/Markdown plus
 `cases/1/`, `cases/2/`, etc., each containing those three files. The JSON records
 case/pack identity, actual tensor hashes, model compilation provenance, device,
 completion, agreement, and samples. CSV contains individual invocation timings.
+DBNet case folders also contain `output.f32`. This capture is outside the timed
+invocations, so the benchmark timing boundary is unchanged.
 
 Export each run before starting another if you need easy access through the UI:
 the screen exposes the latest result, not a history browser. Keep the matching

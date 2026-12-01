@@ -7,6 +7,7 @@ The app supports built-in addition and DBNet cases plus importable test packs wi
 The build is self-contained in this repository’s `android_benchmark_apk/` directory. Running the APK needs no compiler, Python, Docker, or development environment on the phone.
 
 See [changes by version](docs/CHANGES.md) and the [detailed usage guide](docs/USAGE.md).
+For paired FP32/candidate detection checks, see the [quality-check workflow](docs/CANDIDATE_QUALITY_CHECK.md).
 
 ## Choose the instructions you need
 

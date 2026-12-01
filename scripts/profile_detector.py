@@ -100,6 +100,10 @@ def write_csv(path, rows):
 
 
 def cpu_name():
+    if platform.system() == "Darwin":
+        return subprocess.check_output(
+            ["sysctl", "-n", "machdep.cpu.brand_string"], text=True
+        ).strip()
     for line in Path("/proc/cpuinfo").read_text().splitlines():
         if line.startswith("model name"):
             return line.split(":", 1)[1].strip()

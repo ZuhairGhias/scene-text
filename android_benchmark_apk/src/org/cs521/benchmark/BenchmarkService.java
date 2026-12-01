@@ -3,6 +3,8 @@ import android.app.*;
 import android.content.*;
 import android.os.*;
 import java.io.*;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -78,6 +80,13 @@ public class BenchmarkService extends Service {
       r.put("execution",a.finite?"PASS":"FAIL").put("agreement",a.pass?"PASS":"FAIL").put("output_finite",a.finite);
       if(a.finite)r.put("max_absolute_difference",a.maxAbs).put("mean_absolute_difference",a.meanAbs).put("threshold_0_3_pixel_changes",a.flipped);
       if(!a.finite)throw new IllegalStateException("Output contains non-finite values");
+      if(!Fixtures.ADD.equals(id)){
+        ByteBuffer bytes=ByteBuffer.allocate(out.length*4).order(ByteOrder.LITTLE_ENDIAN);
+        for(float value:out)bytes.putFloat(value);
+        File map=new File(caseDir,"output.f32");
+        try(FileOutputStream stream=new FileOutputStream(map)){stream.write(bytes.array());}
+        r.put("output_sha256",Core.sha256(map));
+      }
       for(int i=0;i<10;i++){checkpoint();tell(PROGRESS,"Warmup "+(i+1)+" / 10");NativeEngine.invoke(handle);r.put("warmups_completed",i+1);}
       for(int i=0;i<50;i++){checkpoint();tell(PROGRESS,"Measuring "+(i+1)+" / 50");samples.put(NativeEngine.invoke(handle));r.put("measurements_completed",i+1);}
       checkpoint();double[] values=new double[50];for(int i=0;i<50;i++)values[i]=samples.getDouble(i);

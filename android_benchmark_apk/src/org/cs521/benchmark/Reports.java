@@ -19,7 +19,7 @@ public final class Reports {
       return batch.toString();
     }
     StringBuilder b=new StringBuilder("# Android DBNet / IREE CPU benchmark\n\n");
-    for(String key:new String[]{"model_name","variant","device","android","abi","app_version","runtime_revision","fixture_id","fixture_pack_id","fixture_contract","input_shape","workers","preset","warmups_completed","measurements_completed","model_sha256","input_sha256","reference_sha256","started_utc","finished_utc"})if(r.has(key))b.append("- ").append(key).append(": ").append(safe(r.get(key))).append('\n');
+    for(String key:new String[]{"model_name","variant","device","android","abi","app_version","runtime_revision","fixture_id","fixture_pack_id","fixture_contract","input_shape","workers","preset","warmups_completed","measurements_completed","model_sha256","input_sha256","reference_sha256","output_sha256","started_utc","finished_utc"})if(r.has(key))b.append("- ").append(key).append(": ").append(safe(r.get(key))).append('\n');
     b.append("\n## Outcomes\n\n- Completion: ").append(r.optString("status","UNKNOWN"));
     b.append("\n- Execution: ").append(r.optString("execution","NOT EVALUATED"));
     b.append("\n- Numerical agreement: ").append(r.optString("agreement","NOT EVALUATED"));
@@ -39,10 +39,15 @@ public final class Reports {
     JSONObject r=new JSONObject(Fixtures.text(new File(dir,"results.json")));
     try(ZipOutputStream z=new ZipOutputStream(stream)){
       put(z,"report.md",markdown(r));put(z,"results.json",r.toString(2));
-      if(r.has("cases")){JSONArray cases=r.getJSONArray("cases");for(int i=0;i<cases.length();i++){JSONObject c=cases.getJSONObject(i);String prefix="cases/"+(i+1)+"/";put(z,prefix+"results.json",c.toString(2));put(z,prefix+"report.md",markdown(c));put(z,prefix+"samples.csv",csv(c));}}
-      else put(z,"samples.csv",csv(r));
+      if(r.has("cases")){JSONArray cases=r.getJSONArray("cases");for(int i=0;i<cases.length();i++){JSONObject c=cases.getJSONObject(i);String prefix="cases/"+(i+1)+"/";put(z,prefix+"results.json",c.toString(2));put(z,prefix+"report.md",markdown(c));put(z,prefix+"samples.csv",csv(c));putOutput(z,new File(dir,prefix+"output.f32"),prefix+"output.f32",c);}}
+      else{put(z,"samples.csv",csv(r));putOutput(z,new File(dir,"output.f32"),"output.f32",r);}
     }
   }
   private static String csv(JSONObject r)throws Exception{StringBuilder csv=new StringBuilder("invocation,milliseconds\n");JSONArray a=r.optJSONArray("samples_ms");if(a!=null)for(int i=0;i<a.length();i++)csv.append(i+1).append(',').append(a.getDouble(i)).append('\n');return csv.toString();}
+  private static void putOutput(ZipOutputStream z,File file,String name,JSONObject r)throws Exception{
+    if(!r.has("output_sha256"))return;
+    if(file.length()!=61440L*4||!Core.sha256(file).equals(r.getString("output_sha256")))throw new IOException("Output map missing or changed");
+    z.putNextEntry(new ZipEntry(name));try(FileInputStream in=new FileInputStream(file)){byte[] bytes=new byte[8192];int n;while((n=in.read(bytes))!=-1)z.write(bytes,0,n);}z.closeEntry();
+  }
   private static void put(ZipOutputStream z,String name,String s)throws IOException{z.putNextEntry(new ZipEntry(name));z.write(s.getBytes("UTF-8"));z.closeEntry();}
 }

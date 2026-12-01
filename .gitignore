@@ -11,3 +11,5 @@ __pycache__/
 /data/*
 !/data/download_icdar2015.sh
 /results/
+/android-output/
+/android-work/

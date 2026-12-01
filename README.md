@@ -203,6 +203,12 @@ are ignored. Each run records sources, checksums, precision, shapes, CPU/thread
 settings, software versions, and timings. Recreate the environment on each machine;
 host-compiled artifacts are not portable phone binaries.
 
+## Android Runtime Builder
+
+The [container guide](containers/README.md) builds IREE runtime executables for
+Android ARM64 and x86-64 from the pinned source and NDK. It produces the runtime
+tools only; model compilation and device checks use the existing project workflow.
+
 ## References and Assistance
 
 - [DBNet paper](https://arxiv.org/abs/1911.08947)
