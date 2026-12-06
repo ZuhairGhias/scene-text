@@ -1,0 +1,82 @@
+{
+  "scope": "Warmed standalone IREE model benchmark real_time, batch size 1; one model in memory per process, without GPU profiling.",
+  "protocol": "Stock, dot, dot, stock in separate processes; five repeats of five iterations per process, omit first two repeats.",
+  "gpu_uri": "vulkan://GPU-37312032203234343820313231320000",
+  "input": "1x3x192x320xf32",
+  "model_sha256": {
+    "stock": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+    "dot": "b24b626ded37b18600479f8a92fce31565e17c0395469568f6c99b2bad2497dc"
+  },
+  "benchmark_sha256": "14c8572693dd1a1d447205782bf6764057f3b1c830956588464e48c430ef10b7",
+  "captures": [
+    {
+      "role": "stock",
+      "file": "1-stock.txt",
+      "ms_per_invocation": [
+        216.27725020080106,
+        231.30775040044682,
+        164.3808696004271,
+        222.36772939868388,
+        214.91894299979322
+      ],
+      "retained": [
+        164.3808696004271,
+        222.36772939868388,
+        214.91894299979322
+      ]
+    },
+    {
+      "role": "dot",
+      "file": "2-dot.txt",
+      "ms_per_invocation": [
+        195.173323200288,
+        221.6822501999559,
+        236.83752100041602,
+        287.8396461986995,
+        262.7855833998183
+      ],
+      "retained": [
+        236.83752100041602,
+        287.8396461986995,
+        262.7855833998183
+      ]
+    },
+    {
+      "role": "dot",
+      "file": "3-dot.txt",
+      "ms_per_invocation": [
+        202.27502639972954,
+        192.65527079915046,
+        201.58468759909738,
+        112.82497939973837,
+        111.40581779982313
+      ],
+      "retained": [
+        201.58468759909738,
+        112.82497939973837,
+        111.40581779982313
+      ]
+    },
+    {
+      "role": "stock",
+      "file": "4-stock.txt",
+      "ms_per_invocation": [
+        154.85210939950775,
+        204.3477865998284,
+        168.63623980098055,
+        200.2032241995039,
+        153.45118780096527
+      ],
+      "retained": [
+        168.63623980098055,
+        200.2032241995039,
+        153.45118780096527
+      ]
+    }
+  ],
+  "device_cleanup": "complete",
+  "median_ms": {
+    "stock": 184.41973200024222,
+    "dot": 219.2111042997567
+  }
+}

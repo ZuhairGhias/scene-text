@@ -1,0 +1,41 @@
+{
+  "compiler": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+  "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+  "comparison": [
+    {
+      "variant": "stock-o1",
+      "flags": [
+        "--iree-hal-target-backends=vulkan-spirv",
+        "--iree-opt-level=O1"
+      ],
+      "module_sha256": "50e8c7139fe7a57fd1270a8fb2878cf6bd0ef1094878116eca0f1533238d5ca1",
+      "identical_existing_builds": [
+        "stock-o0"
+      ]
+    },
+    {
+      "variant": "stock-o1-im2col",
+      "flags": [
+        "--iree-hal-target-backends=vulkan-spirv",
+        "--iree-opt-level=O1",
+        "--iree-global-opt-use-im2col-for-convs"
+      ],
+      "module_sha256": "79283c24b4e81b6306db99f05301a09522b63042edb7e64f25ddc796153d9c8e",
+      "identical_existing_builds": [
+        "stock-im2col"
+      ]
+    },
+    {
+      "variant": "stock-o2-im2col",
+      "flags": [
+        "--iree-hal-target-backends=vulkan-spirv",
+        "--iree-opt-level=O2",
+        "--iree-global-opt-use-im2col-for-convs"
+      ],
+      "module_sha256": "f120f736cadeb6288cc0e45dc93ae4be682d29417212c87f4ab391558d2913ca",
+      "identical_existing_builds": [
+        "stock-o3-im2col"
+      ]
+    }
+  ]
+}

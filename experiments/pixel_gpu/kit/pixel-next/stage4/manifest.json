@@ -1,0 +1,151 @@
+{
+  "model": "stage4-tiles.vmfb",
+  "sha256": "e20991fbf25e80ff3e22940cd255b765ef1fcd755e5defb51ecc782cb4d7dcb0",
+  "compiler": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+  "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+  "control": "../../pixel-baselines/stock-im2col.vmfb",
+  "control_sha256": "79283c24b4e81b6306db99f05301a09522b63042edb7e64f25ddc796153d9c8e",
+  "stock_flags": [
+    "--iree-hal-target-backends=vulkan-spirv",
+    "--iree-global-opt-use-im2col-for-convs"
+  ],
+  "operation": "FP32 GEMM with M=60, N=512, K=4608",
+  "schedule_before": "tile_sizes = [[12, 256], [6, 8], [0, 0, 4]]",
+  "schedule_after": "tile_sizes = [[12, 128], [6, 4], [0, 0, 4]]",
+  "grid_diff": {
+    "dbnet_dispatch_52": {
+      "before": [
+        10,
+        1,
+        1
+      ],
+      "after": [
+        20,
+        1,
+        1
+      ]
+    },
+    "dbnet_dispatch_55": {
+      "before": [
+        10,
+        1,
+        1
+      ],
+      "after": [
+        20,
+        1,
+        1
+      ]
+    },
+    "dbnet_dispatch_58": {
+      "before": [
+        10,
+        1,
+        1
+      ],
+      "after": [
+        20,
+        1,
+        1
+      ]
+    }
+  },
+  "launch_count_including_initializers": 94,
+  "unchanged_shaders": 67,
+  "unchanged_parameters": {
+    "_const.bin": "4285320f28ca62fe86bf76e29345e550ad2173c9c2675b2cc88f9c19bb3e6a53"
+  },
+  "spirv": {
+    "dbnet_dispatch_52": {
+      "control_sha256": "2a03e210d5013fdf011a97d7bd3ed3397ae6127916143e58a889267bec6c70d8",
+      "candidate_sha256": "90b6f5897c4b1366439f0ff1bb02d0ae36eb51177187ed1066b4039351a8eb4a",
+      "control": {
+        "local_size": [
+          32,
+          2,
+          1
+        ],
+        "static_loop_body_instructions": {
+          "fma_v4f32": 48
+        },
+        "declared_float_widths": [
+          32
+        ]
+      },
+      "candidate": {
+        "local_size": [
+          32,
+          2,
+          1
+        ],
+        "static_loop_body_instructions": {
+          "fma_v4f32": 24
+        },
+        "declared_float_widths": [
+          32
+        ]
+      }
+    },
+    "dbnet_dispatch_55": {
+      "control_sha256": "e686e0fd80840e307a2328667c8488747de9fbd0ec302fc7b5584b00896cb2c4",
+      "candidate_sha256": "3e529ab3cd94ba77af636b5a3b68b9fc0aeef204a202cf37eed6a0b06a50102c",
+      "control": {
+        "local_size": [
+          32,
+          2,
+          1
+        ],
+        "static_loop_body_instructions": {
+          "fma_v4f32": 48
+        },
+        "declared_float_widths": [
+          32
+        ]
+      },
+      "candidate": {
+        "local_size": [
+          32,
+          2,
+          1
+        ],
+        "static_loop_body_instructions": {
+          "fma_v4f32": 24
+        },
+        "declared_float_widths": [
+          32
+        ]
+      }
+    },
+    "dbnet_dispatch_58": {
+      "control_sha256": "552affd43ef0b83cd218c1131950e091ba9674769187b0956d61513594c6e95d",
+      "candidate_sha256": "c1b6787474dff023130661ca327978af81d6926ef335f157d326afc88bf0184c",
+      "control": {
+        "local_size": [
+          32,
+          2,
+          1
+        ],
+        "static_loop_body_instructions": {
+          "fma_v4f32": 48
+        },
+        "declared_float_widths": [
+          32
+        ]
+      },
+      "candidate": {
+        "local_size": [
+          32,
+          2,
+          1
+        ],
+        "static_loop_body_instructions": {
+          "fma_v4f32": 24
+        },
+        "declared_float_widths": [
+          32
+        ]
+      }
+    }
+  },
+  "workspace": "/tmp/cs521-stage4-fp32-o3qu8n8u"
+}

@@ -1,0 +1,577 @@
+{
+  "compiler": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+  "flags": [
+    "--iree-hal-target-backends=vulkan-spirv",
+    "--iree-global-opt-use-im2col-for-convs"
+  ],
+  "global_320_reexport_sha256": "67a994ec55d2e552888870ee9b4cd5507b9629f81619bb4f5633db6949d88836",
+  "global_320_original_sha256": "67a994ec55d2e552888870ee9b4cd5507b9629f81619bb4f5633db6949d88836",
+  "fixture": {
+    "source_image": "/home/zuhair/workspaces/cs521-scene-text/data/icdar2015/images/img_260.jpg",
+    "image_id": "img_260",
+    "image_sha256": "5bcc5d5d49819d843721f68f964f41fde606042f6397784c58d77ca3e1f59f1f",
+    "manifest_sha256": "c7992ae5e984bc9913a4c1487a9809b101677faf7f9493bd158c2795f299ab2d",
+    "checkpoint": "/home/zuhair/workspaces/cs521-scene-text/models/dbnet_resnet18_fpnc_1200e_icdar2015_20220825_221614-7c0e94f2.pth",
+    "checkpoint_sha256": "7c0e94f2f52e014fa423f489e059640e10f765f3c34f38b80454d7b850174cfb",
+    "weights_info": {
+      "checkpoint_sha256": "7c0e94f2f52e014fa423f489e059640e10f765f3c34f38b80454d7b850174cfb",
+      "loaded_tensors": 143,
+      "excluded_training_branch_tensors": 15
+    },
+    "comparison_small_cached_input_verified": true,
+    "project_preprocessor_sha256": "f4d82d10905426c71911ccf95f2a45784a4d78a253de0d4ffdcc858cb6b647eb",
+    "project_jax_implementation_sha256": "420befc2080fbc9ecb21895ae3438ade5ce7e90adfadcc0bb37f3940d68f793f",
+    "sizes": {
+      "320": {
+        "original_hw": [
+          720,
+          1280
+        ],
+        "resized_hw": [
+          180,
+          320
+        ],
+        "input_shape": [
+          1,
+          3,
+          192,
+          320
+        ],
+        "scale_xy": [
+          0.25,
+          0.25
+        ],
+        "input_sha256": "09c58bf2fe1200bdf10cac70069c5abf47163eb2eb0447a08d8beb20f842623a",
+        "pytorch_reference_sha256": "84d078c0351a0c1c56a49249ae10ed1bce128a13460073ea7b3183f68db86451",
+        "pytorch_mixed_sha256": "4e1cfd56678c595f82cd965580134bd9a16662895067c465dd73cf0032b800a2",
+        "export_sha256": "334c839090df327702f814b9a858af6c2a8ce82edc2525fc07fd0ebb71509ce2"
+      },
+      "640": {
+        "original_hw": [
+          720,
+          1280
+        ],
+        "resized_hw": [
+          360,
+          640
+        ],
+        "input_shape": [
+          1,
+          3,
+          384,
+          640
+        ],
+        "scale_xy": [
+          0.5,
+          0.5
+        ],
+        "input_sha256": "1acbb51706497de37ed6a64879d7347a319eb4974ec2c3fc0dfbca4aedb18bae",
+        "pytorch_reference_sha256": "9bade3315d7d2dcb72a287d66c08c461d7da592c94c8519c3f831ae02022213a",
+        "pytorch_mixed_sha256": "d93e22ed1ade485483da2892eb8b58605d5f6a322db81c25ed522007117e6e1e",
+        "export_sha256": "fd015f7e2d3857c76af7a5cbefdee1794becbd4efe3264923d249851f035e887"
+      }
+    }
+  },
+  "targets": [
+    "neck.smooth_convs.0.conv",
+    "det_head.binarize.0"
+  ],
+  "modules": {
+    "stock-large": {
+      "module_sha256": "527ad05ce7c9a173e665f70f2d6aedfb8f47aba0fc116597d468e1559ee06291",
+      "compiled_graph_sha256": "3da23c0f3b66f133c4ac87619c55f214a82fe8695e2444a0f6125f35c4f9dbab",
+      "kernels": [
+        {
+          "dispatch": 68,
+          "spirv": "module_dbnet_dispatch_68_dbnet_dispatch_68_matmul_15360x64x2304_f32.spv",
+          "spirv_sha256": "40d005709653215d1bae380b6ea7b1b510475f38dac57973c964fca48478e664",
+          "matmul": "%8 = linalg.matmul ins(%3, %4 : tensor<15360x2304xf32>, tensor<2304x64xf32>) outs(%7 : tensor<15360x64xf32>) -> tensor<15360x64xf32>",
+          "conversions": {},
+          "float_add_mul_fma_widths": {
+            "32": 64
+          },
+          "cooperative_matrix_ops": 0
+        },
+        {
+          "dispatch": 86,
+          "spirv": "module_dbnet_dispatch_86_dbnet_dispatch_86_matmul_15360x64x2304_f32.spv",
+          "spirv_sha256": "bc4dcb3cb8696bd7c363bdd947a08148563fb310d9e40caa5578958b286a33fa",
+          "matmul": "%7 = linalg.matmul ins(%3, %4 : tensor<15360x2304xf32>, tensor<2304x64xf32>) outs(%6 : tensor<15360x64xf32>) -> tensor<15360x64xf32>",
+          "conversions": {},
+          "float_add_mul_fma_widths": {
+            "32": 96
+          },
+          "cooperative_matrix_ops": 0
+        }
+      ],
+      "shader_count": 70,
+      "unbounded_module_sha256": "b228bb12b9ca492ce1fcb247a038f81b8064b564f9106f8aa06b198af2b857be",
+      "changed_dispatches": 13,
+      "total_dispatches": 94,
+      "max_grid_xyz": [
+        61440,
+        16,
+        1
+      ],
+      "max_descriptor_binding_bytes": 397541888,
+      "max_single_allocation_bytes": 397541888,
+      "bounded_ir_sha256": "867b742b2be60b002bf5d6f87991774ec1e7b04853eaa745d97861e4e65f5db4"
+    },
+    "packed-large": {
+      "module_sha256": "9a17115e532638ab13377ead5ed1540a3ed34388876476018b373c7954fe9799",
+      "compiled_graph_sha256": "e90ef233ffa2ec9e669349b19bddc3473bf04ced901406822e2fad3a6014f9e8",
+      "kernels": [
+        {
+          "dispatch": 68,
+          "spirv": "module_dbnet_dispatch_68_dbnet_dispatch_68_matmul_15360x64x2304_f16xf16xf32.spv",
+          "spirv_sha256": "e42baaa52eea5b4774978af61a3bcb80a20f325ab2a9bde71c1fc0252bdfda1f",
+          "matmul": "%8 = linalg.matmul ins(%3, %4 : tensor<15360x2304xf16>, tensor<2304x64xf16>) outs(%7 : tensor<15360x64xf32>) -> tensor<15360x64xf32>",
+          "conversions": {
+            "(16, 32)": 32
+          },
+          "float_add_mul_fma_widths": {
+            "32": 128
+          },
+          "cooperative_matrix_ops": 0
+        },
+        {
+          "dispatch": 86,
+          "spirv": "module_dbnet_dispatch_86_dbnet_dispatch_86_matmul_15360x64x2304_f16xf16xf32.spv",
+          "spirv_sha256": "29cf82d5416cc623e2c25854b2ab5e163c86b13c5cc19481df374eff72d25232",
+          "matmul": "%7 = linalg.matmul ins(%3, %4 : tensor<15360x2304xf16>, tensor<2304x64xf16>) outs(%6 : tensor<15360x64xf32>) -> tensor<15360x64xf32>",
+          "conversions": {
+            "(16, 32)": 32
+          },
+          "float_add_mul_fma_widths": {
+            "32": 160
+          },
+          "cooperative_matrix_ops": 0
+        }
+      ],
+      "shader_count": 71,
+      "unbounded_module_sha256": "1c679ca5ce8138a3bbb6395262cc3e1007eb11f2191b1ca29c9294db15e177af",
+      "changed_dispatches": 13,
+      "total_dispatches": 96,
+      "max_grid_xyz": [
+        61440,
+        16,
+        1
+      ],
+      "max_descriptor_binding_bytes": 397541888,
+      "max_single_allocation_bytes": 397541888,
+      "bounded_ir_sha256": "5c8f4e920164f643dcf71df35dff0ff2de364e7775764d796e812dc33a0e0893"
+    }
+  },
+  "host": {
+    "stock-large": {
+      "host_software": "Mesa lavapipe Vulkan",
+      "tested_module_sha256": "527ad05ce7c9a173e665f70f2d6aedfb8f47aba0fc116597d468e1559ee06291",
+      "output_sha256": "e536e4b5ccecec4e10bbeb8003ba84dcf4d0382d42bd3e468042b59e53862ca4",
+      "vs_pytorch_fp32": {
+        "max_abs": 4.172325134277344e-06,
+        "mean_abs": 8.852494737254801e-09,
+        "outside_1e4": 0,
+        "mask_flips": 0,
+        "pixels": 245760
+      },
+      "vs_pytorch_mixed": {
+        "max_abs": 0.0003069639205932617,
+        "mean_abs": 5.130227123117947e-07,
+        "outside_1e4": 147,
+        "mask_flips": 0,
+        "pixels": 245760
+      },
+      "target": "Exact grid-compliant Android VMFB"
+    },
+    "packed-large": {
+      "host_software": "Mesa lavapipe Vulkan",
+      "tested_module_sha256": "9a17115e532638ab13377ead5ed1540a3ed34388876476018b373c7954fe9799",
+      "output_sha256": "f72889a74cfe71c0e4a1213862410b90065470a32cf5aaea8c37835b6f746f4c",
+      "vs_pytorch_fp32": {
+        "max_abs": 0.00029265880584716797,
+        "mean_abs": 5.143717771716183e-07,
+        "outside_1e4": 158,
+        "mask_flips": 0,
+        "pixels": 245760
+      },
+      "vs_pytorch_mixed": {
+        "max_abs": 3.948807716369629e-05,
+        "mean_abs": 5.296503147178555e-08,
+        "outside_1e4": 0,
+        "mask_flips": 0,
+        "pixels": 245760
+      },
+      "target": "Exact grid-compliant Android VMFB"
+    },
+    "packed_vs_stock_same_sw_device": {
+      "max_abs": 0.0002905130386352539,
+      "mean_abs": 5.10565769218374e-07,
+      "outside_1e4": 154,
+      "mask_flips": 0,
+      "pixels": 245760
+    }
+  },
+  "historical_small": {
+    "stock": {
+      "actual_pixel_image": "img_260",
+      "physical_module_sha256": "79283c24b4e81b6306db99f05301a09522b63042edb7e64f25ddc796153d9c8e",
+      "historical_archive": "/mnt/c/Users/zuhai/Downloads/CS521-DBNet-GPU/pixel-fp16/quality/results/stock-im2col-flush/outputs-500-49b1ba85858448fbb516721448853905.tar",
+      "actual_vs_independent_pytorch": {
+        "max_abs": 2.086162567138672e-06,
+        "mean_abs": 6.6472449766763475e-09,
+        "outside_1e4": 0,
+        "mask_flips": 0,
+        "pixels": 61440
+      }
+    },
+    "packed": {
+      "actual_pixel_image": "img_260",
+      "physical_module_sha256": "29a73ae9e3f2c0ae294a76f0550c87ee8adee13bad141ceccd8c987481c9f19a",
+      "historical_archive": "/mnt/c/Users/zuhai/Downloads/CS521-DBNet-GPU/pixel-fp16/quality/results/packed-both-flush/outputs-500-49b1ba85858448fbb516721448853905.tar",
+      "actual_vs_independent_pytorch": {
+        "max_abs": 2.4944543838500977e-05,
+        "mean_abs": 6.06307537509565e-08,
+        "outside_1e4": 0,
+        "mask_flips": 0,
+        "pixels": 61440
+      },
+      "candidate_reference_source": "Mesa lavapipe host output of exact 320 packed Android module",
+      "candidate_reference_sha256": "65acd5cab526fb596d626115795ec738909d7cb05f78baee4aff8c88184fd587",
+      "historical_pixel_sha256": "3629f29532e00984f1c80e7f1b53f8b0903d1b0bdccd0e177bccf805370ceeae",
+      "host_vs_prior_physical": {
+        "max_abs": 3.075599670410156e-05,
+        "mean_abs": 3.814283999759027e-08,
+        "outside_1e4": 0,
+        "mask_flips": 0,
+        "pixels": 61440
+      }
+    }
+  },
+  "candidate_reference_source": "Mesa lavapipe host output of exact 640 grid-compliant packed Android VMFB",
+  "candidate_reference_sha256": "f72889a74cfe71c0e4a1213862410b90065470a32cf5aaea8c37835b6f746f4c",
+  "grid_legalization": {
+    "stock-large": {
+      "sha256": "527ad05ce7c9a173e665f70f2d6aedfb8f47aba0fc116597d468e1559ee06291",
+      "bounded_ir_sha256": "867b742b2be60b002bf5d6f87991774ec1e7b04853eaa745d97861e4e65f5db4",
+      "unbounded_sha256": "b228bb12b9ca492ce1fcb247a038f81b8064b564f9106f8aa06b198af2b857be",
+      "changed_exports": [
+        {
+          "export": "dbnet_dispatch_1_generic_192x320x7x7x3_f32",
+          "original": [
+            184320,
+            1,
+            1
+          ],
+          "physical": [
+            61440,
+            3,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_6_generic_96x160x3x3x64_f32",
+          "original": [
+            138240,
+            1,
+            1
+          ],
+          "physical": [
+            46080,
+            3,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_21_generic_48x80x3x3x128_f32",
+          "original": [
+            69120,
+            1,
+            1
+          ],
+          "physical": [
+            34560,
+            2,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_67_generic_96x160x3x3x256_f32",
+          "original": [
+            552960,
+            1,
+            1
+          ],
+          "physical": [
+            61440,
+            9,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_71_generic_48x80x3x3x256_f32",
+          "original": [
+            138240,
+            1,
+            1
+          ],
+          "physical": [
+            46080,
+            3,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_88_generic_192x320x2x2x64_f32",
+          "original": [
+            245760,
+            1,
+            1
+          ],
+          "physical": [
+            61440,
+            4,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_91_generic_384x640x2x2x64_f32",
+          "original": [
+            983040,
+            1,
+            1
+          ],
+          "physical": [
+            61440,
+            16,
+            1
+          ],
+          "workgroup_reads": 1
+        }
+      ],
+      "changed_dispatches": 13,
+      "total_dispatches": 94,
+      "max_grid_xyz": [
+        61440,
+        16,
+        1
+      ],
+      "max_descriptor_binding_bytes": 397541888,
+      "max_single_allocation_bytes": 397541888,
+      "physical_execution": "pending",
+      "software_exact": "bitwise-identical to same module before grid repair",
+      "host_check": {
+        "host_software": "Mesa lavapipe Vulkan",
+        "tested_module_sha256": "527ad05ce7c9a173e665f70f2d6aedfb8f47aba0fc116597d468e1559ee06291",
+        "output_sha256": "e536e4b5ccecec4e10bbeb8003ba84dcf4d0382d42bd3e468042b59e53862ca4",
+        "vs_pytorch_fp32": {
+          "max_abs": 4.172325134277344e-06,
+          "mean_abs": 8.852494737254801e-09,
+          "outside_1e4": 0,
+          "mask_flips": 0,
+          "pixels": 245760
+        },
+        "vs_pytorch_mixed": {
+          "max_abs": 0.0003069639205932617,
+          "mean_abs": 5.130227123117947e-07,
+          "outside_1e4": 147,
+          "mask_flips": 0,
+          "pixels": 245760
+        }
+      },
+      "verified_target_shaders": [
+        {
+          "shader": "module_dbnet_dispatch_68_dbnet_dispatch_68_matmul_15360x64x2304_f32.spv",
+          "sha256": "40d005709653215d1bae380b6ea7b1b510475f38dac57973c964fca48478e664",
+          "numeric": {
+            "conversions": {},
+            "float_add_mul_fma_widths": {
+              "32": 64
+            },
+            "cooperative_matrix_ops": 0
+          }
+        },
+        {
+          "shader": "module_dbnet_dispatch_86_dbnet_dispatch_86_matmul_15360x64x2304_f32.spv",
+          "sha256": "bc4dcb3cb8696bd7c363bdd947a08148563fb310d9e40caa5578958b286a33fa",
+          "numeric": {
+            "conversions": {},
+            "float_add_mul_fma_widths": {
+              "32": 96
+            },
+            "cooperative_matrix_ops": 0
+          }
+        }
+      ]
+    },
+    "packed-large": {
+      "sha256": "9a17115e532638ab13377ead5ed1540a3ed34388876476018b373c7954fe9799",
+      "bounded_ir_sha256": "5c8f4e920164f643dcf71df35dff0ff2de364e7775764d796e812dc33a0e0893",
+      "unbounded_sha256": "1c679ca5ce8138a3bbb6395262cc3e1007eb11f2191b1ca29c9294db15e177af",
+      "changed_exports": [
+        {
+          "export": "dbnet_dispatch_1_generic_192x320x7x7x3_f32",
+          "original": [
+            184320,
+            1,
+            1
+          ],
+          "physical": [
+            61440,
+            3,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_6_generic_96x160x3x3x64_f32",
+          "original": [
+            138240,
+            1,
+            1
+          ],
+          "physical": [
+            46080,
+            3,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_21_generic_48x80x3x3x128_f32",
+          "original": [
+            69120,
+            1,
+            1
+          ],
+          "physical": [
+            34560,
+            2,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_67_generic_96x160x3x3x256_f32xf16",
+          "original": [
+            552960,
+            1,
+            1
+          ],
+          "physical": [
+            61440,
+            9,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_71_generic_48x80x3x3x256_f32",
+          "original": [
+            138240,
+            1,
+            1
+          ],
+          "physical": [
+            46080,
+            3,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_88_generic_192x320x2x2x64_f32",
+          "original": [
+            245760,
+            1,
+            1
+          ],
+          "physical": [
+            61440,
+            4,
+            1
+          ],
+          "workgroup_reads": 1
+        },
+        {
+          "export": "dbnet_dispatch_91_generic_384x640x2x2x64_f32",
+          "original": [
+            983040,
+            1,
+            1
+          ],
+          "physical": [
+            61440,
+            16,
+            1
+          ],
+          "workgroup_reads": 1
+        }
+      ],
+      "changed_dispatches": 13,
+      "total_dispatches": 96,
+      "max_grid_xyz": [
+        61440,
+        16,
+        1
+      ],
+      "max_descriptor_binding_bytes": 397541888,
+      "max_single_allocation_bytes": 397541888,
+      "physical_execution": "pending",
+      "software_exact": "bitwise-identical to same module before grid repair",
+      "host_check": {
+        "host_software": "Mesa lavapipe Vulkan",
+        "tested_module_sha256": "9a17115e532638ab13377ead5ed1540a3ed34388876476018b373c7954fe9799",
+        "output_sha256": "f72889a74cfe71c0e4a1213862410b90065470a32cf5aaea8c37835b6f746f4c",
+        "vs_pytorch_fp32": {
+          "max_abs": 0.00029265880584716797,
+          "mean_abs": 5.143717771716183e-07,
+          "outside_1e4": 158,
+          "mask_flips": 0,
+          "pixels": 245760
+        },
+        "vs_pytorch_mixed": {
+          "max_abs": 3.948807716369629e-05,
+          "mean_abs": 5.296503147178555e-08,
+          "outside_1e4": 0,
+          "mask_flips": 0,
+          "pixels": 245760
+        }
+      },
+      "verified_target_shaders": [
+        {
+          "shader": "module_dbnet_dispatch_68_dbnet_dispatch_68_matmul_15360x64x2304_f16xf16xf32.spv",
+          "sha256": "e42baaa52eea5b4774978af61a3bcb80a20f325ab2a9bde71c1fc0252bdfda1f",
+          "numeric": {
+            "conversions": {
+              "(16, 32)": 32
+            },
+            "float_add_mul_fma_widths": {
+              "32": 128
+            },
+            "cooperative_matrix_ops": 0
+          }
+        },
+        {
+          "shader": "module_dbnet_dispatch_86_dbnet_dispatch_86_matmul_15360x64x2304_f16xf16xf32.spv",
+          "sha256": "29cf82d5416cc623e2c25854b2ab5e163c86b13c5cc19481df374eff72d25232",
+          "numeric": {
+            "conversions": {
+              "(16, 32)": 32
+            },
+            "float_add_mul_fma_widths": {
+              "32": 160
+            },
+            "cooperative_matrix_ops": 0
+          }
+        }
+      ]
+    }
+  },
+  "grid_requirement": "Physical Pixel maxStorageBufferRange must cover max_descriptor_binding_bytes. Previously captured JSON did not retain the limit. Check live driver before any 640 dispatch."
+}

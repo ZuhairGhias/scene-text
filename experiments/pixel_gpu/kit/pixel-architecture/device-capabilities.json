@@ -1,0 +1,195 @@
+{
+  "collectedUtc": "2026-12-03T03:57:53.151430+00:00",
+  "method": {
+    "Vulkan": "adb shell cmd gpu vkjson, physical-device properties",
+    "matrixRows": "Direct vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR through the Android Vulkan loader",
+    "gpuDevfreq": "Read-only adb shell cat /sys/class/devfreq/34f00000.gpu0/{available_frequencies,min_freq,max_freq}; limits are snapshots"
+  },
+  "model": "Pixel 10 Pro",
+  "soc": "Tensor G5",
+  "vulkan": {
+    "deviceName": "PowerVR D-Series DXT-48-1536 MC1",
+    "deviceType": 1,
+    "vendorID": "0x1010",
+    "deviceID": "0x71061212",
+    "apiVersion": "1.4.317",
+    "driver": {
+      "conformanceVersion": {
+        "major": 1,
+        "minor": 4,
+        "patch": 0,
+        "subminor": 5
+      },
+      "driverID": 7,
+      "driverInfo": "25.3@6908880",
+      "driverName": "PowerVR D-Series Vulkan Driver"
+    },
+    "limits": {
+      "maxComputeSharedMemorySize": 32768,
+      "maxComputeWorkGroupInvocations": 1024,
+      "maxComputeWorkGroupSize": [
+        1024,
+        1024,
+        64
+      ],
+      "maxComputeWorkGroupCount": [
+        65536,
+        65536,
+        65536
+      ],
+      "timestampPeriod": 26.04166603088379,
+      "timestampComputeAndGraphics": 1
+    },
+    "queueTimestampValidBits": [
+      64
+    ],
+    "subgroup": {
+      "quadOperationsInAllStages": 1,
+      "subgroupSize": 128,
+      "supportedOperations": 1791,
+      "supportedStages": 63,
+      "maxComputeWorkgroupSubgroups": 32,
+      "maxSubgroupSize": 128,
+      "minSubgroupSize": 32,
+      "requiredSubgroupSizeStages": 63,
+      "computeFullSubgroups": 1,
+      "subgroupSizeControl": 1
+    },
+    "features": {
+      "shaderFloat16": 1,
+      "shaderInt8": 1,
+      "storageBuffer16BitAccess": 1,
+      "storageInputOutput16": 1,
+      "storagePushConstant16": 1,
+      "uniformAndStorageBuffer16BitAccess": 1,
+      "storageBuffer8BitAccess": 1,
+      "storagePushConstant8": 1,
+      "uniformAndStorageBuffer8BitAccess": 1,
+      "shaderIntegerDotProduct": 1,
+      "cooperativeMatrix": 1,
+      "cooperativeMatrixRobustBufferAccess": 0
+    },
+    "dotProductAcceleration": {
+      "integerDotProduct16BitMixedSignednessAccelerated": 0,
+      "integerDotProduct16BitSignedAccelerated": 0,
+      "integerDotProduct16BitUnsignedAccelerated": 0,
+      "integerDotProduct32BitMixedSignednessAccelerated": 0,
+      "integerDotProduct32BitSignedAccelerated": 0,
+      "integerDotProduct32BitUnsignedAccelerated": 0,
+      "integerDotProduct4x8BitPackedMixedSignednessAccelerated": 0,
+      "integerDotProduct4x8BitPackedSignedAccelerated": 0,
+      "integerDotProduct4x8BitPackedUnsignedAccelerated": 1,
+      "integerDotProduct64BitMixedSignednessAccelerated": 0,
+      "integerDotProduct64BitSignedAccelerated": 0,
+      "integerDotProduct64BitUnsignedAccelerated": 0,
+      "integerDotProduct8BitMixedSignednessAccelerated": 0,
+      "integerDotProduct8BitSignedAccelerated": 0,
+      "integerDotProduct8BitUnsignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated": 0,
+      "integerDotProductAccumulatingSaturating16BitSignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating16BitUnsignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated": 0,
+      "integerDotProductAccumulatingSaturating32BitSignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating32BitUnsignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated": 0,
+      "integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated": 1,
+      "integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated": 0,
+      "integerDotProductAccumulatingSaturating64BitSignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating64BitUnsignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated": 0,
+      "integerDotProductAccumulatingSaturating8BitSignedAccelerated": 0,
+      "integerDotProductAccumulatingSaturating8BitUnsignedAccelerated": 0
+    },
+    "cooperativeMatrixSupportedStages": 32,
+    "cooperativeMatrixRows": [
+      {
+        "M": 16,
+        "N": 16,
+        "K": 16,
+        "A": "FP16",
+        "B": "FP16",
+        "C": "FP32",
+        "result": "FP32",
+        "saturatingAccumulation": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 16,
+        "N": 16,
+        "K": 16,
+        "A": "SINT8",
+        "B": "SINT8",
+        "C": "SINT32",
+        "result": "SINT32",
+        "saturatingAccumulation": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 16,
+        "N": 16,
+        "K": 16,
+        "A": "UINT8",
+        "B": "UINT8",
+        "C": "UINT32",
+        "result": "UINT32",
+        "saturatingAccumulation": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 64,
+        "N": 16,
+        "K": 16,
+        "A": "FP16",
+        "B": "FP16",
+        "C": "FP32",
+        "result": "FP32",
+        "saturatingAccumulation": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 64,
+        "N": 16,
+        "K": 16,
+        "A": "SINT8",
+        "B": "SINT8",
+        "C": "SINT32",
+        "result": "SINT32",
+        "saturatingAccumulation": false,
+        "scope": "subgroup"
+      },
+      {
+        "M": 64,
+        "N": 16,
+        "K": 16,
+        "A": "UINT8",
+        "B": "UINT8",
+        "C": "UINT32",
+        "result": "UINT32",
+        "saturatingAccumulation": false,
+        "scope": "subgroup"
+      }
+    ]
+  },
+  "gpuDevfreq": {
+    "availableHz": [
+      198000000,
+      253000000,
+      300000000,
+      396000000,
+      448000000,
+      512000000,
+      576000000,
+      633000000,
+      691000000,
+      748000000,
+      806000000,
+      864000000,
+      921000000,
+      998000000,
+      1094000000
+    ],
+    "activeMinHzAtQuery": 396000000,
+    "activeMaxHzAtQuery": 1094000000
+  }
+}

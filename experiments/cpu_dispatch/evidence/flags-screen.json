@@ -1,0 +1,141 @@
+{
+  "command": [
+    "experiments/cpu_dispatch/measure.py",
+    "--modules",
+    "results/cpu_dispatch/screen311",
+    "--fixture",
+    "artifacts/cpu_dispatch/fixture",
+    "--models",
+    "stock",
+    "reassoc",
+    "o3",
+    "o3-phase",
+    "o3-stage4",
+    "--rounds",
+    "6",
+    "--warmups",
+    "1",
+    "--output",
+    "results/cpu_dispatch/flags-screen.json"
+  ],
+  "kernel": "6.6.87.1-microsoft-standard-WSL2",
+  "iree_runtime": "3.11.0",
+  "logical_cpus": [
+    0,
+    2
+  ],
+  "worker_count": 2,
+  "seed": 521,
+  "warmups_per_variant": 1,
+  "module_sha256": {
+    "stock": "7f742a3c3948873891140f13f6d2f7b43c1afb2b21d7cc0b32eaa7c628139217",
+    "reassoc": "7f742a3c3948873891140f13f6d2f7b43c1afb2b21d7cc0b32eaa7c628139217",
+    "o3": "5731674fcc20c48d62b9093c6f579e9cb62f17e462fd3e2a88b339c411f0faa7",
+    "o3-phase": "7bbd32b24f038458cded85eec151df8f0f05bc45f2d2c38375cbc8e7e7505db8",
+    "o3-stage4": "7847f06d6a37f45052ce1e58b61b431ad97a553ea88a83c523f67fea530f21f0"
+  },
+  "fixture_max_abs": {
+    "stock": 3.5762786865234375e-06,
+    "reassoc": 3.5762786865234375e-06,
+    "o3": 3.5762786865234375e-06,
+    "o3-phase": 3.5762786865234375e-06,
+    "o3-stage4": 3.874301910400391e-06
+  },
+  "scope": "DBNet call on preloaded fixture through host-accessible output, wall clock",
+  "raw_rounds_ms": [
+    {
+      "o3-phase": 1489.102925,
+      "o3": 1405.947089,
+      "reassoc": 1220.894665,
+      "o3-stage4": 1356.025198,
+      "stock": 1156.482598
+    },
+    {
+      "reassoc": 1240.406444,
+      "o3-stage4": 1407.42941,
+      "stock": 1230.032399,
+      "o3-phase": 1374.407533,
+      "o3": 1282.844794
+    },
+    {
+      "stock": 1220.803126,
+      "o3-phase": 1386.287637,
+      "o3": 1303.421087,
+      "reassoc": 1179.796387,
+      "o3-stage4": 1348.565676
+    },
+    {
+      "o3": 1266.379223,
+      "reassoc": 1169.223054,
+      "o3-stage4": 1325.445681,
+      "stock": 1127.955132,
+      "o3-phase": 1347.349382
+    },
+    {
+      "o3-stage4": 1296.206215,
+      "stock": 1125.608419,
+      "o3-phase": 1315.858004,
+      "o3": 1258.215815,
+      "reassoc": 1192.240588
+    },
+    {
+      "reassoc": 1236.218738,
+      "o3": 1370.738449,
+      "stock": 1157.481479,
+      "o3-stage4": 1432.749137,
+      "o3-phase": 1398.689468
+    }
+  ],
+  "summary": {
+    "stock": {
+      "median_ms": 1156.9820385,
+      "p95_ms": 1227.72508075,
+      "paired_median_speedup": 1.0,
+      "paired_bootstrap_95pct": [
+        1.0,
+        1.0
+      ],
+      "rounds_faster_than_stock": 0
+    },
+    "reassoc": {
+      "median_ms": 1206.5676265,
+      "p95_ms": 1239.3595175,
+      "paired_median_speedup": 0.9559733733878801,
+      "paired_bootstrap_95pct": [
+        0.9402098986703751,
+        1.013197023633624
+      ],
+      "rounds_faster_than_stock": 1
+    },
+    "o3": {
+      "median_ms": 1293.1329405000001,
+      "p95_ms": 1397.144929,
+      "paired_median_speedup": 0.8926499070001526,
+      "paired_bootstrap_95pct": [
+        0.8334933226861962,
+        0.9477231701837299
+      ],
+      "rounds_faster_than_stock": 0
+    },
+    "o3-phase": {
+      "median_ms": 1380.347585,
+      "p95_ms": 1466.49956075,
+      "paired_median_speedup": 0.8462919374115969,
+      "paired_bootstrap_95pct": [
+        0.802088772810928,
+        0.8877911096884674
+      ],
+      "rounds_faster_than_stock": 0
+    },
+    "o3-stage4": {
+      "median_ms": 1352.295437,
+      "p95_ms": 1426.41920525,
+      "paired_median_speedup": 0.860617132358737,
+      "paired_bootstrap_95pct": [
+        0.8294375686906094,
+        0.8896085713378525
+      ],
+      "rounds_faster_than_stock": 0
+    }
+  }
+}

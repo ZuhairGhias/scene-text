@@ -1,0 +1,302 @@
+{
+  "command": [
+    "experiments/cpu_dispatch/measure.py",
+    "--modules",
+    "results/cpu_dispatch",
+    "--fixture",
+    "/home/zuhair/.cache/cs521-pixel-stage3.K7UA3Z",
+    "--models",
+    "stock",
+    "stage4",
+    "gemm",
+    "phase",
+    "combined",
+    "stock_copy",
+    "--rounds",
+    "24",
+    "--output",
+    "results/cpu_dispatch/paired-a.json"
+  ],
+  "kernel": "6.6.87.1-microsoft-standard-WSL2",
+  "iree_runtime": "3.13.0",
+  "logical_cpus": [
+    0,
+    2
+  ],
+  "worker_count": 2,
+  "seed": 521,
+  "warmups_per_variant": 3,
+  "module_sha256": {
+    "stock": "8863a978156668a06e0c6139250bf95e3cad1672728c38170180cb3bac67f3ac",
+    "stage4": "7215d0e646d204a726e4433c28f3946ff7bf12a3080d7f281b63194237592195",
+    "gemm": "edcdd88fcc8291cbd3d57465853fc28633b1cca15f8ce01b3afd7e24a72383fd",
+    "phase": "ee921f98c634dcce3c5da906b0fd1ca9f30a82392cf4288c4fc743b6c70707ff",
+    "combined": "ce97d27e216a5787e200133187e2ca8f2612a7a44c806ee85ec5ec3fe783f251",
+    "stock_copy": "8863a978156668a06e0c6139250bf95e3cad1672728c38170180cb3bac67f3ac"
+  },
+  "fixture_max_abs": {
+    "stock": 3.5762786865234375e-06,
+    "stage4": 3.874301910400391e-06,
+    "gemm": 2.4139881134033203e-06,
+    "phase": 3.5762786865234375e-06,
+    "combined": 1.9669532775878906e-06,
+    "stock_copy": 3.5762786865234375e-06
+  },
+  "scope": "DBNet call on preloaded fixture through host-accessible output, wall clock",
+  "raw_rounds_ms": [
+    {
+      "gemm": 378.471471,
+      "stock_copy": 512.684343,
+      "stock": 503.840887,
+      "combined": 298.885654,
+      "phase": 364.856793,
+      "stage4": 263.480512
+    },
+    {
+      "combined": 289.50977,
+      "phase": 352.651954,
+      "stage4": 258.43751,
+      "gemm": 403.386434,
+      "stock_copy": 515.909484,
+      "stock": 509.276005
+    },
+    {
+      "stock_copy": 542.125652,
+      "stock": 510.168314,
+      "combined": 288.151187,
+      "phase": 345.402821,
+      "stage4": 248.187936,
+      "gemm": 388.703021
+    },
+    {
+      "stage4": 257.656562,
+      "gemm": 401.205799,
+      "stock_copy": 500.909928,
+      "stock": 497.352061,
+      "combined": 281.586773,
+      "phase": 328.878469
+    },
+    {
+      "phase": 324.474539,
+      "stage4": 252.776524,
+      "gemm": 373.046976,
+      "stock_copy": 490.087644,
+      "stock": 491.981426,
+      "combined": 288.512944
+    },
+    {
+      "stock": 495.651848,
+      "combined": 292.57998,
+      "phase": 329.153987,
+      "stage4": 256.763306,
+      "gemm": 390.227168,
+      "stock_copy": 485.48357
+    },
+    {
+      "stage4": 251.430807,
+      "combined": 280.274239,
+      "gemm": 383.742926,
+      "stock_copy": 504.208921,
+      "phase": 341.863546,
+      "stock": 496.043988
+    },
+    {
+      "stock_copy": 500.073826,
+      "phase": 333.61357,
+      "stock": 514.080874,
+      "stage4": 308.180188,
+      "combined": 301.903983,
+      "gemm": 390.847472
+    },
+    {
+      "gemm": 374.848081,
+      "stock_copy": 492.372591,
+      "phase": 325.668809,
+      "stock": 482.309715,
+      "stage4": 257.644454,
+      "combined": 277.770775
+    },
+    {
+      "stock": 481.811618,
+      "stage4": 249.850787,
+      "combined": 285.968519,
+      "gemm": 383.411579,
+      "stock_copy": 495.540388,
+      "phase": 367.968851
+    },
+    {
+      "combined": 326.238651,
+      "gemm": 381.227528,
+      "stock_copy": 491.417253,
+      "phase": 335.835804,
+      "stock": 504.466554,
+      "stage4": 255.816381
+    },
+    {
+      "phase": 335.898488,
+      "stock": 502.236042,
+      "stage4": 258.834964,
+      "combined": 282.079724,
+      "gemm": 363.244272,
+      "stock_copy": 490.698527
+    },
+    {
+      "gemm": 373.96247,
+      "phase": 338.014623,
+      "stock": 491.156704,
+      "stock_copy": 499.449835,
+      "combined": 279.277725,
+      "stage4": 244.027978
+    },
+    {
+      "phase": 324.320839,
+      "stock": 493.711711,
+      "stock_copy": 478.390767,
+      "combined": 286.275666,
+      "stage4": 272.69939,
+      "gemm": 398.313864
+    },
+    {
+      "stage4": 257.357231,
+      "gemm": 391.672027,
+      "phase": 359.392816,
+      "stock": 535.624025,
+      "stock_copy": 512.137384,
+      "combined": 304.21354
+    },
+    {
+      "stock": 512.456263,
+      "stock_copy": 513.453253,
+      "combined": 298.306681,
+      "stage4": 261.078353,
+      "gemm": 382.644316,
+      "phase": 348.367868
+    },
+    {
+      "combined": 288.777598,
+      "stage4": 249.349561,
+      "gemm": 383.805553,
+      "phase": 345.729376,
+      "stock": 521.924172,
+      "stock_copy": 559.542808
+    },
+    {
+      "stock_copy": 499.546238,
+      "combined": 282.585016,
+      "stage4": 247.192955,
+      "gemm": 363.138822,
+      "phase": 326.959761,
+      "stock": 491.449974
+    },
+    {
+      "stock_copy": 496.026164,
+      "stage4": 259.63563,
+      "gemm": 392.128754,
+      "phase": 355.704379,
+      "combined": 298.598789,
+      "stock": 507.269319
+    },
+    {
+      "stage4": 258.133551,
+      "gemm": 407.272175,
+      "phase": 331.982969,
+      "combined": 292.664311,
+      "stock": 497.402291,
+      "stock_copy": 510.564701
+    },
+    {
+      "phase": 340.582936,
+      "combined": 289.799065,
+      "stock": 489.697851,
+      "stock_copy": 500.771924,
+      "stage4": 256.455167,
+      "gemm": 378.756361
+    },
+    {
+      "gemm": 380.534737,
+      "phase": 333.721359,
+      "combined": 285.753841,
+      "stock": 486.361114,
+      "stock_copy": 516.251059,
+      "stage4": 274.93425
+    },
+    {
+      "combined": 309.768994,
+      "stock": 520.655849,
+      "stock_copy": 497.251472,
+      "stage4": 244.591018,
+      "gemm": 378.106839,
+      "phase": 336.957231
+    },
+    {
+      "stock": 501.7117,
+      "stock_copy": 502.481866,
+      "stage4": 259.131309,
+      "gemm": 378.303653,
+      "phase": 345.45029,
+      "combined": 287.652493
+    }
+  ],
+  "summary": {
+    "stock": {
+      "median_ms": 499.55699549999997,
+      "p95_ms": 521.73392355,
+      "paired_median_speedup": 1.0,
+      "paired_bootstrap_95pct": [
+        1.0,
+        1.0
+      ],
+      "rounds_faster_than_stock": 0
+    },
+    "stage4": {
+      "median_ms": 257.5008425,
+      "p95_ms": 274.599021,
+      "paired_median_speedup": 1.9433407558257867,
+      "paired_bootstrap_95pct": [
+        1.9283974398687806,
+        1.9719869072809686
+      ],
+      "rounds_faster_than_stock": 24
+    },
+    "gemm": {
+      "median_ms": 383.0279475,
+      "p95_ms": 403.05933875,
+      "paired_median_speedup": 1.3129368459238002,
+      "paired_bootstrap_95pct": [
+        1.2866804965716232,
+        1.326214262065294
+      ],
+      "rounds_faster_than_stock": 24
+    },
+    "phase": {
+      "median_ms": 337.48592699999995,
+      "p95_ms": 364.03719644999995,
+      "paired_median_speedup": 1.4856702014290921,
+      "paired_bootstrap_95pct": [
+        1.4530634788542862,
+        1.503090082085055
+      ],
+      "rounds_faster_than_stock": 24
+    },
+    "combined": {
+      "median_ms": 288.645271,
+      "p95_ms": 308.93567590000004,
+      "paired_median_speedup": 1.721243199006003,
+      "paired_bootstrap_95pct": [
+        1.6995659269161794,
+        1.758667663165761
+      ],
+      "rounds_faster_than_stock": 24
+    },
+    "stock_copy": {
+      "median_ms": 500.422875,
+      "p95_ms": 538.2444630499999,
+      "paired_median_speedup": 0.9900196785633821,
+      "paired_bootstrap_95pct": [
+        0.9827506805683746,
+        1.0209446387650152
+      ],
+      "rounds_faster_than_stock": 9
+    }
+  }
+}

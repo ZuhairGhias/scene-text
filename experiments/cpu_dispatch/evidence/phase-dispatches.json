@@ -1,0 +1,218 @@
+[
+  {
+    "name": "dbnet_dispatch_26_conv_6x10x512x3x3x512_f32",
+    "wall_ms": 70.215197
+  },
+  {
+    "name": "dbnet_dispatch_28_conv_6x10x512x3x3x512_f32",
+    "wall_ms": 55.461502
+  },
+  {
+    "name": "dbnet_dispatch_29_conv_6x10x512x3x3x512_f32",
+    "wall_ms": 49.46452
+  },
+  {
+    "name": "dbnet_dispatch_38_conv_48x80x64x3x3x256_f32",
+    "wall_ms": 22.68791
+  },
+  {
+    "name": "dbnet_dispatch_49_conv_48x80x64x3x3x256_f32",
+    "wall_ms": 22.531246
+  },
+  {
+    "name": "dbnet_dispatch_24_conv_6x10x512x3x3x256_f32",
+    "wall_ms": 22.492428
+  },
+  {
+    "name": "dbnet_dispatch_22_conv_12x20x256x3x3x256_f32",
+    "wall_ms": 6.99366
+  },
+  {
+    "name": "dbnet_dispatch_8_conv_48x80x64x3x3x64_f32",
+    "wall_ms": 6.387687
+  },
+  {
+    "name": "dbnet_dispatch_19_conv_12x20x256x3x3x256_f32",
+    "wall_ms": 6.222971
+  },
+  {
+    "name": "dbnet_dispatch_21_conv_12x20x256x3x3x256_f32",
+    "wall_ms": 6.202709
+  },
+  {
+    "name": "dbnet_dispatch_12_conv_24x40x128x3x3x128_f32",
+    "wall_ms": 6.017511
+  },
+  {
+    "name": "dbnet_dispatch_41_conv_24x40x64x3x3x256_f32",
+    "wall_ms": 5.831929
+  },
+  {
+    "name": "dbnet_dispatch_15_conv_24x40x128x3x3x128_f32",
+    "wall_ms": 5.749421
+  },
+  {
+    "name": "dbnet_dispatch_14_conv_24x40x128x3x3x128_f32",
+    "wall_ms": 5.681107
+  },
+  {
+    "name": "dbnet_dispatch_5_conv_48x80x64x3x3x64_f32",
+    "wall_ms": 5.548793
+  },
+  {
+    "name": "dbnet_dispatch_7_conv_48x80x64x3x3x64_f32",
+    "wall_ms": 5.387448
+  },
+  {
+    "name": "dbnet_dispatch_4_conv_48x80x64x3x3x64_f32",
+    "wall_ms": 5.37625
+  },
+  {
+    "name": "dbnet_dispatch_36_elementwise_transpose_256x24x2x40x2_f32",
+    "wall_ms": 3.765901
+  },
+  {
+    "name": "dbnet_dispatch_10_conv_24x40x128x3x3x64_f32",
+    "wall_ms": 3.713308
+  },
+  {
+    "name": "dbnet_dispatch_46_conv_6x10x64x3x3x256_f32",
+    "wall_ms": 3.376744
+  },
+  {
+    "name": "dbnet_dispatch_17_conv_12x20x256x3x3x128_f32",
+    "wall_ms": 3.214537
+  },
+  {
+    "name": "dbnet_dispatch_30_matmul_like_256x3840x64_f32",
+    "wall_ms": 2.636601
+  },
+  {
+    "name": "dbnet_dispatch_31_matmul_like_256x960x128_f32",
+    "wall_ms": 1.998534
+  },
+  {
+    "name": "dbnet_dispatch_1_conv_96x160x64x7x7x3_f32",
+    "wall_ms": 1.897292
+  },
+  {
+    "name": "dbnet_dispatch_44_conv_12x20x64x3x3x256_f32",
+    "wall_ms": 1.510415
+  },
+  {
+    "name": "dbnet_dispatch_25_matmul_like_512x6x10x256_f32",
+    "wall_ms": 1.441456
+  },
+  {
+    "name": "dbnet_dispatch_11_matmul_like_128x24x40x64_f32",
+    "wall_ms": 1.338717
+  },
+  {
+    "name": "dbnet_dispatch_50_matmul_3840x256x64_f32",
+    "wall_ms": 0.946276
+  },
+  {
+    "name": "dbnet_dispatch_2_conv_64x48x80x3x3_f32",
+    "wall_ms": 0.697713
+  },
+  {
+    "name": "dbnet_dispatch_18_matmul_like_256x12x20x128_f32",
+    "wall_ms": 0.59914
+  },
+  {
+    "name": "dbnet_dispatch_32_matmul_like_256x240x256_f32",
+    "wall_ms": 0.576686
+  },
+  {
+    "name": "dbnet_dispatch_51_elementwise_transpose_48x2x80x2x64_f32",
+    "wall_ms": 0.310479
+  },
+  {
+    "name": "dbnet_dispatch_47_transpose_256x3840_f32",
+    "wall_ms": 0.268715
+  },
+  {
+    "name": "dbnet_dispatch_53_elementwise_transpose_96x160x2x2_f32",
+    "wall_ms": 0.251597
+  },
+  {
+    "name": "dbnet_dispatch_37_slow_memcpy",
+    "wall_ms": 0.231087
+  },
+  {
+    "name": "dbnet_dispatch_37_slow_memcpy",
+    "wall_ms": 0.1715
+  },
+  {
+    "name": "dbnet_dispatch_39_transpose_256x960_f32",
+    "wall_ms": 0.139723
+  },
+  {
+    "name": "dbnet_dispatch_33_matmul_like_60x256x512_f32",
+    "wall_ms": 0.126959
+  },
+  {
+    "name": "dbnet_dispatch_52_matmul_15360x4x64_f32",
+    "wall_ms": 0.107817
+  },
+  {
+    "name": "dbnet_dispatch_3_transpose_64x48x80_f32",
+    "wall_ms": 0.063098
+  },
+  {
+    "name": "dbnet_dispatch_0_transpose_3x192x320_f32",
+    "wall_ms": 0.049946
+  },
+  {
+    "name": "dbnet_dispatch_13_slow_memcpy",
+    "wall_ms": 0.047605
+  },
+  {
+    "name": "dbnet_dispatch_35_elementwise_3072x2x20x2_f32",
+    "wall_ms": 0.043955
+  },
+  {
+    "name": "dbnet_dispatch_27_slow_memcpy",
+    "wall_ms": 0.036369
+  },
+  {
+    "name": "dbnet_dispatch_42_transpose_256x240_f32",
+    "wall_ms": 0.030428
+  },
+  {
+    "name": "dbnet_dispatch_6_slow_memcpy",
+    "wall_ms": 0.026242
+  },
+  {
+    "name": "dbnet_dispatch_6_slow_memcpy",
+    "wall_ms": 0.025409
+  },
+  {
+    "name": "dbnet_dispatch_40_slow_memcpy",
+    "wall_ms": 0.023406
+  },
+  {
+    "name": "dbnet_dispatch_34_elementwise_256x6x2x10x2_f32",
+    "wall_ms": 0.022582
+  },
+  {
+    "name": "dbnet_dispatch_13_slow_memcpy",
+    "wall_ms": 0.01817
+  },
+  {
+    "name": "dbnet_dispatch_20_slow_memcpy",
+    "wall_ms": 0.011157
+  },
+  {
+    "name": "dbnet_dispatch_20_slow_memcpy",
+    "wall_ms": 0.010642
+  },
+  {
+    "name": "dbnet_dispatch_20_slow_memcpy",
+    "wall_ms": 0.007022
+  },
+  {
+    "name": "dbnet_dispatch_45_slow_memcpy",
+    "wall_ms": 0.005227
+  }
+]

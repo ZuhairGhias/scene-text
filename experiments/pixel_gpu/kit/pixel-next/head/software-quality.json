@@ -1,0 +1,57 @@
+{
+  "device": "WSL CPU-only Vulkan llvmpipe",
+  "device_details": [
+    "# ============================================================================",
+    "# Enumerated devices for driver 'vulkan'",
+    "# ============================================================================",
+    "",
+    "# ===----------------------------------------------------------------------===",
+    "# --device=vulkan://GPU-6d65736132352e322e382d3075627500",
+    "#   llvmpipe (LLVM 20.1.2, 256 bits) (llvmpipe Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2))",
+    "# ===----------------------------------------------------------------------===",
+    "name: llvmpipe (LLVM 20.1.2, 256 bits)",
+    "path: GPU-6d65736132352e322e382d3075627500",
+    "api: 1.4.318",
+    "type: cpu",
+    "vendor_id: 0x10005",
+    "device_id: 0x0000",
+    "driver: llvmpipe",
+    "driver_info: Mesa 25.2.8-0ubuntu0.24.04.4 (LLVM 20.1.2)",
+    "device_uuid: 6d65736132352e322e382d3075627500",
+    "driver_uuid: 6c6c766d706970655555494400000000"
+  ],
+  "scope": "One frozen fixture; output agreement only",
+  "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+  "reference_sha256": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085",
+  "output_sha256": {
+    "stock": "91c978b90ee6276a2c35eb6e504b0962baf68ef3c3f60ac0a07df8721e1e6e84",
+    "head-phase": "91c978b90ee6276a2c35eb6e504b0962baf68ef3c3f60ac0a07df8721e1e6e84"
+  },
+  "stock_vs_reference": {
+    "values": 61440,
+    "nonfinite": 0,
+    "max_abs": 3.6954879760742188e-06,
+    "mean_abs": 2.7318777254534016e-08,
+    "outside_atol_rtol_1e-4": 0,
+    "mask_flips_above_0p3": 0,
+    "bitwise_differences": 58025
+  },
+  "candidate_vs_reference": {
+    "values": 61440,
+    "nonfinite": 0,
+    "max_abs": 3.6954879760742188e-06,
+    "mean_abs": 2.7318777254534016e-08,
+    "outside_atol_rtol_1e-4": 0,
+    "mask_flips_above_0p3": 0,
+    "bitwise_differences": 58025
+  },
+  "candidate_vs_stock": {
+    "values": 61440,
+    "nonfinite": 0,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "outside_atol_rtol_1e-4": 0,
+    "mask_flips_above_0p3": 0,
+    "bitwise_differences": 0
+  }
+}

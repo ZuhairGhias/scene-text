@@ -1,0 +1,86 @@
+{
+  "stock": {
+    "max_abs_vs_pixel_reference": 3.5762786865234375e-06,
+    "command": [
+      "/home/zuhair/.cache/uv/archive-v0/eQz0g_f2ElYnfJX-/iree/_runtime_libs/iree-run-module",
+      "--device=local-task",
+      "--task_topology_cpu_ids=0,2",
+      "--module=/home/zuhair/workspaces/cs521-dbnet-cpu-traces/results/cpu_dispatch/host311/stock.vmfb",
+      "--function=dbnet",
+      "--input=1x3x192x320xf32=@/home/zuhair/.cache/cs521-pixel-stage3.K7UA3Z/input.f32",
+      "--output=@/tmp/tmpe8838vwr/map.npy",
+      "--print_statistics=true"
+    ],
+    "raw_log": "stock-memory.log",
+    "iree_hal_allocator": {
+      "HOST_LOCAL": {
+        "peak_bytes": 48702208,
+        "allocated_bytes": 48947968,
+        "freed_bytes": 48947968,
+        "live_at_exit_bytes": 0
+      },
+      "DEVICE_LOCAL": {
+        "peak_bytes": 79211520,
+        "allocated_bytes": 79211520,
+        "freed_bytes": 79211520,
+        "live_at_exit_bytes": 0
+      }
+    }
+  },
+  "phase": {
+    "max_abs_vs_pixel_reference": 3.5762786865234375e-06,
+    "command": [
+      "/home/zuhair/.cache/uv/archive-v0/eQz0g_f2ElYnfJX-/iree/_runtime_libs/iree-run-module",
+      "--device=local-task",
+      "--task_topology_cpu_ids=0,2",
+      "--module=/home/zuhair/workspaces/cs521-dbnet-cpu-traces/results/cpu_dispatch/host311/phase.vmfb",
+      "--function=dbnet",
+      "--input=1x3x192x320xf32=@/home/zuhair/.cache/cs521-pixel-stage3.K7UA3Z/input.f32",
+      "--output=@/tmp/tmp1dcgyj7x/map.npy",
+      "--print_statistics=true"
+    ],
+    "raw_log": "phase-memory.log",
+    "iree_hal_allocator": {
+      "HOST_LOCAL": {
+        "peak_bytes": 48702208,
+        "allocated_bytes": 48947968,
+        "freed_bytes": 48947968,
+        "live_at_exit_bytes": 0
+      },
+      "DEVICE_LOCAL": {
+        "peak_bytes": 64763648,
+        "allocated_bytes": 64763648,
+        "freed_bytes": 64763648,
+        "live_at_exit_bytes": 0
+      }
+    }
+  },
+  "stage4-phase": {
+    "max_abs_vs_pixel_reference": 3.874301910400391e-06,
+    "command": [
+      "/home/zuhair/.cache/uv/archive-v0/eQz0g_f2ElYnfJX-/iree/_runtime_libs/iree-run-module",
+      "--device=local-task",
+      "--task_topology_cpu_ids=0,2",
+      "--module=/home/zuhair/workspaces/cs521-dbnet-cpu-traces/results/cpu_dispatch/host311/stage4-phase.vmfb",
+      "--function=dbnet",
+      "--input=1x3x192x320xf32=@/home/zuhair/.cache/cs521-pixel-stage3.K7UA3Z/input.f32",
+      "--output=@/tmp/tmpwo4mznrk/map.npy",
+      "--print_statistics=true"
+    ],
+    "raw_log": "stage4-phase-memory.log",
+    "iree_hal_allocator": {
+      "HOST_LOCAL": {
+        "peak_bytes": 48702208,
+        "allocated_bytes": 48947968,
+        "freed_bytes": 48947968,
+        "live_at_exit_bytes": 0
+      },
+      "DEVICE_LOCAL": {
+        "peak_bytes": 64763648,
+        "allocated_bytes": 64763648,
+        "freed_bytes": 64763648,
+        "live_at_exit_bytes": 0
+      }
+    }
+  }
+}

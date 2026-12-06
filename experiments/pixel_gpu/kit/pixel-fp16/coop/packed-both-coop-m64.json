@@ -1,0 +1,34 @@
+{
+  "model": "packed-both-coop-m64.vmfb",
+  "sha256": "b996607903bf671a4fcdcb5d7fcea02926ee5e1fb74cc83499ab018a1feb55ee",
+  "ordinary_control": "packed-both.vmfb",
+  "ordinary_sha256": "29a73ae9e3f2c0ae294a76f0550c87ee8adee13bad141ceccd8c987481c9f19a",
+  "entry_points": {
+    "68": "dbnet_dispatch_68_matmul_3840x64x2304_f16xf16xf32",
+    "86": "dbnet_dispatch_86_matmul_3840x64x2304_f16xf16xf32"
+  },
+  "direct_fp16_operand_loads": true,
+  "fp32_accumulation": true,
+  "tile": [
+    64,
+    16,
+    16
+  ],
+  "local_size": [
+    128,
+    1,
+    1
+  ],
+  "shader_sha256": {
+    "68": "ea4ebcc6655610ab46a4642a29dd3fed0675ecb04b4e5a9c45abe1bf6e1d7904",
+    "86": "b92129304d73ea71deded11b53efa38f84eccb4838f37f6a884a7477a024f7bf"
+  },
+  "unchanged_other_shader_and_parameter_bytes": true,
+  "iree_flags": [
+    "--compile-from=global-optimization",
+    "--iree-hal-target-backends=vulkan-spirv",
+    "--iree-global-opt-use-im2col-for-convs",
+    "--iree-hal-substitute-executable-object=dbnet_dispatch_68=/mnt/c/Users/zuhai/Downloads/CS521-DBNet-GPU/pixel-fp16/coop/packed-both-68-m64.spv",
+    "--iree-hal-substitute-executable-object=dbnet_dispatch_86=/mnt/c/Users/zuhai/Downloads/CS521-DBNet-GPU/pixel-fp16/coop/packed-both-86-m64.spv"
+  ]
+}

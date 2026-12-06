@@ -1,0 +1,245 @@
+{
+  "scope": "Host-only decoding of retained Vulkan modules. Counts describe compiled pipelines. Shader execution timings and active subgroup measurements require separate evidence.",
+  "iree_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
+  "flatbuffer_schema": "https://github.com/iree-org/iree/blob/89ece87b89852100c0a4ac3d515e14842d090967/runtime/src/iree/schemas/vulkan_executable_def.fbs",
+  "compiler_serialization": "https://github.com/iree-org/iree/blob/89ece87b89852100c0a4ac3d515e14842d090967/compiler/plugins/target/VulkanSPIRV/VulkanSPIRVTarget.cpp#L511",
+  "runtime_pipeline_creation": "https://github.com/iree-org/iree/blob/89ece87b89852100c0a4ac3d515e14842d090967/runtime/src/iree/hal/drivers/vulkan/executable.c#L1502",
+  "method": [
+    "Open the VMFB ZIP and enumerate members ending _vulkan_spirv_fb.fb. Verify the VKE1 envelope, then read the FlatBuffer rooted at byte 64 and validate its VKE1 file identifier.",
+    "Traverse ExecutableDef.pipelines and shader_modules. Read each PipelineDef.entry_point, shader_module_ordinal, and subgroup_size (default 0). Check vtable presence separately. Zero allows the driver to select the subgroup width.",
+    "Decode ShaderModuleDef.spirv_code as 32-bit little-endian SPIR-V words. Read OpExecutionMode (opcode 16) with LocalSize (mode 17) for the local X/Y/Z dimensions. These are workgroup dimensions.",
+    "Check each VMFB digest against its build manifest. For stock-im2col, each embedded SPIR-V digest also matches the independently dumped compiler binary recorded in the manifest."
+  ],
+  "stock_im2col": {
+    "module": "pixel-baselines/stock-im2col.vmfb",
+    "module_sha256": "79283c24b4e81b6306db99f05301a09522b63042edb7e64f25ddc796153d9c8e",
+    "build_manifest": "pixel-baselines/stock-im2col.json",
+    "pipeline_count": 70,
+    "counts_by_required_subgroup_size": {
+      "0": 70
+    },
+    "count_with_subgroup_size_field_present": 0,
+    "selected_pipelines": [
+      {
+        "entry_point": "dbnet_dispatch_1_generic_96x160x7x7x3_f32",
+        "spirv_sha256": "0cee28c745419de9a00a427a1bf2062fd5214ec3c5b5da01d6ba2d91df075a01",
+        "spirv_local_size": [
+          1,
+          8,
+          8
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_2_matmul_15360x64x147_f32",
+        "spirv_sha256": "4d59e085b8a0f66c21b7a6507167d4c7daa47dc5f1763ceeb25d405fc8e040f8",
+        "spirv_local_size": [
+          16,
+          4,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_6_generic_48x80x3x3x64_f32",
+        "spirv_sha256": "becc26bdeee26f4dd1a9565a4f9e30c0ed9d535cb0862904689a78bad912b736",
+        "spirv_local_size": [
+          64,
+          1,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_7_matmul_3840x64x576_f32",
+        "spirv_sha256": "a03ab0b4e3ca43efe6176a75d4fdfe86154fb751f1dab057ef41ba3632cc5cab",
+        "spirv_local_size": [
+          8,
+          8,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_52_matmul_60x512x4608_f32",
+        "spirv_sha256": "2a03e210d5013fdf011a97d7bd3ed3397ae6127916143e58a889267bec6c70d8",
+        "spirv_local_size": [
+          32,
+          2,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_55_matmul_60x512x4608_f32",
+        "spirv_sha256": "e686e0fd80840e307a2328667c8488747de9fbd0ec302fc7b5584b00896cb2c4",
+        "spirv_local_size": [
+          32,
+          2,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_58_matmul_60x512x4608_f32",
+        "spirv_sha256": "552affd43ef0b83cd218c1131950e091ba9674769187b0956d61513594c6e95d",
+        "spirv_local_size": [
+          32,
+          2,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_67_generic_48x80x3x3x256_f32",
+        "spirv_sha256": "cb0e4cb4de2387072f48565390140d19db0147e827bdd612e39502ef38b95be9",
+        "spirv_local_size": [
+          64,
+          1,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_68_matmul_3840x64x2304_f32",
+        "spirv_sha256": "62f5aec8fc63b34b0c8c64d9f71cbe1f25b0742bfbf65ff92a1c9415879cb25f",
+        "spirv_local_size": [
+          8,
+          8,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_71_generic_24x40x3x3x256_f32",
+        "spirv_sha256": "f268da264a8e8b97064bed1fbf9f8d21d065927d361b04a57005d5f5c1318ab6",
+        "spirv_local_size": [
+          64,
+          1,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_72_matmul_960x64x2304_f32",
+        "spirv_sha256": "9febc5ca73869a988a20ae1d5ac5d58b7afb35e7bb74826d9758676f46c89558",
+        "spirv_local_size": [
+          8,
+          8,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_76_matmul_240x64x2304_f32",
+        "spirv_sha256": "77aa2602d45269626bb3cc4bd91cab0e77395d5d5a5288aed77e9620bdf97222",
+        "spirv_local_size": [
+          8,
+          8,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_79_matmul_60x64x2304_f32",
+        "spirv_sha256": "5c8c32c31d0f202cc0ca8dc93c3340292055e76a52b9f41e058280df6b12644c",
+        "spirv_local_size": [
+          8,
+          4,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_86_matmul_3840x64x2304_f32",
+        "spirv_sha256": "f96d1abe494b0d2fecf581e0bb7a04e75901e23b242d3baa6462d01de35a3265",
+        "spirv_local_size": [
+          8,
+          8,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_88_generic_96x160x2x2x64_f32",
+        "spirv_sha256": "b372c1ab8b14997917a5a54a272b49846ace1465a8d54a851430572f6db5c445",
+        "spirv_local_size": [
+          64,
+          1,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_89_matmul_15360x64x256_f32",
+        "spirv_sha256": "6ab2b557fe8f476a7ed6cce87bece16d095a667e7913ec3f2bcdc52cb6cae73c",
+        "spirv_local_size": [
+          8,
+          8,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_91_generic_192x320x2x2x64_f32",
+        "spirv_sha256": "ea272833f46389607af9c5cc67edda537813ed495f2a777b9cb9cf74358bc889",
+        "spirv_local_size": [
+          64,
+          1,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      },
+      {
+        "entry_point": "dbnet_dispatch_92_matmul_61440x1x256_f32",
+        "spirv_sha256": "51f5cb4dcfc78cc817c938dcc09aeeaf8df17579d066dbd18c48a7bd6db1b365",
+        "spirv_local_size": [
+          64,
+          1,
+          1
+        ],
+        "pipeline_subgroup_size": 0,
+        "pipeline_subgroup_size_field_present": false
+      }
+    ]
+  },
+  "earlier_sg32_target": {
+    "module": "pixel-targets/sg32/s2-neck-s3-stage4-phase.vmfb",
+    "module_sha256": "483fb2a280667d53bab30428d1c114afff5ef7ed6728fa263eabda8510c5531e",
+    "build_manifest": "pixel-targets/sg32/s2-neck-s3-stage4-phase.json",
+    "pipeline_count": 86,
+    "counts_by_required_subgroup_size": {
+      "0": 86
+    },
+    "count_with_subgroup_size_field_present": 0,
+    "selected_pipelines": []
+  },
+  "earlier_sg128_target": {
+    "module": "pixel-targets/sg128/stock.vmfb",
+    "module_sha256": "954b8ff41bbb3509c8b28c20bf663fa6266b2c68fa2aa28b972ed08b90da1aae",
+    "build_manifest": "pixel-targets/sg128/stock.json",
+    "pipeline_count": 47,
+    "counts_by_required_subgroup_size": {
+      "0": 47
+    },
+    "count_with_subgroup_size_field_present": 0,
+    "selected_pipelines": []
+  }
+}

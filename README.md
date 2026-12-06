@@ -13,11 +13,17 @@ are outside the current scope.
 
 ## Current Status
 
+The [Pixel experiment handoff](experiments/pixel_gpu/README.md) contains the
+FP32 upsampling rewrite, CPU and GPU experiment code, and captured timings.
+On the Pixel 10 Pro GPU, median detector inference at 320 × 192 fell from
+178.9 ms to 89.4 ms. Full-set accuracy for this GPU build is still open.
+
 This branch includes pretrained DBNet inference, ICDAR2015 test-data setup,
 single-image detections, CPU/CUDA latency measurement, and GPU module profiling.
-The ONNX-to-IREE CPU setup smoke test has also passed. Upstream agreement,
-full-test-set accuracy, actual DBNet execution through IREE, ApproxMLIR
-integration, and mobile execution still need reproducible evidence on this branch.
+The ONNX-to-IREE CPU setup smoke test has also passed. The team’s
+ApproxMLIR implementation and Android benchmark are in `approxmlir/` and
+`android_benchmark_apk/`. The Pixel report identifies the specific builds and
+inputs covered by its timing and correctness checks.
 
 See [CURRENT_PLAN.md](CURRENT_PLAN.md) for the active project plan and team
 checklist, including provisional owners, dependencies, completion criteria, and

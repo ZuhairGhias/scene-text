@@ -1,0 +1,40 @@
+{
+  "compiler_versions": {
+    "3.13": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+    "3.11": "IREE (https://iree.dev):\n  IREE compiler version 3.11.0rc20260316 @ e4a3b0405d7d23554da26403658d0e8c3c5ecf25\n  LLVM version 23.0.0git\n  Optimized build"
+  },
+  "cpu": "AMD Ryzen 7 3700X, WSL2, logical CPUs 0 and 2 on distinct physical cores",
+  "kernel": "6.6.87.1-microsoft-standard-WSL2",
+  "worktree_base": "dc0fc24956ab6b619aab1c5ee4c62bcaf2694265",
+  "source_files": {
+    "dbnet-small-approxmlir-knob0-fp32-arm64-v8a.zip": "3c836b955eee022fba00768f7b821bbec0a9c87d80d27e32dc3b7cb3a9278c89",
+    "android-knob0.mlir": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+    "input.f32": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "reference.f32": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085",
+    "android-knob0-compilation-settings.json": "546887d6d39ca7fbc1378d58a2bed404b65bb2f297e6d36d81a3729ebabb6877"
+  },
+  "python_packages": {
+    "numpy": "2.2.6",
+    "iree-base-compiler": "3.13.0",
+    "iree-base-runtime": "3.13.0",
+    "torch": "2.8.0+cpu"
+  },
+  "host_flags": [
+    "--iree-hal-target-backends=llvm-cpu",
+    "--iree-llvmcpu-target-cpu=host"
+  ],
+  "android_flags": [
+    "--iree-hal-target-backends=llvm-cpu",
+    "--iree-llvmcpu-target-cpu=generic",
+    "--iree-llvmcpu-target-triple=aarch64-none-linux-android29"
+  ],
+  "shape": [
+    1,
+    3,
+    192,
+    320
+  ],
+  "precision": "float32",
+  "transformation_source": "Archived ApproxMLIR stage-3 knob-0 stock graph; public module.dbnet",
+  "assist": "Codex authored the graph rewrites, harnesses and analysis and ran host experiments. Source model, exporter, evaluation data and original app are from the CS 521 team."
+}

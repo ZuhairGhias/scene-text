@@ -1,0 +1,347 @@
+{
+  "started_utc": "20261205T004343230317Z",
+  "serial": "REDACTED_ADB_CONNECTION",
+  "remote": "/data/local/tmp/cs521-next-a0b471542d41450a8a12d1ff3b8a500e",
+  "asset_sha256": {
+    "input.f32": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "pixel-fp16/tools/paired-runner-verified": "cc069453b6f9970d767b75d4d6271f05a63dd49c6f9b41bc39b240a314c6211c",
+    "pixel-next/legal320/stock.vmfb": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+    "pixel-next/measure.sh": "898e6bc6cdb13430a28af685957bc6be5e4a6ccc655f9dffeda2511a66ffb70f",
+    "pixel-next/reduction/head.vmfb": "b24b626ded37b18600479f8a92fce31565e17c0395469568f6c99b2bad2497dc",
+    "pixel-next/reduction/manifest.json": "f66101d84295138f6e26f59d98d2d4771b6a950ea7d4162dca11e08da9a9342d",
+    "pixel-next/storage-requirements.json": "ca58317aa60732895316ce362c8f0ef6c261cd2bca38747604512f879de38824",
+    "pixel-targets/runtime-flush/iree-benchmark-module": "14c8572693dd1a1d447205782bf6764057f3b1c830956588464e48c430ef10b7",
+    "pixel-targets/runtime-flush/iree-run-module": "468eff264f353b7bba87565aed188b97063d91bbaceb613f0cafb05eff8c921a",
+    "reference.f32": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085"
+  },
+  "blocks": 24,
+  "protocol": "ABBA/BAAB, two warm models, batch 1, synchronous whole-model invocation; median paired percent uses FP32 as denominator",
+  "tests": {
+    "dot": {
+      "width": 320,
+      "height": 192,
+      "fp32": "pixel-next/legal320/stock.vmfb",
+      "candidate": "pixel-next/reduction/head.vmfb",
+      "input": "input.f32",
+      "reference": "reference.f32",
+      "precision": "FP32",
+      "fp32_vs_reference": {
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7280494308001835e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "candidate_vs_pixel_fp32": {
+        "max_abs": 2.384185791015625e-07,
+        "mean_abs": 1.7174064392833088e-09,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "map_sha256": [
+        "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "85fa0cb5c32918b873e3d4eb8b1b1e3b6c2d78ef59882c14ae7d28c7a96b4a00"
+      ],
+      "candidate_vs_reference": {
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7272907487940756e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "control_arm": "A",
+      "timing": {
+        "fp32_ms": 180.5628125,
+        "candidate_ms": 179.973477,
+        "ms_saved": 7.163749749999994,
+        "percent_saved": 4.4200884751248894,
+        "faster_blocks": 17,
+        "blocks": 24,
+        "block_means": [
+          {
+            "fp32_ms": 159.7259375,
+            "candidate_ms": 171.323919,
+            "ms_saved": -11.597981500000003,
+            "percent_saved": -7.2611760378617305
+          },
+          {
+            "fp32_ms": 151.4420445,
+            "candidate_ms": 125.401419,
+            "ms_saved": 26.040625500000004,
+            "percent_saved": 17.195109578700915
+          },
+          {
+            "fp32_ms": 153.371914,
+            "candidate_ms": 240.4603385,
+            "ms_saved": -87.0884245,
+            "percent_saved": -56.78251136645527
+          },
+          {
+            "fp32_ms": 179.9573175,
+            "candidate_ms": 110.0354955,
+            "ms_saved": 69.92182199999999,
+            "percent_saved": 38.85467008030946
+          },
+          {
+            "fp32_ms": 176.62402400000002,
+            "candidate_ms": 176.12264299999998,
+            "ms_saved": 0.5013810000000376,
+            "percent_saved": 0.2838690845363355
+          },
+          {
+            "fp32_ms": 217.960417,
+            "candidate_ms": 233.20056,
+            "ms_saved": -15.24014299999999,
+            "percent_saved": -6.992160874788558
+          },
+          {
+            "fp32_ms": 219.7284635,
+            "candidate_ms": 194.11458349999998,
+            "ms_saved": 25.613880000000023,
+            "percent_saved": 11.657060533716434
+          },
+          {
+            "fp32_ms": 184.435586,
+            "candidate_ms": 166.0946095,
+            "ms_saved": 18.34097650000001,
+            "percent_saved": 9.944380527519245
+          },
+          {
+            "fp32_ms": 155.5341665,
+            "candidate_ms": 123.902995,
+            "ms_saved": 31.631171499999994,
+            "percent_saved": 20.337120911629402
+          },
+          {
+            "fp32_ms": 193.461927,
+            "candidate_ms": 188.70169349999998,
+            "ms_saved": 4.760233500000027,
+            "percent_saved": 2.4605531299189565
+          },
+          {
+            "fp32_ms": 235.42093749999998,
+            "candidate_ms": 220.784401,
+            "ms_saved": 14.636536499999977,
+            "percent_saved": 6.217177051212778
+          },
+          {
+            "fp32_ms": 221.950247,
+            "candidate_ms": 178.4176175,
+            "ms_saved": 43.532629499999985,
+            "percent_saved": 19.613688242482553
+          },
+          {
+            "fp32_ms": 181.16830750000003,
+            "candidate_ms": 199.680651,
+            "ms_saved": -18.512343499999986,
+            "percent_saved": -10.218312328164783
+          },
+          {
+            "fp32_ms": 146.0956645,
+            "candidate_ms": 172.8984895,
+            "ms_saved": -26.802825000000013,
+            "percent_saved": -18.3460782985795
+          },
+          {
+            "fp32_ms": 171.5008985,
+            "candidate_ms": 181.5293365,
+            "ms_saved": -10.028437999999994,
+            "percent_saved": -5.847455079076448
+          },
+          {
+            "fp32_ms": 122.03609399999999,
+            "candidate_ms": 121.571966,
+            "ms_saved": 0.4641279999999881,
+            "percent_saved": 0.3803202681986758
+          },
+          {
+            "fp32_ms": 127.820821,
+            "candidate_ms": 116.6861585,
+            "ms_saved": 11.13466249999999,
+            "percent_saved": 8.711149257913146
+          },
+          {
+            "fp32_ms": 115.35558599999999,
+            "candidate_ms": 110.56343749999999,
+            "ms_saved": 4.792148499999996,
+            "percent_saved": 4.1542405237315485
+          },
+          {
+            "fp32_ms": 203.4886975,
+            "candidate_ms": 193.9533465,
+            "ms_saved": 9.535350999999991,
+            "percent_saved": 4.68593642651823
+          },
+          {
+            "fp32_ms": 223.7704555,
+            "candidate_ms": 204.21080800000001,
+            "ms_saved": 19.559647499999983,
+            "percent_saved": 8.740942791708257
+          },
+          {
+            "fp32_ms": 211.2841925,
+            "candidate_ms": 210.5732035,
+            "ms_saved": 0.7109889999999837,
+            "percent_saved": 0.3365083736683158
+          },
+          {
+            "fp32_ms": 200.2901955,
+            "candidate_ms": 161.6514585,
+            "ms_saved": 38.63873700000002,
+            "percent_saved": 19.291377145817414
+          },
+          {
+            "fp32_ms": 174.240104,
+            "candidate_ms": 185.726094,
+            "ms_saved": -11.485989999999987,
+            "percent_saved": -6.5920472591086074
+          },
+          {
+            "fp32_ms": 217.62819050000002,
+            "candidate_ms": 190.3093235,
+            "ms_saved": 27.31886700000001,
+            "percent_saved": 12.553000113282662
+          }
+        ]
+      },
+      "power_log": [
+        "power temporary partial wake lock acquired",
+        "power temporary partial wake lock released"
+      ],
+      "kernel_trace": {
+        "event": "dbnet_dispatch_92_matmul_61440x1x256_f32",
+        "scope": "GPU event time for this dot only, instrumented separately",
+        "protocol": "ABBA profiles, five invocations each, last three retained per profile",
+        "trace_dir": "dot-traces",
+        "captures": [
+          {
+            "role": "fp32",
+            "file": "dot-1-fp32.ireeprof",
+            "durations_ms": [
+              10.253053,
+              10.081385,
+              10.038806,
+              10.301542,
+              10.15438
+            ],
+            "retained_ms": [
+              10.038806,
+              10.301542,
+              10.15438
+            ],
+            "workgroup_count": [
+              240,
+              1,
+              1
+            ],
+            "workgroup_size": [
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "role": "candidate",
+            "file": "dot-2-candidate.ireeprof",
+            "durations_ms": [
+              2.358474,
+              2.343656,
+              2.375271,
+              2.360479,
+              2.419491
+            ],
+            "retained_ms": [
+              2.375271,
+              2.360479,
+              2.419491
+            ],
+            "workgroup_count": [
+              7680,
+              1,
+              1
+            ],
+            "workgroup_size": [
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "role": "candidate",
+            "file": "dot-3-candidate.ireeprof",
+            "durations_ms": [
+              2.371864,
+              2.335613,
+              2.42663,
+              2.377254,
+              2.412697
+            ],
+            "retained_ms": [
+              2.42663,
+              2.377254,
+              2.412697
+            ],
+            "workgroup_count": [
+              7680,
+              1,
+              1
+            ],
+            "workgroup_size": [
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "role": "fp32",
+            "file": "dot-4-fp32.ireeprof",
+            "durations_ms": [
+              10.192451,
+              11.233235,
+              12.659526,
+              0.021771,
+              12.51512
+            ],
+            "retained_ms": [
+              12.659526,
+              0.021771,
+              12.51512
+            ],
+            "workgroup_count": [
+              240,
+              1,
+              1
+            ],
+            "workgroup_size": [
+              64,
+              1,
+              1
+            ]
+          }
+        ],
+        "fp32_ms": 10.227961,
+        "candidate_ms": 2.3949755,
+        "ms_saved": 7.8329855
+      }
+    }
+  },
+  "gpu": {
+    "uri": "vulkan://GPU-37312032203234343820313231320000",
+    "type": "integrated-gpu",
+    "name": "PowerVR D-Series DXT-48-1536 MC1",
+    "vendor_id": "0x1010",
+    "device_id": "0x71061212",
+    "driver": "PowerVR D-Series Vulkan Driver",
+    "api": "1.4.317"
+  },
+  "vulkan_limits": {
+    "source": "adb shell cmd gpu vkjson",
+    "maxStorageBufferRange": 134217728,
+    "maxComputeWorkGroupCount": [
+      65536,
+      65536,
+      65536
+    ],
+    "maxMemoryAllocationSize": 8589934592,
+    "maxBufferSize": 4294967295
+  },
+  "device_cleanup": "complete"
+}

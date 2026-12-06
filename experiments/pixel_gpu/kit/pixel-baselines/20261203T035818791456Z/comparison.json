@@ -1,0 +1,268 @@
+{
+  "device": {
+    "uri": "vulkan://GPU-37312032203234343820313231320000",
+    "type": "integrated-gpu",
+    "name": "PowerVR D-Series DXT-48-1536 MC1",
+    "vendor_id": "0x1010",
+    "device_id": "0x71061212",
+    "driver": "PowerVR D-Series Vulkan Driver",
+    "api": "1.4.317"
+  },
+  "fixture": "CS 521 Android DBNet input shape 1x3x192x320, float32",
+  "repetitions_per_variant": 72,
+  "retained_samples_per_variant": 60,
+  "orders": [
+    [
+      "stock",
+      "stock-o3",
+      "winner-o3",
+      "stock-im2col",
+      "winner",
+      "stock-o3-im2col"
+    ],
+    [
+      "stock-o3",
+      "stock-im2col",
+      "stock",
+      "stock-o3-im2col",
+      "winner-o3",
+      "winner"
+    ],
+    [
+      "stock-im2col",
+      "stock-o3-im2col",
+      "stock-o3",
+      "winner",
+      "stock",
+      "winner-o3"
+    ],
+    [
+      "stock-o3-im2col",
+      "winner",
+      "stock-im2col",
+      "winner-o3",
+      "stock-o3",
+      "stock"
+    ],
+    [
+      "winner",
+      "winner-o3",
+      "stock-o3-im2col",
+      "stock",
+      "stock-im2col",
+      "stock-o3"
+    ],
+    [
+      "winner-o3",
+      "stock",
+      "winner",
+      "stock-o3",
+      "stock-o3-im2col",
+      "stock-im2col"
+    ]
+  ],
+  "benchmark_flags": [
+    "--function=dbnet",
+    "--batch_size=1",
+    "--batch_concurrency=1",
+    "--benchmark_min_time=1x",
+    "--benchmark_repetitions=12",
+    "--benchmark_out_format=json"
+  ],
+  "thermal_snapshots": {
+    "thermal-before.txt": {
+      "os_thermal_status": 0,
+      "gpu_c": 59.000004
+    },
+    "thermal-after.txt": {
+      "os_thermal_status": 0,
+      "gpu_c": 59.000004
+    }
+  },
+  "variants": {
+    "stock": {
+      "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+      "module_sha256": "50e8c7139fe7a57fd1270a8fb2878cf6bd0ef1094878116eca0f1533238d5ca1",
+      "compiler_flags": [
+        "--iree-hal-target-backends=vulkan-spirv"
+      ],
+      "output_sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+      "fixture_quality": {
+        "max_abs_finite": 3.5762786865234375e-06,
+        "nonfinite": 0,
+        "outside_tolerance": 0,
+        "mask_pixels_changed": 0,
+        "pass": true
+      },
+      "round_medians_ms": [
+        402.90437499061227,
+        405.9788155427668,
+        399.6123834804166,
+        398.5586854687426,
+        401.5428654674906,
+        403.48756598541513
+      ],
+      "median_of_round_medians_ms": 402.22362022905145
+    },
+    "stock-o3": {
+      "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+      "module_sha256": "e620b9a0f942da7e17b84eefb7fe8ffc3d9671ed94e3cf5e1423b2d4e88fe4ba",
+      "compiler_flags": [
+        "--iree-hal-target-backends=vulkan-spirv",
+        "--iree-opt-level=O3"
+      ],
+      "output_sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+      "fixture_quality": {
+        "max_abs_finite": 3.5762786865234375e-06,
+        "nonfinite": 0,
+        "outside_tolerance": 0,
+        "mask_pixels_changed": 0,
+        "pass": true
+      },
+      "round_medians_ms": [
+        409.61016950313933,
+        401.93968746461906,
+        404.85704503953457,
+        400.5441534682177,
+        402.92727897758596,
+        400.712917529745
+      ],
+      "median_of_round_medians_ms": 402.4334832211025
+    },
+    "stock-im2col": {
+      "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+      "module_sha256": "79283c24b4e81b6306db99f05301a09522b63042edb7e64f25ddc796153d9c8e",
+      "compiler_flags": [
+        "--iree-hal-target-backends=vulkan-spirv",
+        "--iree-global-opt-use-im2col-for-convs"
+      ],
+      "output_sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+      "fixture_quality": {
+        "max_abs_finite": 3.5762786865234375e-06,
+        "nonfinite": 0,
+        "outside_tolerance": 0,
+        "mask_pixels_changed": 0,
+        "pass": true
+      },
+      "round_medians_ms": [
+        177.86548100411892,
+        201.371042028768,
+        201.87526047811843,
+        193.04307299898937,
+        173.08417952153832,
+        216.97683649836108
+      ],
+      "median_of_round_medians_ms": 197.20705751387868
+    },
+    "stock-o3-im2col": {
+      "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+      "module_sha256": "f120f736cadeb6288cc0e45dc93ae4be682d29417212c87f4ab391558d2913ca",
+      "compiler_flags": [
+        "--iree-hal-target-backends=vulkan-spirv",
+        "--iree-opt-level=O3",
+        "--iree-global-opt-use-im2col-for-convs"
+      ],
+      "output_sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+      "fixture_quality": {
+        "max_abs_finite": 3.5762786865234375e-06,
+        "nonfinite": 0,
+        "outside_tolerance": 0,
+        "mask_pixels_changed": 0,
+        "pass": true
+      },
+      "round_medians_ms": [
+        707.1918879810255,
+        716.3438930583652,
+        732.6826695061754,
+        734.4158595369663,
+        720.787227503024,
+        723.9096489502117
+      ],
+      "median_of_round_medians_ms": 722.3484382266179
+    },
+    "winner": {
+      "source_sha256": "31a519d2a65cd94334be278517f67ebf9b2b8161a04e22d6894eb443dd4255a3",
+      "module_sha256": "9e8d82ad518347d902e963c2763106c69c970dfefd8185c17f258bb4139b71f5",
+      "compiler_flags": [
+        "--iree-hal-target-backends=vulkan-spirv"
+      ],
+      "output_sha256": "4decacf0bde1ab195070daefe2dcd9be3a73fc024a4f3b7c50952cd7d85dcbcc",
+      "fixture_quality": {
+        "max_abs_finite": 2.384185791015625e-06,
+        "nonfinite": 0,
+        "outside_tolerance": 0,
+        "mask_pixels_changed": 0,
+        "pass": true
+      },
+      "round_medians_ms": [
+        198.10092452098615,
+        201.71156298602,
+        193.06527348817326,
+        192.50558654312044,
+        191.91652405424975,
+        202.99153652740642
+      ],
+      "median_of_round_medians_ms": 195.5830990045797
+    },
+    "winner-o3": {
+      "source_sha256": "31a519d2a65cd94334be278517f67ebf9b2b8161a04e22d6894eb443dd4255a3",
+      "module_sha256": "d4ae9f23c4767e3efe00b7aca36b466222e254591539eed0eaf6353e3dbabb1a",
+      "compiler_flags": [
+        "--iree-hal-target-backends=vulkan-spirv",
+        "--iree-opt-level=O3"
+      ],
+      "output_sha256": "4decacf0bde1ab195070daefe2dcd9be3a73fc024a4f3b7c50952cd7d85dcbcc",
+      "fixture_quality": {
+        "max_abs_finite": 2.384185791015625e-06,
+        "nonfinite": 0,
+        "outside_tolerance": 0,
+        "mask_pixels_changed": 0,
+        "pass": true
+      },
+      "round_medians_ms": [
+        201.95838547078893,
+        205.9188799757976,
+        210.97994752926752,
+        211.64029950159602,
+        202.5662240339443,
+        211.48872448247857
+      ],
+      "median_of_round_medians_ms": 208.44941375253256
+    }
+  },
+  "identical_binary_configurations": {
+    "stock-o0": "stock",
+    "stock-o2": "stock-o3"
+  },
+  "winner_vs_best_stock": {
+    "best_stock": "stock-im2col",
+    "stock_im2col_minus_winner_paired_round_median_ms": [
+      -20.235443516867235,
+      -0.3405209572520107,
+      8.809986989945173,
+      0.5374864558689296,
+      -18.83234453271143,
+      13.985299970954657
+    ],
+    "median_paired_difference_ms": 0.09848274930845946,
+    "winner_faster_rounds": 3,
+    "stock_im2col_faster_rounds": 3,
+    "difference_of_medians_ms": 1.6239585092989728,
+    "inference": "This experiment did not establish a repeatable manual speedup over the best compiler-only configuration tested."
+  },
+  "trace": {
+    "file": "gpu-traces/dispatches.json",
+    "variant": "stock-im2col",
+    "profile_sha256": "4f5cca7df606bdc884db53bf6ae9934b0d3fb0ba78538f4f524ea2cc6a5ce5cc",
+    "dispatches": 94,
+    "summed_dispatch_duration_ms": 85.047343,
+    "quality": {
+      "max_abs_finite": 3.5762786865234375e-06,
+      "nonfinite": 0,
+      "outside_tolerance": 0,
+      "mask_pixels_changed": 0,
+      "pass": true
+    }
+  },
+  "scope": "Latency and numerical agreement are from one frozen Android input. Thermal values are endpoint observations."
+}

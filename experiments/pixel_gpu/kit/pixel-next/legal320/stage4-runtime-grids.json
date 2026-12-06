@@ -1,0 +1,34 @@
+{
+  "module_sha256": "8d1dbb2dbe918587d471eb1cc657561b2c71397dfe4be0f1156c6899ed11cd4c",
+  "driver": "Mesa llvmpipe CPU Vulkan",
+  "captured_inference_dispatches": 94,
+  "static_inference_and_initializer_launches": 94,
+  "grid_sequence_matches_compiled_VM": true,
+  "output_sha256": "91c978b90ee6276a2c35eb6e504b0962baf68ef3c3f60ac0a07df8721e1e6e84",
+  "remapped_runtime_launches": [
+    {
+      "export": "dbnet_dispatch_67_generic_48x80x3x3x256_f32",
+      "grid": [
+        46080,
+        3,
+        1
+      ]
+    },
+    {
+      "export": "dbnet_dispatch_67_generic_48x80x3x3x256_f32",
+      "grid": [
+        46080,
+        3,
+        1
+      ]
+    },
+    {
+      "export": "dbnet_dispatch_91_generic_192x320x2x2x64_f32",
+      "grid": [
+        61440,
+        4,
+        1
+      ]
+    }
+  ]
+}

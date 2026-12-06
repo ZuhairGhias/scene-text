@@ -1,0 +1,83 @@
+{
+  "candidate_sha256": "b24b626ded37b18600479f8a92fce31565e17c0395469568f6c99b2bad2497dc",
+  "control_sha256": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+  "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+  "compiler": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+  "bounded_ir_sha256": "0df41cc2bdccf1b2879f2b1025e04d243261c4f6d6c919b686cd6c932065c30f",
+  "max_grid_xyz": [
+    61440,
+    4,
+    1
+  ],
+  "max_storage_buffer_range": 99484160,
+  "changed_shader": "dbnet_dispatch_92_vulkan_spirv_fb.fb",
+  "unchanged_shader_count": 69,
+  "unchanged_parameters": {
+    "_const.bin": "4285320f28ca62fe86bf76e29345e550ad2173c9c2675b2cc88f9c19bb3e6a53"
+  },
+  "control_shader_sha256": "51f5cb4dcfc78cc817c938dcc09aeeaf8df17579d066dbd18c48a7bd6db1b365",
+  "candidate_shader_sha256": "96a9b9696a2f70aacbc8caed7446a225c58f51960111dbf15c4bfd1a0b51ded4",
+  "dispatch_count": 94,
+  "inputs_per_dot_product": 256,
+  "output_rows": 61440,
+  "static_input_weight_pairs_checked": 15728640,
+  "control_workgroups": [
+    240,
+    1,
+    1
+  ],
+  "candidate_workgroups": [
+    7680,
+    1,
+    1
+  ],
+  "workgroup_size": [
+    64,
+    1,
+    1
+  ],
+  "lanes_per_row": 8,
+  "rows_per_group": 8,
+  "fmas_per_lane": 32,
+  "shared_bytes": 256,
+  "fp32_tree_adds_per_row": 7,
+  "spirv_validation": {
+    "target": "vulkan1.2",
+    "control_barriers": 1
+  },
+  "host_checks": {
+    "frozen": {
+      "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+      "candidate_sha256": "a4ff489d52714319672181c6141f91c6701c32d054dd67c03cf835d169732873",
+      "vs": {
+        "control": {
+          "max_abs": 2.384185791015625e-07,
+          "different_floats": 37002,
+          "mask_flips_at_0.30": 0
+        },
+        "reference": {
+          "max_abs": 3.6954879760742188e-06,
+          "different_floats": 58099,
+          "mask_flips_at_0.30": 0
+        }
+      }
+    },
+    "img260": {
+      "input_sha256": "09c58bf2fe1200bdf10cac70069c5abf47163eb2eb0447a08d8beb20f842623a",
+      "candidate_sha256": "addfc494f7220affb5ff411413ca3297ccc60866405c73bc5d771d03c4ba0c7d",
+      "vs": {
+        "control": {
+          "max_abs": 1.7881393432617188e-07,
+          "different_floats": 36804,
+          "mask_flips_at_0.30": 0
+        },
+        "reference": {
+          "max_abs": 2.4437904357910156e-06,
+          "different_floats": 58620,
+          "mask_flips_at_0.30": 0
+        }
+      }
+    }
+  },
+  "physical_timing": "pending"
+}

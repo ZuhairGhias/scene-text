@@ -1,0 +1,4 @@
+# Preserve the original bytes of the experiment sources and captures with recorded hashes.
+** -text
+*.ireeprof binary
+*.png binary

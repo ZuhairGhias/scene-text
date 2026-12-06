@@ -1,0 +1,76 @@
+{
+  "control_sha256": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+  "candidate_sha256": "f5ca6886da96dacf5606c27fb70cccad79bd4bd5010f03c62035be07c98f3b0a",
+  "bounded_ir_sha256": "0df41cc2bdccf1b2879f2b1025e04d243261c4f6d6c919b686cd6c932065c30f",
+  "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+  "compiler": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+  "changed_shader": "dbnet_dispatch_83_vulkan_spirv_fb.fb",
+  "control_shader_sha256": "c67825cc0e544337c7b71149c986d254e4fe5f15b3b71073b978637d3db81b8a",
+  "candidate_shader_sha256": "0df41d6efa73ca1f54f34c9cf03d8c8c60bc95ca3ad1920b5072075ab7d092c9",
+  "unchanged_shader_count": 69,
+  "same_constants": {
+    "_const.bin": "4285320f28ca62fe86bf76e29345e550ad2173c9c2675b2cc88f9c19bb3e6a53"
+  },
+  "dispatch_count": 94,
+  "unchanged_dispatch_grids_and_sizes": true,
+  "max_grid_xyz": [
+    61440,
+    4,
+    1
+  ],
+  "max_storage_buffer_range": 99484160,
+  "input_shape": [
+    256,
+    3840
+  ],
+  "output_shape": [
+    3840,
+    256
+  ],
+  "workgroups": [
+    3840,
+    1,
+    1
+  ],
+  "workgroup_size": [
+    64,
+    1,
+    1
+  ],
+  "tile_shape": [
+    16,
+    16
+  ],
+  "tile_row_pitch": 17,
+  "shared_bytes": 1088,
+  "source_byte_range": [
+    1044480,
+    4976640
+  ],
+  "destination_byte_range": [
+    4976640,
+    8908800
+  ],
+  "unchanged_float_payloads_checked": 983040,
+  "spirv_validation": {
+    "target": "vulkan1.2",
+    "control_barriers": 1
+  },
+  "host_checks": {
+    "frozen": {
+      "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+      "output_sha256": "91c978b90ee6276a2c35eb6e504b0962baf68ef3c3f60ac0a07df8721e1e6e84",
+      "bitwise_equal_to_control": true,
+      "reference_mask_flips": 0,
+      "reference_max_abs": 3.6954879760742188e-06
+    },
+    "img260": {
+      "input_sha256": "09c58bf2fe1200bdf10cac70069c5abf47163eb2eb0447a08d8beb20f842623a",
+      "output_sha256": "a0edaedbde6f14bac929155851a04ba1456aeb607749c00654e881ee9b72b041",
+      "bitwise_equal_to_control": true,
+      "reference_mask_flips": 0,
+      "reference_max_abs": 2.384185791015625e-06
+    }
+  },
+  "physical_timing": "pending"
+}

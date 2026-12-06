@@ -1,0 +1,41 @@
+{
+  "model": "packed-both-coop-m64-g240.vmfb",
+  "sha256": "1971f48f58b5fa11d3bb103144b866463021400fbdd818d715e943e05ead8d40",
+  "ordinary_control": "packed-both.vmfb",
+  "ordinary_sha256": "29a73ae9e3f2c0ae294a76f0550c87ee8adee13bad141ceccd8c987481c9f19a",
+  "tile": [
+    64,
+    16,
+    16
+  ],
+  "original_groups": [
+    60,
+    1,
+    1
+  ],
+  "new_groups": [
+    240,
+    1,
+    1
+  ],
+  "local_size": [
+    128,
+    1,
+    1
+  ],
+  "output_tile": "group/4 selects 64 consecutive rows, group%4 selects 16 consecutive columns",
+  "workgroup_memory_bytes": 4096,
+  "fp16_direct_load": true,
+  "fp32_accumulation": true,
+  "shader_sha256": {
+    "68": "1cb8e19f345da2c57511cc713c559d992ee769e04128c8a910ff7841f0d4f6b4",
+    "86": "e63cb54959e81d573bf60a6fc07980922ca0b44bff189fad6ba56927f5a042e8"
+  },
+  "parameter_and_all_other_shader_bytes_match_ordinary": true,
+  "scheduled_hal_input": "/tmp/cs521-packed-both-coop-m64-g240.mlir",
+  "materialized_hal": "/tmp/cs521-packed-both-coop-m64-g240-hal.mlir",
+  "linked_host_dispatches": {
+    "68": "hal.command_buffer.dispatch<%cmd : !hal.command_buffer> target(%__device_0_executable_49_dbnet_dispatch_68 : !hal.executable)[%function_id_47] workgroups([%c240, %c1, %c1]) bindings([",
+    "86": "hal.command_buffer.dispatch<%cmd : !hal.command_buffer> target(%__device_0_executable_63_dbnet_dispatch_86 : !hal.executable)[%function_id_61] workgroups([%c240, %c1, %c1]) bindings(["
+  }
+}

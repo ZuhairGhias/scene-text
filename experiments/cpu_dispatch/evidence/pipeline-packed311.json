@@ -1,0 +1,472 @@
+{
+  "scope": "in-memory decoded BGR through original-coordinate boxes; loading/JPEG decode excluded",
+  "contract": {
+    "input": [
+      1,
+      3,
+      192,
+      320
+    ],
+    "mask_threshold": 0.3,
+    "box_extraction_score_threshold": 0.3,
+    "coordinates": "crop to valid resized extent, then invert rounded x/y scales"
+  },
+  "timing": "Input handoff and synchronized host output are included in inference; warm wall-clock calls.",
+  "schedule": "Two fresh processes; reversed VMFB load order and reversed per-image variant order.",
+  "command": "/home/zuhair/workspaces/cs521-dbnet-cpu-traces/../cs521-scene-text/.venv/bin/python /home/zuhair/workspaces/cs521-dbnet-cpu-traces/experiments/cpu_dispatch/pipeline.py --run-dir results/cpu_dispatch/packed311 --variants stock packed-stage4 --count 4 --repeats 1 --warmups 1 --output results/cpu_dispatch/pipeline-packed311.json",
+  "cwd": "/home/zuhair/workspaces/cs521-dbnet-cpu-traces",
+  "kernel": "6.6.87.1-microsoft-standard-WSL2",
+  "seed": 521,
+  "warmups_per_variant_per_process": 1,
+  "repeats_per_image_per_process": 1,
+  "sessions": [
+    {
+      "session": 0,
+      "load_order": [
+        "stock",
+        "packed-stage4"
+      ],
+      "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+      "affinity": [
+        0,
+        2
+      ],
+      "logical_worker_cpus": [
+        0,
+        2
+      ],
+      "iree_runtime": "3.11.0",
+      "opencv": "4.12.0",
+      "torch": "2.8.0+cpu",
+      "opencv_threads": 1,
+      "torch_threads": 1,
+      "manifest_sha256": "c7992ae5e984bc9913a4c1487a9809b101677faf7f9493bd158c2795f299ab2d",
+      "module_sha256": {
+        "stock": "7f742a3c3948873891140f13f6d2f7b43c1afb2b21d7cc0b32eaa7c628139217",
+        "packed-stage4": "235bd552a2672b978cc131d5c791360dd3b4f3948eba3dae7b48eb8740b47a9c"
+      },
+      "images": [
+        {
+          "id": "img_1",
+          "image_sha256": "f08e7472f587f2b9e941465aa1fa497e3c15501c615cce8ec0fd0922ef9c001e",
+          "annotation_sha256": "41ea155c56532f48d0f46c801ba37e1c1926eb6db15d0986a0f0cbc2b39cd02f"
+        },
+        {
+          "id": "img_167",
+          "image_sha256": "3438dc7757969711faf4eaa04264facf24d2aa9d9de18b7deb30125877be9076",
+          "annotation_sha256": "22accbcda4315b53db525a7301226378dde2fd6abae15b71e91cc49269487796"
+        },
+        {
+          "id": "img_333",
+          "image_sha256": "6df01a50db6f9a0d70a2d2c0cdcd45178c3a1d0e5b75b9969940e512efb3cc63",
+          "annotation_sha256": "adc1df36fcc65301b9136d8c5f5a33c4c95ebe5613adf56e1276bee5d1119d43"
+        },
+        {
+          "id": "img_500",
+          "image_sha256": "362b1bba123b3d2b8c4b77e2e138ad07f539af5ad8fe041cddedf00a749a2ab9",
+          "annotation_sha256": "449f14c3c7723d69253792b84ce3718c80383d5ca37ce23002abc3f90ed41b06"
+        }
+      ],
+      "evaluator_sha256": {
+        "dbnet.py": "f4d82d10905426c71911ccf95f2a45784a4d78a253de0d4ffdcc858cb6b647eb",
+        "detector_evaluation.py": "58d5ba0514b243d35e7811f3ebba7e4be8db000e5ada8fa69106d66a1a63b3b1"
+      },
+      "raw": [
+        {
+          "session": 0,
+          "block": 0,
+          "repeat": 0,
+          "image_id": "img_333",
+          "position": 0,
+          "variant": "stock",
+          "boxes": 3,
+          "preprocess_ms": 1.142224,
+          "inference_ms": 1601.702877,
+          "postprocess_ms": 1.667164,
+          "total_ms": 1604.512265
+        },
+        {
+          "session": 0,
+          "block": 0,
+          "repeat": 0,
+          "image_id": "img_333",
+          "position": 1,
+          "variant": "packed-stage4",
+          "boxes": 3,
+          "preprocess_ms": 1.276253,
+          "inference_ms": 1032.532968,
+          "postprocess_ms": 1.106762,
+          "total_ms": 1034.915983
+        },
+        {
+          "session": 0,
+          "block": 1,
+          "repeat": 0,
+          "image_id": "img_167",
+          "position": 0,
+          "variant": "packed-stage4",
+          "boxes": 1,
+          "preprocess_ms": 1.129119,
+          "inference_ms": 1069.35685,
+          "postprocess_ms": 0.444336,
+          "total_ms": 1070.930305
+        },
+        {
+          "session": 0,
+          "block": 1,
+          "repeat": 0,
+          "image_id": "img_167",
+          "position": 1,
+          "variant": "stock",
+          "boxes": 1,
+          "preprocess_ms": 1.069171,
+          "inference_ms": 1451.768581,
+          "postprocess_ms": 0.46484,
+          "total_ms": 1453.302592
+        },
+        {
+          "session": 0,
+          "block": 2,
+          "repeat": 0,
+          "image_id": "img_500",
+          "position": 0,
+          "variant": "stock",
+          "boxes": 1,
+          "preprocess_ms": 1.127923,
+          "inference_ms": 1403.296757,
+          "postprocess_ms": 0.548906,
+          "total_ms": 1404.973586
+        },
+        {
+          "session": 0,
+          "block": 2,
+          "repeat": 0,
+          "image_id": "img_500",
+          "position": 1,
+          "variant": "packed-stage4",
+          "boxes": 1,
+          "preprocess_ms": 1.765518,
+          "inference_ms": 1004.140952,
+          "postprocess_ms": 0.387837,
+          "total_ms": 1006.294307
+        },
+        {
+          "session": 0,
+          "block": 3,
+          "repeat": 0,
+          "image_id": "img_1",
+          "position": 0,
+          "variant": "packed-stage4",
+          "boxes": 0,
+          "preprocess_ms": 1.245266,
+          "inference_ms": 1016.078961,
+          "postprocess_ms": 0.099629,
+          "total_ms": 1017.423856
+        },
+        {
+          "session": 0,
+          "block": 3,
+          "repeat": 0,
+          "image_id": "img_1",
+          "position": 1,
+          "variant": "stock",
+          "boxes": 0,
+          "preprocess_ms": 1.182457,
+          "inference_ms": 1394.858082,
+          "postprocess_ms": 0.09595,
+          "total_ms": 1396.136489
+        }
+      ],
+      "summary": {
+        "stock": {
+          "n": 4,
+          "paired_median_total_speedup": 1.0,
+          "faster_pairs": 0,
+          "preprocess_ms": {
+            "median": 1.1350734999999998,
+            "p95": 1.17642205
+          },
+          "inference_ms": {
+            "median": 1427.5326690000002,
+            "p95": 1579.2127326
+          },
+          "postprocess_ms": {
+            "median": 0.506873,
+            "p95": 1.4994252999999997
+          },
+          "total_ms": {
+            "median": 1429.138089,
+            "p95": 1581.83081405
+          }
+        },
+        "packed-stage4": {
+          "n": 4,
+          "paired_median_total_speedup": 1.3842062843587677,
+          "faster_pairs": 4,
+          "preprocess_ms": {
+            "median": 1.2607595,
+            "p95": 1.6921282499999997
+          },
+          "inference_ms": {
+            "median": 1024.3059645,
+            "p95": 1063.8332676999999
+          },
+          "postprocess_ms": {
+            "median": 0.4160865,
+            "p95": 1.0073980999999999
+          },
+          "total_ms": {
+            "median": 1026.1699195,
+            "p95": 1065.5281567000002
+          }
+        }
+      }
+    },
+    {
+      "session": 1,
+      "load_order": [
+        "packed-stage4",
+        "stock"
+      ],
+      "cpu": "AMD Ryzen 7 3700X 8-Core Processor",
+      "affinity": [
+        0,
+        2
+      ],
+      "logical_worker_cpus": [
+        0,
+        2
+      ],
+      "iree_runtime": "3.11.0",
+      "opencv": "4.12.0",
+      "torch": "2.8.0+cpu",
+      "opencv_threads": 1,
+      "torch_threads": 1,
+      "manifest_sha256": "c7992ae5e984bc9913a4c1487a9809b101677faf7f9493bd158c2795f299ab2d",
+      "module_sha256": {
+        "packed-stage4": "235bd552a2672b978cc131d5c791360dd3b4f3948eba3dae7b48eb8740b47a9c",
+        "stock": "7f742a3c3948873891140f13f6d2f7b43c1afb2b21d7cc0b32eaa7c628139217"
+      },
+      "images": [
+        {
+          "id": "img_1",
+          "image_sha256": "f08e7472f587f2b9e941465aa1fa497e3c15501c615cce8ec0fd0922ef9c001e",
+          "annotation_sha256": "41ea155c56532f48d0f46c801ba37e1c1926eb6db15d0986a0f0cbc2b39cd02f"
+        },
+        {
+          "id": "img_167",
+          "image_sha256": "3438dc7757969711faf4eaa04264facf24d2aa9d9de18b7deb30125877be9076",
+          "annotation_sha256": "22accbcda4315b53db525a7301226378dde2fd6abae15b71e91cc49269487796"
+        },
+        {
+          "id": "img_333",
+          "image_sha256": "6df01a50db6f9a0d70a2d2c0cdcd45178c3a1d0e5b75b9969940e512efb3cc63",
+          "annotation_sha256": "adc1df36fcc65301b9136d8c5f5a33c4c95ebe5613adf56e1276bee5d1119d43"
+        },
+        {
+          "id": "img_500",
+          "image_sha256": "362b1bba123b3d2b8c4b77e2e138ad07f539af5ad8fe041cddedf00a749a2ab9",
+          "annotation_sha256": "449f14c3c7723d69253792b84ce3718c80383d5ca37ce23002abc3f90ed41b06"
+        }
+      ],
+      "evaluator_sha256": {
+        "dbnet.py": "f4d82d10905426c71911ccf95f2a45784a4d78a253de0d4ffdcc858cb6b647eb",
+        "detector_evaluation.py": "58d5ba0514b243d35e7811f3ebba7e4be8db000e5ada8fa69106d66a1a63b3b1"
+      },
+      "raw": [
+        {
+          "session": 1,
+          "block": 0,
+          "repeat": 0,
+          "image_id": "img_333",
+          "position": 0,
+          "variant": "packed-stage4",
+          "boxes": 3,
+          "preprocess_ms": 1.225625,
+          "inference_ms": 976.087798,
+          "postprocess_ms": 1.295487,
+          "total_ms": 978.60891
+        },
+        {
+          "session": 1,
+          "block": 0,
+          "repeat": 0,
+          "image_id": "img_333",
+          "position": 1,
+          "variant": "stock",
+          "boxes": 3,
+          "preprocess_ms": 1.057898,
+          "inference_ms": 1428.064713,
+          "postprocess_ms": 1.322349,
+          "total_ms": 1430.44496
+        },
+        {
+          "session": 1,
+          "block": 1,
+          "repeat": 0,
+          "image_id": "img_167",
+          "position": 0,
+          "variant": "stock",
+          "boxes": 1,
+          "preprocess_ms": 1.133269,
+          "inference_ms": 1417.169562,
+          "postprocess_ms": 0.519476,
+          "total_ms": 1418.822307
+        },
+        {
+          "session": 1,
+          "block": 1,
+          "repeat": 0,
+          "image_id": "img_167",
+          "position": 1,
+          "variant": "packed-stage4",
+          "boxes": 1,
+          "preprocess_ms": 1.200302,
+          "inference_ms": 1019.720611,
+          "postprocess_ms": 0.442423,
+          "total_ms": 1021.363336
+        },
+        {
+          "session": 1,
+          "block": 2,
+          "repeat": 0,
+          "image_id": "img_500",
+          "position": 0,
+          "variant": "packed-stage4",
+          "boxes": 1,
+          "preprocess_ms": 1.656705,
+          "inference_ms": 1080.792323,
+          "postprocess_ms": 1.042783,
+          "total_ms": 1083.491811
+        },
+        {
+          "session": 1,
+          "block": 2,
+          "repeat": 0,
+          "image_id": "img_500",
+          "position": 1,
+          "variant": "stock",
+          "boxes": 1,
+          "preprocess_ms": 1.198724,
+          "inference_ms": 1580.296321,
+          "postprocess_ms": 0.396688,
+          "total_ms": 1581.891733
+        },
+        {
+          "session": 1,
+          "block": 3,
+          "repeat": 0,
+          "image_id": "img_1",
+          "position": 0,
+          "variant": "stock",
+          "boxes": 0,
+          "preprocess_ms": 1.131902,
+          "inference_ms": 1501.924099,
+          "postprocess_ms": 0.169452,
+          "total_ms": 1503.225453
+        },
+        {
+          "session": 1,
+          "block": 3,
+          "repeat": 0,
+          "image_id": "img_1",
+          "position": 1,
+          "variant": "packed-stage4",
+          "boxes": 0,
+          "preprocess_ms": 1.089216,
+          "inference_ms": 1077.526681,
+          "postprocess_ms": 0.095979,
+          "total_ms": 1078.711876
+        }
+      ],
+      "summary": {
+        "stock": {
+          "n": 4,
+          "paired_median_total_speedup": 1.0,
+          "faster_pairs": 0,
+          "preprocess_ms": {
+            "median": 1.1325855,
+            "p95": 1.18890575
+          },
+          "inference_ms": {
+            "median": 1464.994406,
+            "p95": 1568.5404877
+          },
+          "postprocess_ms": {
+            "median": 0.458082,
+            "p95": 1.2019180499999997
+          },
+          "total_ms": {
+            "median": 1466.8352065,
+            "p95": 1570.0917909999998
+          }
+        },
+        "packed-stage4": {
+          "n": 4,
+          "paired_median_total_speedup": 1.4267658386018764,
+          "faster_pairs": 4,
+          "preprocess_ms": {
+            "median": 1.2129634999999999,
+            "p95": 1.5920429999999999
+          },
+          "inference_ms": {
+            "median": 1048.623646,
+            "p95": 1080.3024767
+          },
+          "postprocess_ms": {
+            "median": 0.742603,
+            "p95": 1.2575813999999998
+          },
+          "total_ms": {
+            "median": 1050.037606,
+            "p95": 1082.7748207500001
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "stock": {
+      "n": 8,
+      "paired_median_total_speedup": 1.0,
+      "faster_pairs": 0,
+      "preprocess_ms": {
+        "median": 1.1325855,
+        "p95": 1.19303055
+      },
+      "inference_ms": {
+        "median": 1439.916647,
+        "p95": 1594.2105824
+      },
+      "postprocess_ms": {
+        "median": 0.492158,
+        "p95": 1.54647875
+      },
+      "total_ms": {
+        "median": 1441.873776,
+        "p95": 1596.5950788
+      }
+    },
+    "packed-stage4": {
+      "n": 8,
+      "paired_median_total_speedup": 1.3948615336838892,
+      "faster_pairs": 8,
+      "preprocess_ms": {
+        "median": 1.2354455,
+        "p95": 1.72743345
+      },
+      "inference_ms": {
+        "median": 1026.1267895,
+        "p95": 1079.6493483
+      },
+      "postprocess_ms": {
+        "median": 0.44337950000000004,
+        "p95": 1.22943325
+      },
+      "total_ms": {
+        "median": 1028.1396595,
+        "p95": 1081.81883375
+      }
+    }
+  }
+}

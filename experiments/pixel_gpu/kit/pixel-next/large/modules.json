@@ -1,0 +1,86 @@
+{
+  "stock-large": {
+    "module_sha256": "527ad05ce7c9a173e665f70f2d6aedfb8f47aba0fc116597d468e1559ee06291",
+    "compiled_graph_sha256": "3da23c0f3b66f133c4ac87619c55f214a82fe8695e2444a0f6125f35c4f9dbab",
+    "kernels": [
+      {
+        "dispatch": 68,
+        "spirv": "module_dbnet_dispatch_68_dbnet_dispatch_68_matmul_15360x64x2304_f32.spv",
+        "spirv_sha256": "40d005709653215d1bae380b6ea7b1b510475f38dac57973c964fca48478e664",
+        "matmul": "%8 = linalg.matmul ins(%3, %4 : tensor<15360x2304xf32>, tensor<2304x64xf32>) outs(%7 : tensor<15360x64xf32>) -> tensor<15360x64xf32>",
+        "conversions": {},
+        "float_add_mul_fma_widths": {
+          "32": 64
+        },
+        "cooperative_matrix_ops": 0
+      },
+      {
+        "dispatch": 86,
+        "spirv": "module_dbnet_dispatch_86_dbnet_dispatch_86_matmul_15360x64x2304_f32.spv",
+        "spirv_sha256": "bc4dcb3cb8696bd7c363bdd947a08148563fb310d9e40caa5578958b286a33fa",
+        "matmul": "%7 = linalg.matmul ins(%3, %4 : tensor<15360x2304xf32>, tensor<2304x64xf32>) outs(%6 : tensor<15360x64xf32>) -> tensor<15360x64xf32>",
+        "conversions": {},
+        "float_add_mul_fma_widths": {
+          "32": 96
+        },
+        "cooperative_matrix_ops": 0
+      }
+    ],
+    "shader_count": 70,
+    "unbounded_module_sha256": "b228bb12b9ca492ce1fcb247a038f81b8064b564f9106f8aa06b198af2b857be",
+    "changed_dispatches": 13,
+    "total_dispatches": 94,
+    "max_grid_xyz": [
+      61440,
+      16,
+      1
+    ],
+    "max_descriptor_binding_bytes": 397541888,
+    "max_single_allocation_bytes": 397541888,
+    "bounded_ir_sha256": "867b742b2be60b002bf5d6f87991774ec1e7b04853eaa745d97861e4e65f5db4"
+  },
+  "packed-large": {
+    "module_sha256": "9a17115e532638ab13377ead5ed1540a3ed34388876476018b373c7954fe9799",
+    "compiled_graph_sha256": "e90ef233ffa2ec9e669349b19bddc3473bf04ced901406822e2fad3a6014f9e8",
+    "kernels": [
+      {
+        "dispatch": 68,
+        "spirv": "module_dbnet_dispatch_68_dbnet_dispatch_68_matmul_15360x64x2304_f16xf16xf32.spv",
+        "spirv_sha256": "e42baaa52eea5b4774978af61a3bcb80a20f325ab2a9bde71c1fc0252bdfda1f",
+        "matmul": "%8 = linalg.matmul ins(%3, %4 : tensor<15360x2304xf16>, tensor<2304x64xf16>) outs(%7 : tensor<15360x64xf32>) -> tensor<15360x64xf32>",
+        "conversions": {
+          "(16, 32)": 32
+        },
+        "float_add_mul_fma_widths": {
+          "32": 128
+        },
+        "cooperative_matrix_ops": 0
+      },
+      {
+        "dispatch": 86,
+        "spirv": "module_dbnet_dispatch_86_dbnet_dispatch_86_matmul_15360x64x2304_f16xf16xf32.spv",
+        "spirv_sha256": "29cf82d5416cc623e2c25854b2ab5e163c86b13c5cc19481df374eff72d25232",
+        "matmul": "%7 = linalg.matmul ins(%3, %4 : tensor<15360x2304xf16>, tensor<2304x64xf16>) outs(%6 : tensor<15360x64xf32>) -> tensor<15360x64xf32>",
+        "conversions": {
+          "(16, 32)": 32
+        },
+        "float_add_mul_fma_widths": {
+          "32": 160
+        },
+        "cooperative_matrix_ops": 0
+      }
+    ],
+    "shader_count": 71,
+    "unbounded_module_sha256": "1c679ca5ce8138a3bbb6395262cc3e1007eb11f2191b1ca29c9294db15e177af",
+    "changed_dispatches": 13,
+    "total_dispatches": 96,
+    "max_grid_xyz": [
+      61440,
+      16,
+      1
+    ],
+    "max_descriptor_binding_bytes": 397541888,
+    "max_single_allocation_bytes": 397541888,
+    "bounded_ir_sha256": "5c8f4e920164f643dcf71df35dff0ff2de364e7775764d796e812dc33a0e0893"
+  }
+}

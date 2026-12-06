@@ -1,0 +1,18 @@
+{
+  "frozen": {
+    "source_image": "input.f32",
+    "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "reference": "reference.f32",
+    "reference_sha256": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085",
+    "same_precision_reference": true,
+    "outputs_sha256": {
+      "old": "91c978b90ee6276a2c35eb6e504b0962baf68ef3c3f60ac0a07df8721e1e6e84",
+      "new": "91c978b90ee6276a2c35eb6e504b0962baf68ef3c3f60ac0a07df8721e1e6e84"
+    },
+    "old_new_byte_identical": true,
+    "finite_values": 61440,
+    "independent_max_abs": 3.6954879760742188e-06,
+    "independent_outside_1e4": 0,
+    "independent_mask_flips": 0
+  }
+}

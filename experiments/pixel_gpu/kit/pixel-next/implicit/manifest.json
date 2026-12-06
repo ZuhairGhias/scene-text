@@ -1,0 +1,85 @@
+{
+  "candidate_sha256": "2d98335b4458fd23b9e8bb8eabbd16103bbb8ea69cd220214915e5a7955b96a4",
+  "control_sha256": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+  "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+  "bounded_ir_sha256": "0df41cc2bdccf1b2879f2b1025e04d243261c4f6d6c919b686cd6c932065c30f",
+  "compiler_version": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+  "max_grid_xyz": [
+    61440,
+    4,
+    1
+  ],
+  "max_storage_buffer_range": 99484160,
+  "removed_launches": [
+    {
+      "stock_launch": 67,
+      "grid": [
+        46080,
+        3,
+        1
+      ]
+    }
+  ],
+  "control_launch_count": 94,
+  "candidate_launch_count": 93,
+  "changed_shader": "dbnet_dispatch_68_vulkan_spirv_fb.fb",
+  "unchanged_shader_count": 69,
+  "unchanged_nonshader_payloads": {
+    "_const.bin": "4285320f28ca62fe86bf76e29345e550ad2173c9c2675b2cc88f9c19bb3e6a53"
+  },
+  "control_shader_sha256": "62f5aec8fc63b34b0c8c64d9f71cbe1f25b0742bfbf65ff92a1c9415879cb25f",
+  "candidate_shader_sha256": "e890586de3f3d3e02f9f3ba1ee81311a4db27cc1bc60e40ba036ff7d8732c210",
+  "fma_instructions_unchanged": 64,
+  "geometry": {
+    "positions": 3840,
+    "output_channels": 64,
+    "reduction_k": 2304,
+    "workgroup_size": [
+      8,
+      8,
+      1
+    ],
+    "workgroup_count": [
+      60,
+      1,
+      1
+    ],
+    "vec4_addresses_checked": 2211840
+  },
+  "removed_patch_bytes": 35389440,
+  "concurrent_lifetime": {
+    "source_interval_bytes": [
+      11059200,
+      15257600
+    ],
+    "site68_output_interval_bytes": [
+      1044480,
+      2027520
+    ],
+    "site69_write_interval_bytes": [
+      4976640,
+      5959680
+    ],
+    "parallel_fill_interval_bytes": [
+      7127040,
+      8245248
+    ]
+  },
+  "host_checks": {
+    "frozen": {
+      "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+      "map_sha256": "91c978b90ee6276a2c35eb6e504b0962baf68ef3c3f60ac0a07df8721e1e6e84",
+      "bitwise_equal_to_control": true,
+      "max_abs_vs_reference": 3.6954879760742188e-06,
+      "threshold_flips_vs_reference": 0
+    },
+    "img260": {
+      "input_sha256": "09c58bf2fe1200bdf10cac70069c5abf47163eb2eb0447a08d8beb20f842623a",
+      "map_sha256": "a0edaedbde6f14bac929155851a04ba1456aeb607749c00654e881ee9b72b041",
+      "bitwise_equal_to_control": true,
+      "max_abs_vs_reference": 2.384185791015625e-06,
+      "threshold_flips_vs_reference": 0
+    }
+  },
+  "physical_timing": "pending"
+}

@@ -1,0 +1,159 @@
+{
+  "started_utc": "20261205T004000472138Z",
+  "serial": "REDACTED_ADB_CONNECTION",
+  "remote": "/data/local/tmp/cs521-next-f4e83b42579943df9124ddce8a772f12",
+  "asset_sha256": {
+    "input.f32": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "pixel-fp16/tools/paired-runner-verified": "cc069453b6f9970d767b75d4d6271f05a63dd49c6f9b41bc39b240a314c6211c",
+    "pixel-next/implicit/manifest.json": "81a12ab47f481f7d763d8615ae7fd07b77aa928cb7b5e2daca8a548ac129e50b",
+    "pixel-next/implicit/neck.vmfb": "2d98335b4458fd23b9e8bb8eabbd16103bbb8ea69cd220214915e5a7955b96a4",
+    "pixel-next/legal320/stock.vmfb": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+    "pixel-next/measure.sh": "898e6bc6cdb13430a28af685957bc6be5e4a6ccc655f9dffeda2511a66ffb70f",
+    "pixel-next/storage-requirements.json": "ca58317aa60732895316ce362c8f0ef6c261cd2bca38747604512f879de38824",
+    "pixel-targets/runtime-flush/iree-run-module": "468eff264f353b7bba87565aed188b97063d91bbaceb613f0cafb05eff8c921a",
+    "reference.f32": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085"
+  },
+  "blocks": 12,
+  "protocol": "ABBA/BAAB, two warm models, batch 1, synchronous whole-model invocation; median paired percent uses FP32 as denominator",
+  "tests": {
+    "patch": {
+      "width": 320,
+      "height": 192,
+      "fp32": "pixel-next/legal320/stock.vmfb",
+      "candidate": "pixel-next/implicit/neck.vmfb",
+      "input": "input.f32",
+      "reference": "reference.f32",
+      "precision": "FP32",
+      "fp32_vs_reference": {
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7280494308001835e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "candidate_vs_pixel_fp32": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "map_sha256": [
+        "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7"
+      ],
+      "candidate_vs_reference": {
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7280494308001835e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "control_arm": "A",
+      "timing": {
+        "fp32_ms": 228.7633465,
+        "candidate_ms": 223.517194,
+        "ms_saved": 3.197435000000013,
+        "percent_saved": 1.4008391480035047,
+        "faster_blocks": 6,
+        "blocks": 12,
+        "block_means": [
+          {
+            "fp32_ms": 152.0509505,
+            "candidate_ms": 199.8157425,
+            "ms_saved": -47.764792,
+            "percent_saved": -31.413675378504127
+          },
+          {
+            "fp32_ms": 229.351719,
+            "candidate_ms": 216.396198,
+            "ms_saved": 12.955521000000005,
+            "percent_saved": 5.648756877204833
+          },
+          {
+            "fp32_ms": 232.03494799999999,
+            "candidate_ms": 251.863464,
+            "ms_saved": -19.828516000000008,
+            "percent_saved": -8.545486863470243
+          },
+          {
+            "fp32_ms": 228.174974,
+            "candidate_ms": 221.72274799999997,
+            "ms_saved": 6.452226000000024,
+            "percent_saved": 2.8277535817753723
+          },
+          {
+            "fp32_ms": 234.1201825,
+            "candidate_ms": 223.77308599999998,
+            "ms_saved": 10.34709650000002,
+            "percent_saved": 4.419566220011818
+          },
+          {
+            "fp32_ms": 234.40203150000002,
+            "candidate_ms": 223.542643,
+            "ms_saved": 10.859388500000023,
+            "percent_saved": 4.632804771574696
+          },
+          {
+            "fp32_ms": 225.3223435,
+            "candidate_ms": 230.531823,
+            "ms_saved": -5.209479500000015,
+            "percent_saved": -2.3120119465649065
+          },
+          {
+            "fp32_ms": 219.9630735,
+            "candidate_ms": 220.0204295,
+            "ms_saved": -0.05735599999999863,
+            "percent_saved": -0.026075285768362676
+          },
+          {
+            "fp32_ms": 230.36093799999998,
+            "candidate_ms": 223.49174499999998,
+            "ms_saved": 6.869192999999996,
+            "percent_saved": 2.981926128465407
+          },
+          {
+            "fp32_ms": 228.1664845,
+            "candidate_ms": 229.7566145,
+            "ms_saved": -1.5901300000000163,
+            "percent_saved": -0.6969165534914556
+          },
+          {
+            "fp32_ms": 218.027669,
+            "candidate_ms": 198.0777995,
+            "ms_saved": 19.949869500000005,
+            "percent_saved": 9.150154928271972
+          },
+          {
+            "fp32_ms": 229.67744800000003,
+            "candidate_ms": 230.08332,
+            "ms_saved": -0.4058719999999596,
+            "percent_saved": -0.17671391054465196
+          }
+        ]
+      },
+      "power_log": [
+        "power temporary partial wake lock acquired",
+        "power temporary partial wake lock released"
+      ]
+    }
+  },
+  "gpu": {
+    "uri": "vulkan://GPU-37312032203234343820313231320000",
+    "type": "integrated-gpu",
+    "name": "PowerVR D-Series DXT-48-1536 MC1",
+    "vendor_id": "0x1010",
+    "device_id": "0x71061212",
+    "driver": "PowerVR D-Series Vulkan Driver",
+    "api": "1.4.317"
+  },
+  "vulkan_limits": {
+    "source": "adb shell cmd gpu vkjson",
+    "maxStorageBufferRange": 134217728,
+    "maxComputeWorkGroupCount": [
+      65536,
+      65536,
+      65536
+    ],
+    "maxMemoryAllocationSize": 8589934592,
+    "maxBufferSize": 4294967295
+  },
+  "device_cleanup": "complete"
+}

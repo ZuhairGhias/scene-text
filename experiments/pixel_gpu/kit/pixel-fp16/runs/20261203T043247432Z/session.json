@@ -1,0 +1,494 @@
+{
+  "remote": "/data/local/tmp/cs521-dbnet-f16-20261203T043252393821Z",
+  "serial": "REDACTED_ADB_CONNECTION",
+  "files": [
+    "iree-run-module",
+    "iree-benchmark-module",
+    "input.f32",
+    "stock.vmfb",
+    "stock.f32",
+    "neck68.vmfb",
+    "neck68.f32",
+    "head86.vmfb",
+    "head86.f32",
+    "head89.vmfb",
+    "head89.f32",
+    "ordinary-01-stock.json",
+    "ordinary-01-neck68.json",
+    "ordinary-01-head89.json",
+    "ordinary-01-head86.json",
+    "ordinary-02-neck68.json",
+    "ordinary-02-head86.json",
+    "ordinary-02-stock.json",
+    "ordinary-02-head89.json",
+    "ordinary-03-head86.json",
+    "ordinary-03-head89.json",
+    "ordinary-03-neck68.json",
+    "ordinary-03-stock.json",
+    "ordinary-04-head89.json",
+    "ordinary-04-stock.json",
+    "ordinary-04-head86.json",
+    "ordinary-04-neck68.json",
+    "store-control.vmfb",
+    "store-control.f32",
+    "store-neck68.vmfb",
+    "store-neck68.f32",
+    "store-head86.vmfb",
+    "store-head86.f32",
+    "store-head89.vmfb",
+    "store-head89.f32",
+    "packed-01-stock.json",
+    "packed-01-store-neck68.json",
+    "packed-01-store-head89.json",
+    "packed-01-store-head86.json",
+    "packed-02-store-neck68.json",
+    "packed-02-store-head86.json",
+    "packed-02-stock.json",
+    "packed-02-store-head89.json",
+    "packed-03-store-head86.json",
+    "packed-03-store-head89.json",
+    "packed-03-store-neck68.json",
+    "packed-03-stock.json",
+    "packed-04-store-head89.json",
+    "packed-04-stock.json",
+    "packed-04-store-head86.json",
+    "packed-04-store-neck68.json",
+    "round-neck68.vmfb",
+    "round-neck68.f32",
+    "round-head86.vmfb",
+    "round-head86.f32",
+    "round-head89.vmfb",
+    "round-head89.f32",
+    "coop-m16-pair.vmfb",
+    "coop-m16-pair.f32",
+    "coop-m64-pair.vmfb",
+    "coop-m64-pair.f32",
+    "store-both.vmfb",
+    "c16-neck68.vmfb",
+    "c64-neck68.vmfb",
+    "c16-head86.vmfb",
+    "c64-head86.vmfb",
+    "c16-head89.vmfb",
+    "c64-head89.vmfb",
+    "c16-both.vmfb",
+    "c64-both.vmfb",
+    "paired-runner",
+    "store-both.f32",
+    "c16-neck68.f32",
+    "c64-neck68.f32",
+    "c16-head86.f32",
+    "c64-head86.f32",
+    "c16-head89.f32",
+    "c64-head89.f32",
+    "c16-both.f32",
+    "c64-both.f32",
+    "combined-01-stock.json",
+    "combined-01-store-both.json",
+    "combined-01-c64-both.json",
+    "combined-01-c16-both.json",
+    "combined-02-store-both.json",
+    "combined-02-c16-both.json",
+    "combined-02-stock.json",
+    "combined-02-c64-both.json",
+    "combined-03-c16-both.json",
+    "combined-03-c64-both.json",
+    "combined-03-store-both.json",
+    "combined-03-stock.json",
+    "combined-04-c64-both.json",
+    "combined-04-stock.json",
+    "combined-04-c16-both.json",
+    "combined-04-store-both.json",
+    "paired-runner-verified",
+    "paired-a.f32",
+    "paired-b.f32",
+    "stock.ireeprof",
+    "store-both.ireeprof",
+    "c64-both.ireeprof",
+    "c16-both.ireeprof",
+    "store-head89.ireeprof",
+    "c64-head89.ireeprof",
+    "g240.vmfb",
+    "g240.f32",
+    "g240.ireeprof"
+  ],
+  "models": {
+    "stock": {
+      "sha256": "79283c24b4e81b6306db99f05301a09522b63042edb7e64f25ddc796153d9c8e",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-baselines\\stock-im2col.vmfb",
+      "fixture": {
+        "reference": "frozen FP32 reference",
+        "sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7280494308001835e-08,
+        "p99_abs": 7.152557373046875e-07,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 0,
+        "min": 8.920107319454473e-09,
+        "max": 0.9970865845680237
+      }
+    },
+    "neck68": {
+      "sha256": "dd6f8d4b68a5e35801858144be1bf63f7d31a274823bd49da2501d484e479078",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\fp16fma-neck68.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "p99_abs": 0.0,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 0,
+        "min": 8.920107319454473e-09,
+        "max": 0.9970865845680237
+      }
+    },
+    "head86": {
+      "sha256": "8a0eb1f5625f4b09fe933ece004664086478204ded9439323149656228ef91b9",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\fp16fma-head86.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "p99_abs": 0.0,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 0,
+        "min": 8.920107319454473e-09,
+        "max": 0.9970865845680237
+      }
+    },
+    "head89": {
+      "sha256": "7646ab9b01d47ad9d815e8c1917ecee0c3171b3929e2de1e8bb0344124ba3247",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\fp16fma-head89.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "p99_abs": 0.0,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 0,
+        "min": 8.920107319454473e-09,
+        "max": 0.9970865845680237
+      }
+    },
+    "store-control": {
+      "sha256": "ed2091f8714b4fc8714ee1baf0de67f69cb8acd9a6923ec39bc41fa72ffad853",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\storage\\packed-control.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "p99_abs": 0.0,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 0,
+        "min": 8.920107319454473e-09,
+        "max": 0.9970865845680237
+      }
+    },
+    "store-neck68": {
+      "sha256": "6e10a03ac72ceb4fbae9912308a3686c6a7260d8e11666960e476c425c49de10",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\storage\\packed-neck68.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "cacfe0bffb9d4a5b16d9db62b005fb6028b16e775cc367c86b78395cf82d2ada",
+        "max_abs": 0.0001348257064819336,
+        "mean_abs": 1.3158236242816201e-06,
+        "p99_abs": 3.6837162042502314e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 0,
+        "min": 8.91833806804243e-09,
+        "max": 0.9970869421958923
+      }
+    },
+    "store-head86": {
+      "sha256": "20d798eed8efbc9cd6a995a5e5a302b00fcbbf339db5ba03863def0de82ea56b",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\storage\\packed-head86.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "2e4891f3485100ac3ca4b04d79e72fcb93c8342f44452ef283e5751137db6b39",
+        "max_abs": 0.00030606985092163086,
+        "mean_abs": 2.302512712049065e-06,
+        "p99_abs": 6.345316796796396e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 66,
+        "min": 8.919580629651591e-09,
+        "max": 0.9970863461494446
+      }
+    },
+    "store-head89": {
+      "sha256": "fcf5c47a8a3bc21fe41c32a9ee6c44a882bbd974f6d0b22bcbb64ea593dbf02d",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\storage\\packed-head89.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "80a10c2e4593f68975ab959a22ab58adb3de193e35b324a98c46e5e0e6a0a33b",
+        "max_abs": 0.0007104277610778809,
+        "mean_abs": 6.848996690678177e-06,
+        "p99_abs": 0.00019537478510756046,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 951,
+        "min": 8.9225746791044e-09,
+        "max": 0.9970876574516296
+      }
+    },
+    "round-neck68": {
+      "sha256": "d30b5fdf66a3508ddd3b02b0effbfcda5a044a96cd656ab297bc6d78f39775c1",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\packhalf-neck68.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "cacfe0bffb9d4a5b16d9db62b005fb6028b16e775cc367c86b78395cf82d2ada",
+        "max_abs": 0.0001348257064819336,
+        "mean_abs": 1.3158236242816201e-06,
+        "p99_abs": 3.6837162042502314e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 0,
+        "min": 8.91833806804243e-09,
+        "max": 0.9970869421958923
+      }
+    },
+    "round-head86": {
+      "sha256": "0c6f5ca29bdb59298ee0e296156d3934ee6c01631d6db06f862e27ef22c96b23",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\packhalf-head86.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "2e4891f3485100ac3ca4b04d79e72fcb93c8342f44452ef283e5751137db6b39",
+        "max_abs": 0.00030606985092163086,
+        "mean_abs": 2.302512712049065e-06,
+        "p99_abs": 6.345316796796396e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 66,
+        "min": 8.919580629651591e-09,
+        "max": 0.9970863461494446
+      }
+    },
+    "round-head89": {
+      "sha256": "c3872c55009265328d8372a046448011e6fecaf4bd1223feec057c4c13350d21",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\packhalf-head89.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "80a10c2e4593f68975ab959a22ab58adb3de193e35b324a98c46e5e0e6a0a33b",
+        "max_abs": 0.0007104277610778809,
+        "mean_abs": 6.848996690678177e-06,
+        "p99_abs": 0.00019537478510756046,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 951,
+        "min": 8.9225746791044e-09,
+        "max": 0.9970876574516296
+      }
+    },
+    "coop-m16-pair": {
+      "sha256": "63020a46c4e249124ac4ff5aa73387b05a5a841698b30d6bed301e23b7c14ed0",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\coop-m16-pair.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "bc0f2f8ef01df316de3f3d7720b31e2688a00bb2b69aaa6226216989915446ee",
+        "max_abs": 0.0003345012664794922,
+        "mean_abs": 2.9811403692292515e-06,
+        "p99_abs": 8.13759834272787e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 147,
+        "min": 8.915004734433296e-09,
+        "max": 0.9970869421958923
+      }
+    },
+    "coop-m64-pair": {
+      "sha256": "1c06e144d099ebb391fcff16ca8be95db5a3b39700c440dc1d604627ee748b70",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\coop-m64-pair.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "bc0f2f8ef01df316de3f3d7720b31e2688a00bb2b69aaa6226216989915446ee",
+        "max_abs": 0.0003345012664794922,
+        "mean_abs": 2.9811403692292515e-06,
+        "p99_abs": 8.13759834272787e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 147,
+        "min": 8.915004734433296e-09,
+        "max": 0.9970869421958923
+      }
+    },
+    "store-both": {
+      "sha256": "29a73ae9e3f2c0ae294a76f0550c87ee8adee13bad141ceccd8c987481c9f19a",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\storage\\packed-both.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "50390492e1a85774d4a60afb7ed5d839064a4fa3236c309d494fc8829c72ab30",
+        "max_abs": 0.00029346346855163574,
+        "mean_abs": 2.728514573391294e-06,
+        "p99_abs": 7.628813182236627e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 117,
+        "min": 8.918083160835977e-09,
+        "max": 0.9970865845680237
+      }
+    },
+    "c16-neck68": {
+      "sha256": "a21fcad7e67aaa2b441a9c0c491e96c92ad0d9a253593c898e2fe8a7d72c3bfa",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-neck68-coop-m16.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "e281d3a8f3ae3bfd4e7794b76bb9e59738d870784b73d5f0dee464ba73b33c16",
+        "max_abs": 0.0001755356788635254,
+        "mean_abs": 1.5540985032203025e-06,
+        "p99_abs": 4.2849929741350934e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 9,
+        "min": 8.918185301354242e-09,
+        "max": 0.9970868229866028
+      }
+    },
+    "c64-neck68": {
+      "sha256": "91173c621ed04e6219acbd58285a76afcd3273ee36c40742069d11a35c8d6e53",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-neck68-coop-m64.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "e281d3a8f3ae3bfd4e7794b76bb9e59738d870784b73d5f0dee464ba73b33c16",
+        "max_abs": 0.0001755356788635254,
+        "mean_abs": 1.5540985032203025e-06,
+        "p99_abs": 4.2849929741350934e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 9,
+        "min": 8.918185301354242e-09,
+        "max": 0.9970868229866028
+      }
+    },
+    "c16-head86": {
+      "sha256": "9c50384f74c1a516a05a024703c0956b7deebce35af24b192f1a7ff333734efc",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-head86-coop-m16.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "801774b9699096d345bf2906af3a98d4a9e09de6e86e84a2827910374ff06ca3",
+        "max_abs": 0.00028836727142333984,
+        "mean_abs": 2.5985980300902156e-06,
+        "p99_abs": 7.170766912167892e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 99,
+        "min": 8.918508598299013e-09,
+        "max": 0.9970869421958923
+      }
+    },
+    "c64-head86": {
+      "sha256": "3768ffc4f9dfc372260ad9f5114d3c5633d461c867cc54f952aa237d00ffe6e2",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-head86-coop-m64.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "801774b9699096d345bf2906af3a98d4a9e09de6e86e84a2827910374ff06ca3",
+        "max_abs": 0.00028836727142333984,
+        "mean_abs": 2.5985980300902156e-06,
+        "p99_abs": 7.170766912167892e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 99,
+        "min": 8.918508598299013e-09,
+        "max": 0.9970869421958923
+      }
+    },
+    "c16-head89": {
+      "sha256": "2d4f83410bdea72f0ef1b829f76f13955ecac6b4c16e455f99df73321b22ab3d",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-head89-coop-m16.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "30f5d6840e17d09a3d4a6cec1ed31fd61399f829af5254b06c5d7a7a372af5c1",
+        "max_abs": 0.0008851587772369385,
+        "mean_abs": 7.722290320089087e-06,
+        "p99_abs": 0.00022061496565584093,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 1090,
+        "min": 8.926626549055072e-09,
+        "max": 0.9970894455909729
+      }
+    },
+    "c64-head89": {
+      "sha256": "8c6bfa8f5c1d70dd5fa3ee7c189bb5e915adf30d3553b3977a69cc2bbb3ba9f3",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-head89-coop-m64.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "30f5d6840e17d09a3d4a6cec1ed31fd61399f829af5254b06c5d7a7a372af5c1",
+        "max_abs": 0.0008851587772369385,
+        "mean_abs": 7.722290320089087e-06,
+        "p99_abs": 0.00022061496565584093,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 1090,
+        "min": 8.926626549055072e-09,
+        "max": 0.9970894455909729
+      }
+    },
+    "c16-both": {
+      "sha256": "96baa3fd1610e890d2a948b8b59ddddd0b97d9735f0e5a3386c8287f9c0a4fa2",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-both-coop-m16.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "bc0f2f8ef01df316de3f3d7720b31e2688a00bb2b69aaa6226216989915446ee",
+        "max_abs": 0.0003345012664794922,
+        "mean_abs": 2.9811403692292515e-06,
+        "p99_abs": 8.13759834272787e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 147,
+        "min": 8.915004734433296e-09,
+        "max": 0.9970869421958923
+      }
+    },
+    "c64-both": {
+      "sha256": "b996607903bf671a4fcdcb5d7fcea02926ee5e1fb74cc83499ab018a1feb55ee",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-both-coop-m64.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "bc0f2f8ef01df316de3f3d7720b31e2688a00bb2b69aaa6226216989915446ee",
+        "max_abs": 0.0003345012664794922,
+        "mean_abs": 2.9811403692292515e-06,
+        "p99_abs": 8.13759834272787e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 147,
+        "min": 8.915004734433296e-09,
+        "max": 0.9970869421958923
+      }
+    },
+    "g240": {
+      "sha256": "1971f48f58b5fa11d3bb103144b866463021400fbdd818d715e943e05ead8d40",
+      "host_module": "C:\\Users\\zuhai\\Downloads\\CS521-DBNet-GPU\\pixel-fp16\\coop\\packed-both-coop-m64-g240.vmfb",
+      "fixture": {
+        "reference": "Pixel stock-im2col",
+        "sha256": "bc0f2f8ef01df316de3f3d7720b31e2688a00bb2b69aaa6226216989915446ee",
+        "max_abs": 0.0003345012664794922,
+        "mean_abs": 2.9811403692292515e-06,
+        "p99_abs": 8.13759834272787e-05,
+        "reference_threshold_mask_flips": 0,
+        "outside_fp32_tolerance": 147,
+        "min": 8.915004734433296e-09,
+        "max": 0.9970869421958923
+      }
+    }
+  },
+  "runners": {
+    "iree-run-module": "468eff264f353b7bba87565aed188b97063d91bbaceb613f0cafb05eff8c921a",
+    "iree-benchmark-module": "14c8572693dd1a1d447205782bf6764057f3b1c830956588464e48c430ef10b7"
+  },
+  "runtime_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
+  "reference_sha256": {
+    "input.f32": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "reference.f32": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085"
+  },
+  "build": "google/blazer/blazer:17/CP3A.261005.005/16271449:user/release-keys",
+  "gpu": {
+    "uri": "vulkan://GPU-37312032203234343820313231320000",
+    "type": "integrated-gpu",
+    "name": "PowerVR D-Series DXT-48-1536 MC1",
+    "vendor_id": "0x1010",
+    "device_id": "0x71061212",
+    "driver": "PowerVR D-Series Vulkan Driver",
+    "api": "1.4.317"
+  },
+  "staged_sha": {
+    "store-both.vmfb": "29a73ae9e3f2c0ae294a76f0550c87ee8adee13bad141ceccd8c987481c9f19a",
+    "c16-neck68.vmfb": "a21fcad7e67aaa2b441a9c0c491e96c92ad0d9a253593c898e2fe8a7d72c3bfa",
+    "c64-neck68.vmfb": "91173c621ed04e6219acbd58285a76afcd3273ee36c40742069d11a35c8d6e53",
+    "c16-head86.vmfb": "9c50384f74c1a516a05a024703c0956b7deebce35af24b192f1a7ff333734efc",
+    "c64-head86.vmfb": "3768ffc4f9dfc372260ad9f5114d3c5633d461c867cc54f952aa237d00ffe6e2",
+    "c16-head89.vmfb": "2d4f83410bdea72f0ef1b829f76f13955ecac6b4c16e455f99df73321b22ab3d",
+    "c64-head89.vmfb": "8c6bfa8f5c1d70dd5fa3ee7c189bb5e915adf30d3553b3977a69cc2bbb3ba9f3",
+    "c16-both.vmfb": "96baa3fd1610e890d2a948b8b59ddddd0b97d9735f0e5a3386c8287f9c0a4fa2",
+    "c64-both.vmfb": "b996607903bf671a4fcdcb5d7fcea02926ee5e1fb74cc83499ab018a1feb55ee",
+    "paired-runner": "cf5cee839550a99bd107f1793c345982ef953b98b6501d69c087962bc6f339a7"
+  },
+  "paired_verified_sha256": "cc069453b6f9970d767b75d4d6271f05a63dd49c6f9b41bc39b240a314c6211c",
+  "cleaned": true
+}

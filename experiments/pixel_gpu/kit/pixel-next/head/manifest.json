@@ -1,0 +1,44 @@
+{
+  "candidate": "head-phase",
+  "fixture_source": "/home/zuhair/workspaces/cs521-dbnet-cpu-traces/artifacts/cpu_dispatch/fixture/android-knob0.mlir",
+  "compiler": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+  "flags": [
+    "--iree-hal-target-backends=vulkan-spirv",
+    "--iree-global-opt-use-im2col-for-convs"
+  ],
+  "precision": "FP32",
+  "source_sha256": "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627",
+  "phase_source_sha256": "966f59dc870fe4b9e42b5fd61eeab3e85d6f4f5c9bed7fac5afd8819706ca30b",
+  "helper_sha256": "8abd46612f0612be3d27a890c81fc37e9ad745e6f6ded544e75768344311fb6b",
+  "candidate_module_sha256": "6af5a733f2ecb880845ad7697750027355bde81e789723a69535b41e6d514245",
+  "reproduced_stock_module_sha256": "79283c24b4e81b6306db99f05301a09522b63042edb7e64f25ddc796153d9c8e",
+  "unchanged_vulkan_shader_digests": 63,
+  "stock_shader_count": 70,
+  "candidate_shader_count": 67,
+  "sites": [
+    {
+      "out": "%153",
+      "input": "%152",
+      "weight": "%cst_58",
+      "ci": "64",
+      "co": "64",
+      "h": "48",
+      "w": "80",
+      "oh": "96",
+      "ow": "160"
+    },
+    {
+      "out": "%162",
+      "input": "%161",
+      "weight": "%cst_62",
+      "ci": "64",
+      "co": "1",
+      "h": "96",
+      "w": "160",
+      "oh": "192",
+      "ow": "320"
+    }
+  ],
+  "mechanism": "For each stride-2, nonoverlapping 2x2 transposed convolution, compute four phase channels per output channel at input resolution, then interleave. Preserve bias, batchnorm, sigmoid and every other graph operation.",
+  "reproduction": "Run the pinned WSL Python environment on build.py inside this folder; source path and hashes are checked."
+}

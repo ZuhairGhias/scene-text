@@ -1,0 +1,22 @@
+{
+  "purpose": "flush",
+  "inputs": {
+    "hal/buffer_view_util.c": {
+      "original_sha256": "b39abab27c7ff5012ef7c5fab136392b4a29e028d54d741791ba1ea40f47f518",
+      "patched_sha256": "dd16a775837e8896368345a59252eee0094031d8e4553600639ae5bf03e1e96a",
+      "original_archive_sha256": "c8afca9e84b454feecc06fba0f6ca5945fd8ec8e417b9c15a29091b19621e705",
+      "patched_archive_sha256": "be371c63342de56442ee496dce4a0de9f595b401450f1deb0b68f75528eb64da"
+    },
+    "tooling/function_io.c": {
+      "original_sha256": "585a7aa6df45ac739173b9cf303ccf39e8ecd70ead7c89e7c897e878863d58d8",
+      "patched_sha256": "5485625f05451a7048952a64e6592f453ffcd35c5ec89eff1a3ee0df34143f5f",
+      "original_archive_sha256": "17f5d173b677fcb5603f0be20de41c308e67fa894b13c1e49fb259c20b9c4533",
+      "patched_archive_sha256": "a99939993761adb927e836d872a8ce7b31b1676539a9fcc8459ba692e8e4d6a1"
+    }
+  },
+  "binaries": {
+    "iree-run-module": "468eff264f353b7bba87565aed188b97063d91bbaceb613f0cafb05eff8c921a",
+    "iree-benchmark-module": "14c8572693dd1a1d447205782bf6764057f3b1c830956588464e48c430ef10b7"
+  },
+  "source_revision": "89ece87b89852100c0a4ac3d515e14842d090967"
+}

@@ -1,0 +1,403 @@
+{
+  "started_utc": "20261205T003811863264Z",
+  "serial": "REDACTED_ADB_CONNECTION",
+  "remote": "/data/local/tmp/cs521-next-4e8f1e55a61a4cf587dee0a5719ad1b6",
+  "asset_sha256": {
+    "input.f32": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "pixel-fp16/tools/paired-runner-verified": "cc069453b6f9970d767b75d4d6271f05a63dd49c6f9b41bc39b240a314c6211c",
+    "pixel-next/large/candidate-reference-320.f32": "65acd5cab526fb596d626115795ec738909d7cb05f78baee4aff8c88184fd587",
+    "pixel-next/large/candidate-reference.f32": "f72889a74cfe71c0e4a1213862410b90065470a32cf5aaea8c37835b6f746f4c",
+    "pixel-next/large/input-320.f32": "09c58bf2fe1200bdf10cac70069c5abf47163eb2eb0447a08d8beb20f842623a",
+    "pixel-next/large/input.f32": "1acbb51706497de37ed6a64879d7347a319eb4974ec2c3fc0dfbca4aedb18bae",
+    "pixel-next/large/packed-large.vmfb": "9a17115e532638ab13377ead5ed1540a3ed34388876476018b373c7954fe9799",
+    "pixel-next/large/reference-320.f32": "84d078c0351a0c1c56a49249ae10ed1bce128a13460073ea7b3183f68db86451",
+    "pixel-next/large/reference.f32": "9bade3315d7d2dcb72a287d66c08c461d7da592c94c8519c3f831ae02022213a",
+    "pixel-next/large/stock-large.vmfb": "527ad05ce7c9a173e665f70f2d6aedfb8f47aba0fc116597d468e1559ee06291",
+    "pixel-next/legal320/head.vmfb": "fd95de45da87b2f7293f96a065dac7f430ee2826255fc2401a374e2d2116053a",
+    "pixel-next/legal320/packed.vmfb": "44e42b87e76e6a44be6781d64cea2416bb34336070eae53254b4b372672fdb14",
+    "pixel-next/legal320/stage4.vmfb": "8d1dbb2dbe918587d471eb1cc657561b2c71397dfe4be0f1156c6899ed11cd4c",
+    "pixel-next/legal320/stock.vmfb": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+    "pixel-next/measure.sh": "898e6bc6cdb13430a28af685957bc6be5e4a6ccc655f9dffeda2511a66ffb70f",
+    "pixel-next/paired-large": "ded1d766afc041a157d35ac48de9f2722b3df85d358169f077c6f114957c2fcd",
+    "pixel-next/storage-requirements.json": "ca58317aa60732895316ce362c8f0ef6c261cd2bca38747604512f879de38824",
+    "pixel-targets/runtime-flush/iree-run-module": "468eff264f353b7bba87565aed188b97063d91bbaceb613f0cafb05eff8c921a",
+    "reference.f32": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085"
+  },
+  "blocks": 12,
+  "protocol": "ABBA/BAAB, two warm models, batch 1, synchronous whole-model invocation; median paired percent uses FP32 as denominator",
+  "tests": {
+    "head": {
+      "width": 320,
+      "height": 192,
+      "fp32": "pixel-next/legal320/stock.vmfb",
+      "candidate": "pixel-next/legal320/head.vmfb",
+      "input": "input.f32",
+      "reference": "reference.f32",
+      "precision": "FP32",
+      "fp32_vs_reference": {
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7280494308001835e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "candidate_vs_pixel_fp32": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "map_sha256": [
+        "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7"
+      ],
+      "control_arm": "A",
+      "timing": {
+        "fp32_ms": 227.1921355,
+        "candidate_ms": 100.17999375000001,
+        "ms_saved": 123.19325549999999,
+        "percent_saved": 53.877299802462694,
+        "faster_blocks": 12,
+        "blocks": 12,
+        "block_means": [
+          {
+            "fp32_ms": 239.571055,
+            "candidate_ms": 95.8732555,
+            "ms_saved": 143.6977995,
+            "percent_saved": 59.981285927884734
+          },
+          {
+            "fp32_ms": 227.9320965,
+            "candidate_ms": 102.3134115,
+            "ms_saved": 125.618685,
+            "percent_saved": 55.11232815778536
+          },
+          {
+            "fp32_ms": 167.6403515,
+            "candidate_ms": 110.2998185,
+            "ms_saved": 57.34053300000001,
+            "percent_saved": 34.204493421143894
+          },
+          {
+            "fp32_ms": 226.45217449999998,
+            "candidate_ms": 101.499505,
+            "ms_saved": 124.95266949999998,
+            "percent_saved": 55.17839242475457
+          },
+          {
+            "fp32_ms": 175.998815,
+            "candidate_ms": 97.874466,
+            "ms_saved": 78.12434900000001,
+            "percent_saved": 44.38913352910928
+          },
+          {
+            "fp32_ms": 230.0284505,
+            "candidate_ms": 99.959922,
+            "ms_saved": 130.06852849999999,
+            "percent_saved": 56.544539693797574
+          },
+          {
+            "fp32_ms": 171.52845100000002,
+            "candidate_ms": 100.40006550000001,
+            "ms_saved": 71.12838550000001,
+            "percent_saved": 41.46739802366664
+          },
+          {
+            "fp32_ms": 230.677435,
+            "candidate_ms": 109.2435935,
+            "ms_saved": 121.4338415,
+            "percent_saved": 52.642271447140025
+          },
+          {
+            "fp32_ms": 167.53589899999997,
+            "candidate_ms": 95.974727,
+            "ms_saved": 71.56117199999997,
+            "percent_saved": 42.713933209025235
+          },
+          {
+            "fp32_ms": 236.1196355,
+            "candidate_ms": 104.2699085,
+            "ms_saved": 131.84972699999997,
+            "percent_saved": 55.8402213017138
+          },
+          {
+            "fp32_ms": 167.9634115,
+            "candidate_ms": 91.99162749999999,
+            "ms_saved": 75.97178400000001,
+            "percent_saved": 45.23115083310868
+          },
+          {
+            "fp32_ms": 236.1675005,
+            "candidate_ms": 97.66966149999999,
+            "ms_saved": 138.497839,
+            "percent_saved": 58.64390261436502
+          }
+        ]
+      },
+      "power_log": [
+        "power temporary partial wake lock acquired",
+        "power temporary partial wake lock released"
+      ]
+    },
+    "stage4": {
+      "width": 320,
+      "height": 192,
+      "fp32": "pixel-next/legal320/stock.vmfb",
+      "candidate": "pixel-next/legal320/stage4.vmfb",
+      "input": "input.f32",
+      "reference": "reference.f32",
+      "precision": "FP32",
+      "fp32_vs_reference": {
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7280494308001835e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "candidate_vs_pixel_fp32": {
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "map_sha256": [
+        "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7"
+      ],
+      "control_arm": "B",
+      "timing": {
+        "fp32_ms": 226.9420055,
+        "candidate_ms": 223.992051,
+        "ms_saved": 1.9006900000000257,
+        "percent_saved": 0.8559057261711782,
+        "faster_blocks": 7,
+        "blocks": 12,
+        "block_means": [
+          {
+            "fp32_ms": 236.0691275,
+            "candidate_ms": 219.75207,
+            "ms_saved": 16.317057500000004,
+            "percent_saved": 6.9119828046977485
+          },
+          {
+            "fp32_ms": 221.325156,
+            "candidate_ms": 224.51477849999998,
+            "ms_saved": -3.1896224999999845,
+            "percent_saved": -1.4411477473441765
+          },
+          {
+            "fp32_ms": 238.11895850000002,
+            "candidate_ms": 215.8230335,
+            "ms_saved": 22.29592500000001,
+            "percent_saved": 9.363355669137118
+          },
+          {
+            "fp32_ms": 229.99272150000002,
+            "candidate_ms": 229.95499999999998,
+            "ms_saved": 0.03772150000003194,
+            "percent_saved": 0.016401171199685958
+          },
+          {
+            "fp32_ms": 221.9910155,
+            "candidate_ms": 218.22735699999998,
+            "ms_saved": 3.7636585000000196,
+            "percent_saved": 1.6954102811426706
+          },
+          {
+            "fp32_ms": 231.749922,
+            "candidate_ms": 215.684909,
+            "ms_saved": 16.065012999999993,
+            "percent_saved": 6.93204677756051
+          },
+          {
+            "fp32_ms": 215.942461,
+            "candidate_ms": 228.59703100000002,
+            "ms_saved": -12.654570000000007,
+            "percent_saved": -5.860158276143758
+          },
+          {
+            "fp32_ms": 223.402409,
+            "candidate_ms": 224.191732,
+            "ms_saved": -0.789322999999996,
+            "percent_saved": -0.3533189295196884
+          },
+          {
+            "fp32_ms": 223.446185,
+            "candidate_ms": 232.63369749999998,
+            "ms_saved": -9.187512499999968,
+            "percent_saved": -4.111733883485175
+          },
+          {
+            "fp32_ms": 225.78479199999998,
+            "candidate_ms": 226.011888,
+            "ms_saved": -0.22709600000001728,
+            "percent_saved": -0.10058073353320329
+          },
+          {
+            "fp32_ms": 230.03710949999999,
+            "candidate_ms": 215.691289,
+            "ms_saved": 14.345820499999974,
+            "percent_saved": 6.236307059839827
+          },
+          {
+            "fp32_ms": 228.099219,
+            "candidate_ms": 223.79237,
+            "ms_saved": 4.306849,
+            "percent_saved": 1.8881471926477746
+          }
+        ]
+      },
+      "power_log": [
+        "power temporary partial wake lock acquired",
+        "power temporary partial wake lock released"
+      ]
+    },
+    "size320": {
+      "width": 320,
+      "height": 192,
+      "fp32": "pixel-next/legal320/stock.vmfb",
+      "candidate": "pixel-next/legal320/packed.vmfb",
+      "input": "pixel-next/large/input-320.f32",
+      "reference": "pixel-next/large/reference-320.f32",
+      "precision": "mixed",
+      "fp32_vs_reference": {
+        "max_abs": 2.086162567138672e-06,
+        "mean_abs": 6.647244088497928e-09,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "candidate_vs_pixel_fp32": {
+        "max_abs": 0.00021976232528686523,
+        "mean_abs": 5.015289161747205e-07,
+        "outside_fp32_tolerance": 6,
+        "mask_flips_at_0.30": 1
+      },
+      "map_sha256": [
+        "b3a49bef5b6c3a97b7925c1999f222b70019b592fc28d1fd7f907779203d6069",
+        "3629f29532e00984f1c80e7f1b53f8b0903d1b0bdccd0e177bccf805370ceeae"
+      ],
+      "candidate_vs_mixed_reference": {
+        "max_abs": 3.075599670410156e-05,
+        "mean_abs": 3.814283644487659e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "control_arm": "A",
+      "timing": {
+        "fp32_ms": 229.019499,
+        "candidate_ms": 223.8013085,
+        "ms_saved": 3.2758137499999833,
+        "percent_saved": 1.4365764474160707,
+        "faster_blocks": 8,
+        "blocks": 12,
+        "block_means": [
+          {
+            "fp32_ms": 225.8156515,
+            "candidate_ms": 213.778867,
+            "ms_saved": 12.03678450000001,
+            "percent_saved": 5.330358821474343
+          },
+          {
+            "fp32_ms": 220.803789,
+            "candidate_ms": 229.32622400000002,
+            "ms_saved": -8.52243500000003,
+            "percent_saved": -3.859732225881337
+          },
+          {
+            "fp32_ms": 227.85707050000002,
+            "candidate_ms": 241.929323,
+            "ms_saved": -14.07225249999999,
+            "percent_saved": -6.175912149278681
+          },
+          {
+            "fp32_ms": 232.08944000000002,
+            "candidate_ms": 229.89403650000003,
+            "ms_saved": 2.1954034999999976,
+            "percent_saved": 0.945929939768047
+          },
+          {
+            "fp32_ms": 224.0966015,
+            "candidate_ms": 237.984622,
+            "ms_saved": -13.88802050000001,
+            "percent_saved": -6.197336508916228
+          },
+          {
+            "fp32_ms": 226.036328,
+            "candidate_ms": 221.68010400000003,
+            "ms_saved": 4.356223999999969,
+            "percent_saved": 1.9272229550640945
+          },
+          {
+            "fp32_ms": 236.5233335,
+            "candidate_ms": 225.75387999999998,
+            "ms_saved": 10.769453500000026,
+            "percent_saved": 4.553230897196038
+          },
+          {
+            "fp32_ms": 235.9688415,
+            "candidate_ms": 221.654427,
+            "ms_saved": 14.314414499999998,
+            "percent_saved": 6.066230782423025
+          },
+          {
+            "fp32_ms": 230.1819275,
+            "candidate_ms": 211.879193,
+            "ms_saved": 18.302734500000014,
+            "percent_saved": 7.951421164461322
+          },
+          {
+            "fp32_ms": 223.93056049999998,
+            "candidate_ms": 221.84873700000003,
+            "ms_saved": 2.081823499999956,
+            "percent_saved": 0.9296736878394748
+          },
+          {
+            "fp32_ms": 235.77522100000002,
+            "candidate_ms": 220.1096225,
+            "ms_saved": 15.665598500000016,
+            "percent_saved": 6.644293846298638
+          },
+          {
+            "fp32_ms": 234.0968495,
+            "candidate_ms": 235.72099,
+            "ms_saved": -1.62414050000001,
+            "percent_saved": -0.6937899862680595
+          }
+        ]
+      },
+      "power_log": [
+        "power temporary partial wake lock acquired",
+        "power temporary partial wake lock released"
+      ]
+    },
+    "size640": {
+      "width": 640,
+      "height": 384,
+      "fp32": "pixel-next/large/stock-large.vmfb",
+      "candidate": "pixel-next/large/packed-large.vmfb",
+      "input": "pixel-next/large/input.f32",
+      "reference": "pixel-next/large/reference.f32",
+      "precision": "mixed",
+      "error": "Requires 397,541,888 bytes, maxStorageBufferRange is 134,217,728 (adb shell cmd gpu vkjson)"
+    }
+  },
+  "gpu": {
+    "uri": "vulkan://GPU-37312032203234343820313231320000",
+    "type": "integrated-gpu",
+    "name": "PowerVR D-Series DXT-48-1536 MC1",
+    "vendor_id": "0x1010",
+    "device_id": "0x71061212",
+    "driver": "PowerVR D-Series Vulkan Driver",
+    "api": "1.4.317"
+  },
+  "vulkan_limits": {
+    "source": "adb shell cmd gpu vkjson",
+    "maxStorageBufferRange": 134217728,
+    "maxComputeWorkGroupCount": [
+      65536,
+      65536,
+      65536
+    ],
+    "maxMemoryAllocationSize": 8589934592,
+    "maxBufferSize": 4294967295
+  },
+  "device_cleanup": "complete"
+}

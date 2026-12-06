@@ -1,0 +1,99 @@
+{
+  "rounds": 4,
+  "seed": 1521,
+  "binary": "/home/zuhair/.cache/uv/archive-v0/eQz0g_f2ElYnfJX-/iree/_runtime_libs/iree-benchmark-module",
+  "cpu_ids": "0,2",
+  "scope": "Native IREE whole invocation; 4 x 2 invocations per process; omit first pair",
+  "last_command": [
+    "/home/zuhair/.cache/uv/archive-v0/eQz0g_f2ElYnfJX-/iree/_runtime_libs/iree-benchmark-module",
+    "--device=local-task",
+    "--task_topology_cpu_ids=0,2",
+    "--module=results/cpu_dispatch/packed311/stock.vmfb",
+    "--function=dbnet",
+    "--input=1x3x192x320xf32=@artifacts/cpu_dispatch/fixture/input.f32",
+    "--benchmark_min_time=2x",
+    "--benchmark_repetitions=4",
+    "--benchmark_out_format=json",
+    "--benchmark_out=/tmp/tmpsy1zwezg/sample.json"
+  ],
+  "raw_ms": [
+    {
+      "packed-stage4": [
+        1030.598517000044,
+        1028.3587044998512,
+        1063.8958324998384,
+        1029.6740305002459
+      ],
+      "stock": [
+        1330.366243500066,
+        1274.1043435000847,
+        1294.5079080000141,
+        1289.6449585000482
+      ]
+    },
+    {
+      "stock": [
+        1256.5466749999814,
+        1241.9249424999634,
+        1211.5453925000566,
+        1238.8048944999355
+      ],
+      "packed-stage4": [
+        1093.785279499798,
+        1020.8225210001274,
+        1055.62931999998,
+        1012.7863419997993
+      ]
+    },
+    {
+      "stock": [
+        1333.8121310000588,
+        1228.5363369999232,
+        1212.481208500094,
+        1249.9309410000023
+      ],
+      "packed-stage4": [
+        980.4280055002437,
+        972.3466865000319,
+        999.2410155000471,
+        1060.599934000038
+      ]
+    },
+    {
+      "packed-stage4": [
+        1031.708577000245,
+        1009.9798834999092,
+        1008.9872065000236,
+        1016.2124154999219
+      ],
+      "stock": [
+        1273.4929035000278,
+        1249.1840165000667,
+        1239.5963725000456,
+        1180.8308684999247
+      ]
+    }
+  ],
+  "summary": {
+    "stock": {
+      "median_ms": 1239.2006334999905,
+      "by_process_ms": [
+        1289.6449585000482,
+        1238.8048944999355,
+        1228.5363369999232,
+        1239.5963725000456
+      ],
+      "paired_speedup": 1.0
+    },
+    "packed-stage4": {
+      "median_ms": 1015.4012022500183,
+      "by_process_ms": [
+        1029.6740305002459,
+        1020.8225210001274,
+        999.2410155000471,
+        1009.9798834999092
+      ],
+      "paired_speedup": 1.2284085359272892
+    }
+  }
+}

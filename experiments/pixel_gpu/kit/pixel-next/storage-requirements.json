@@ -1,0 +1,135 @@
+{
+  "models": {
+    "stock320": {
+      "max_storage_buffer_range": 99484160,
+      "dispatch_count": 94,
+      "binding_occurrences": 223,
+      "largest_binding_occurrences": 190,
+      "example_largest_binding": {
+        "executable": "dbnet_dispatch_0",
+        "byte_offset": 0,
+        "byte_length": 99484160
+      },
+      "all_lengths_explicit": true,
+      "sha256": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+      "path": "legal320/stock.vmfb",
+      "max_grid_xyz": [
+        61440,
+        4,
+        1
+      ],
+      "grid_evidence": "legal320/stock-grids.json"
+    },
+    "head320": {
+      "max_storage_buffer_range": 50647040,
+      "dispatch_count": 91,
+      "binding_occurrences": 217,
+      "largest_binding_occurrences": 184,
+      "example_largest_binding": {
+        "executable": "dbnet_dispatch_0",
+        "byte_offset": 0,
+        "byte_length": 50647040
+      },
+      "all_lengths_explicit": true,
+      "sha256": "fd95de45da87b2f7293f96a065dac7f430ee2826255fc2401a374e2d2116053a",
+      "path": "legal320/head.vmfb",
+      "max_grid_xyz": [
+        46080,
+        3,
+        1
+      ],
+      "grid_evidence": "legal320/head-grids.json"
+    },
+    "stage4320": {
+      "max_storage_buffer_range": 99484160,
+      "dispatch_count": 94,
+      "binding_occurrences": 223,
+      "largest_binding_occurrences": 190,
+      "example_largest_binding": {
+        "executable": "dbnet_dispatch_0",
+        "byte_offset": 0,
+        "byte_length": 99484160
+      },
+      "all_lengths_explicit": true,
+      "sha256": "8d1dbb2dbe918587d471eb1cc657561b2c71397dfe4be0f1156c6899ed11cd4c",
+      "path": "legal320/stage4.vmfb",
+      "max_grid_xyz": [
+        61440,
+        4,
+        1
+      ],
+      "grid_evidence": "legal320/stage4-grids.json"
+    },
+    "packed320": {
+      "max_storage_buffer_range": 99484160,
+      "dispatch_count": 96,
+      "binding_occurrences": 227,
+      "largest_binding_occurrences": 190,
+      "example_largest_binding": {
+        "executable": "dbnet_dispatch_0",
+        "byte_offset": 0,
+        "byte_length": 99484160
+      },
+      "all_lengths_explicit": true,
+      "sha256": "44e42b87e76e6a44be6781d64cea2416bb34336070eae53254b4b372672fdb14",
+      "path": "legal320/packed.vmfb",
+      "max_grid_xyz": [
+        61440,
+        4,
+        1
+      ],
+      "grid_evidence": "legal320/packed-grids.json"
+    },
+    "stock640": {
+      "max_storage_buffer_range": 397541888,
+      "dispatch_count": 94,
+      "binding_occurrences": 223,
+      "largest_binding_occurrences": 190,
+      "example_largest_binding": {
+        "executable": "dbnet_dispatch_0",
+        "byte_offset": 0,
+        "byte_length": 397541888
+      },
+      "all_lengths_explicit": true,
+      "sha256": "527ad05ce7c9a173e665f70f2d6aedfb8f47aba0fc116597d468e1559ee06291",
+      "path": "large/stock-large.vmfb",
+      "max_grid_xyz": [
+        61440,
+        16,
+        1
+      ],
+      "grid_evidence": "large/verification.json"
+    },
+    "packed640": {
+      "max_storage_buffer_range": 397541888,
+      "dispatch_count": 96,
+      "binding_occurrences": 227,
+      "largest_binding_occurrences": 190,
+      "example_largest_binding": {
+        "executable": "dbnet_dispatch_0",
+        "byte_offset": 0,
+        "byte_length": 397541888
+      },
+      "all_lengths_explicit": true,
+      "sha256": "9a17115e532638ab13377ead5ed1540a3ed34388876476018b373c7954fe9799",
+      "path": "large/packed-large.vmfb",
+      "max_grid_xyz": [
+        61440,
+        16,
+        1
+      ],
+      "grid_evidence": "large/verification.json"
+    }
+  },
+  "unit": "bytes",
+  "method": "Disassemble each bounded VMFB with the pinned iree-dump-module. For every call of hal.command_buffer.dispatch, resolve every binding tuple i4 length from its VM register constant. Compare the full multiset with every explicit stream.cmd.dispatch binding length in the linked target module. Include initialization dispatches. No whole-buffer sentinel occurs. The maximum is the exact storage-descriptor range requested, not a sum or heap peak.",
+  "iree_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
+  "runtime_sources": [
+    "runtime/src/iree/modules/hal/module.c:1118",
+    "runtime/src/iree/hal/command_buffer.h:723",
+    "runtime/src/iree/hal/drivers/vulkan/command_buffer.c:1257",
+    "runtime/src/iree/hal/drivers/vulkan/command_buffer.c:1346",
+    "runtime/src/iree/hal/drivers/vulkan/queue.c:8427"
+  ],
+  "scope": "Pinned Vulkan descriptor ABI. Legalizing physical launch dimensions leaves these binding lengths unchanged. Each model hash identifies the exact VMFB inspected."
+}

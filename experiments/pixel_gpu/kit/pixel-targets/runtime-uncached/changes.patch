@@ -1,0 +1,29 @@
+--- a/hal/drivers/vulkan/allocator.c
++++ b/hal/drivers/vulkan/allocator.c
+@@ -429,7 +429,7 @@
+     priority += 10;
+   }
+   if (iree_all_bits_set(memory_type, IREE_HAL_MEMORY_TYPE_HOST_CACHED)) {
+-    priority += 5;
++    priority -= 5;
+   }
+   if (iree_all_bits_set(memory_type, IREE_HAL_MEMORY_TYPE_HOST_COHERENT)) {
+     priority += 2;
+@@ -456,7 +456,7 @@
+     priority += 100;
+   }
+   if (iree_all_bits_set(memory_type, IREE_HAL_MEMORY_TYPE_HOST_CACHED)) {
+-    priority += 40;
++    priority -= 40;
+   }
+   if (iree_all_bits_set(memory_type, IREE_HAL_MEMORY_TYPE_HOST_COHERENT)) {
+     priority += 20;
+@@ -508,7 +508,7 @@
+     priority += 20;
+   }
+   if (iree_all_bits_set(memory_type, IREE_HAL_MEMORY_TYPE_HOST_CACHED)) {
+-    priority += 5;
++    priority -= 5;
+   }
+   if (iree_all_bits_set(memory_type, IREE_HAL_MEMORY_TYPE_DEVICE_LOCAL)) {
+     priority += 2;

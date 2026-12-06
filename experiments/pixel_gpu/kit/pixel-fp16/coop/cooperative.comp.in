@@ -1,0 +1,55 @@
+#version 460
+#extension GL_NV_cooperative_matrix : require
+#extension GL_KHR_memory_scope_semantics : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#extension GL_KHR_shader_subgroup_basic : require
+#pragma use_vulkan_memory_model
+layout(local_size_x=128) in;
+layout(set=0,binding=0,std430) readonly buffer InputA { float a[]; };
+layout(set=0,binding=1,std430) readonly buffer InputB { float b[]; };
+layout(set=0,binding=2,std430) writeonly buffer Output { float outValue[]; };
+const uint M=@M@u, K=@K@u, TM=@TM@u;
+const uint BASE_A=@BASE_A@u, BASE_B=@BASE_B@u, BASE_OUT=@BASE_OUT@u;
+// The specialization constant distinguishes A and B types in the legacy toolchain.
+// The build fixes it to TM and assigns each type its KHR role.
+layout(constant_id=193) const uint matrixRowsA=@TM@u;
+#define MATRIX_A fcoopmatNV<16,gl_ScopeSubgroup,matrixRowsA,16>
+#define MATRIX_B fcoopmatNV<16,gl_ScopeSubgroup,16,16>
+#define MATRIX_C fcoopmatNV<32,gl_ScopeSubgroup,matrixRowsA,16>
+shared float16_t panelA[64*16];
+shared float16_t panelB[16*64];
+shared float product[64*64];
+@CONSTANTS@
+void main() {
+    uint lane=gl_LocalInvocationIndex, firstRow=gl_WorkGroupID.x*64u;
+    const uint tileCount=(64u/TM)*4u;
+    MATRIX_C accum[tileCount];
+    for (uint tile=gl_SubgroupID; tile<tileCount; tile+=gl_NumSubgroups)
+        accum[tile]=MATRIX_C(0.0);
+    for (uint k=0u; k<K; k+=16u) {
+        for (uint i=lane;i<1024u;i+=128u) {
+            panelA[i]=float16_t(a[BASE_A+(firstRow+i/16u)*K+k+i%16u]);
+            panelB[i]=float16_t(b[BASE_B+(k+i/64u)*64u+i%64u]);
+        }
+        barrier();
+        for (uint tile=gl_SubgroupID;tile<tileCount;tile+=gl_NumSubgroups) {
+            MATRIX_A lhs;
+            MATRIX_B rhs;
+            uint m=(tile/4u)*TM, n=(tile%4u)*16u;
+            coopMatLoadNV(lhs,panelA,m*16u,16u,false);
+            coopMatLoadNV(rhs,panelB,n,64u,false);
+            accum[tile]=coopMatMulAddNV(lhs,rhs,accum[tile]);
+        }
+        barrier();
+    }
+    for (uint tile=gl_SubgroupID;tile<tileCount;tile+=gl_NumSubgroups) {
+        uint m=(tile/4u)*TM,n=(tile%4u)*16u;
+        coopMatStoreNV(accum[tile],product,m*64u+n,64u,false);
+    }
+    barrier();
+    for (uint i=lane;i<4096u;i+=128u) {
+        uint row=firstRow+i/64u, col=i%64u;
+        float value=product[i];
+        @EPILOGUE@
+    }
+}

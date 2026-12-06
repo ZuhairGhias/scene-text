@@ -1,0 +1,166 @@
+{
+  "variant": "c16-both",
+  "module_sha": "96baa3fd1610e890d2a948b8b59ddddd0b97d9735f0e5a3386c8287f9c0a4fa2",
+  "command": [
+    "REDACTED_ADB_CONNECTION",
+    "shell",
+    "/data/local/tmp/cs521-dbnet-f16-20261203T043252393821Z/iree-benchmark-module",
+    "--device=vulkan://GPU-37312032203234343820313231320000",
+    "--module=/data/local/tmp/cs521-dbnet-f16-20261203T043252393821Z/c16-both.vmfb",
+    "--function=dbnet",
+    "--input=1x3x192x320xf32=@/data/local/tmp/cs521-dbnet-f16-20261203T043252393821Z/input.f32",
+    "--batch_size=1",
+    "--batch_concurrency=1",
+    "--benchmark_min_time=1x",
+    "--benchmark_repetitions=5",
+    "--device_profiling_mode=dispatch-events,queue-events,executable-metadata",
+    "--device_profiling_output=/data/local/tmp/cs521-dbnet-f16-20261203T043252393821Z/c16-both.ireeprof"
+  ],
+  "capture": "5 separately instrumented invocations, report last 3",
+  "launch_counts": [
+    94,
+    94,
+    94,
+    94,
+    94
+  ],
+  "samples": [
+    {
+      "68": {
+        "key": "dbnet_dispatch_68_matmul_3840x64x2304_f16xf16xf32",
+        "time_ms": 35.979165,
+        "workgroup": [
+          128,
+          1,
+          1
+        ],
+        "groups": [
+          60,
+          1,
+          1
+        ]
+      },
+      "86": {
+        "key": "dbnet_dispatch_86_matmul_3840x64x2304_f16xf16xf32",
+        "time_ms": 35.675548,
+        "workgroup": [
+          128,
+          1,
+          1
+        ],
+        "groups": [
+          60,
+          1,
+          1
+        ]
+      },
+      "89": {
+        "key": "dbnet_dispatch_89_matmul_15360x64x256_f32",
+        "time_ms": 6.891032,
+        "workgroup": [
+          8,
+          8,
+          1
+        ],
+        "groups": [
+          240,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "68": {
+        "key": "dbnet_dispatch_68_matmul_3840x64x2304_f16xf16xf32",
+        "time_ms": 35.447111,
+        "workgroup": [
+          128,
+          1,
+          1
+        ],
+        "groups": [
+          60,
+          1,
+          1
+        ]
+      },
+      "86": {
+        "key": "dbnet_dispatch_86_matmul_3840x64x2304_f16xf16xf32",
+        "time_ms": 36.380778,
+        "workgroup": [
+          128,
+          1,
+          1
+        ],
+        "groups": [
+          60,
+          1,
+          1
+        ]
+      },
+      "89": {
+        "key": "dbnet_dispatch_89_matmul_15360x64x256_f32",
+        "time_ms": 6.924861,
+        "workgroup": [
+          8,
+          8,
+          1
+        ],
+        "groups": [
+          240,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "68": {
+        "key": "dbnet_dispatch_68_matmul_3840x64x2304_f16xf16xf32",
+        "time_ms": 36.381325,
+        "workgroup": [
+          128,
+          1,
+          1
+        ],
+        "groups": [
+          60,
+          1,
+          1
+        ]
+      },
+      "86": {
+        "key": "dbnet_dispatch_86_matmul_3840x64x2304_f16xf16xf32",
+        "time_ms": 36.593616,
+        "workgroup": [
+          128,
+          1,
+          1
+        ],
+        "groups": [
+          60,
+          1,
+          1
+        ]
+      },
+      "89": {
+        "key": "dbnet_dispatch_89_matmul_15360x64x256_f32",
+        "time_ms": 6.868037,
+        "workgroup": [
+          8,
+          8,
+          1
+        ],
+        "groups": [
+          240,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "median_target_ms": {
+    "68": 35.979165,
+    "86": 36.380778,
+    "89": 6.891032
+  }
+}

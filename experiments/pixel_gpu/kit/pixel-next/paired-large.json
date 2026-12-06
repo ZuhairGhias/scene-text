@@ -1,0 +1,23 @@
+{
+  "sha256": "ded1d766afc041a157d35ac48de9f2722b3df85d358169f077c6f114957c2fcd",
+  "patched_link_inputs": {
+    "libiree_hal_hal.a": {
+      "archive_sha256": "be371c63342de56442ee496dce4a0de9f595b401450f1deb0b68f75528eb64da",
+      "occurrences": 2
+    },
+    "libiree_tooling_function_io.a": {
+      "archive_sha256": "a99939993761adb927e836d872a8ce7b31b1676539a9fcc8459ba692e8e4d6a1",
+      "occurrences": 1
+    }
+  },
+  "standalone_expected_control": "A and B output memcmp against required expected raw output before timing; post-timing outputs must exactly match.",
+  "download_capture": "HOST_LOCAL|DEVICE_VISIBLE staging then explicit mapped invalidate before memcpy.",
+  "original_runner_unsafe_sha256": "cf5cee839550a99bd107f1793c345982ef953b98b6501d69c087962bc6f339a7",
+  "output_shape": [
+    1,
+    384,
+    640
+  ],
+  "original_body_sha256": "f25010e18a650c048bb4406655e472d89468456a24166d77d3ef1bcbc2338a3b",
+  "adjustment": "Only the expected output byte count changes in the native runner."
+}

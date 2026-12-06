@@ -1,0 +1,34 @@
+{
+  "frozen": {
+    "source_image": "input.f32",
+    "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "reference": "reference.f32",
+    "reference_sha256": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085",
+    "same_precision_reference": false,
+    "outputs_sha256": {
+      "old": "cd68e823eb159dca5283d367e29556f1b2e9926ffb1b324121ee762bdde65267",
+      "new": "cd68e823eb159dca5283d367e29556f1b2e9926ffb1b324121ee762bdde65267"
+    },
+    "old_new_byte_identical": true,
+    "finite_values": 61440,
+    "independent_max_abs": 0.0002894401550292969,
+    "independent_outside_1e4": 112,
+    "independent_mask_flips": 0
+  },
+  "size320": {
+    "source_image": "pixel-next/large/input-320.f32",
+    "input_sha256": "09c58bf2fe1200bdf10cac70069c5abf47163eb2eb0447a08d8beb20f842623a",
+    "reference": "pixel-next/large/pytorch-mixed-reference-320.f32",
+    "reference_sha256": "4e1cfd56678c595f82cd965580134bd9a16662895067c465dd73cf0032b800a2",
+    "same_precision_reference": true,
+    "outputs_sha256": {
+      "old": "65acd5cab526fb596d626115795ec738909d7cb05f78baee4aff8c88184fd587",
+      "new": "65acd5cab526fb596d626115795ec738909d7cb05f78baee4aff8c88184fd587"
+    },
+    "old_new_byte_identical": true,
+    "finite_values": 61440,
+    "independent_max_abs": 3.1620264053344727e-05,
+    "independent_outside_1e4": 0,
+    "independent_mask_flips": 0
+  }
+}

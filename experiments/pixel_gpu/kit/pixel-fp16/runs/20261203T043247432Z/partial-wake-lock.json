@@ -1,0 +1,10 @@
+{
+  "utc_acquired": "2026-12-03T05:03:21.7443735Z",
+  "kind": "PARTIAL_WAKE_LOCK",
+  "before": "Wakelocks:",
+  "acquire": "WakeLock{e4e9238 held=true, refCount=1}\r\n",
+  "held": "Wakelocks:\r\nDisplay -1, wakelock type: PARTIAL_WAKE_LOCK: WakeLock{e4e9238 held=true, refCount=1}\r\n",
+  "release_output": "WakeLock{e4e9238 held=false, refCount=0}\n",
+  "released_utc": "2026-12-03T05:05:36.962977+00:00",
+  "after_release": "Wakelocks:\nDisplay -1, wakelock type: PARTIAL_WAKE_LOCK: WakeLock{e4e9238 held=false, refCount=0}\n"
+}

@@ -1,0 +1,152 @@
+{
+  "device": {
+    "uri": "vulkan://GPU-5e71a3b7f5cca6e132056a20cbbbe23b",
+    "type": "discrete-gpu",
+    "name": "NVIDIA GeForce RTX 2080 SUPER",
+    "vendor_id": "0x10de",
+    "device_id": "0x1e81",
+    "driver": "NVIDIA",
+    "api": "1.4.312"
+  },
+  "protocol": "fresh process per model per round, preloaded fixture, batch=1; discard first 10-call mean, average two remaining 10-call wall-time means, then take median across rounds",
+  "graph_changes": "FP32 im2col and dense matrix multiplication on specific 3x3 convolutions; original trained model weights, batch 1 at 192x320.",
+  "scope": "Host preloaded model and fixed input through synchronous native IREE Vulkan invocation. Dispatch traces time individual GPU operations in a separate instrumented process; kernel comparison excludes extra packing, end-to-end comparison includes it.",
+  "new_vs_stock": {
+    "run": "confirmation",
+    "baseline": "stock",
+    "variant": "s2-neck-s3-stage4-phase",
+    "baseline_ms": 23.6028700004681,
+    "variant_ms": 13.399470003787428,
+    "latency_reduction_percent": 43.229488602353506,
+    "speedup": 1.761477878886003,
+    "wins": 6,
+    "rounds": 6
+  },
+  "new_vs_previous_best": {
+    "run": "confirmation",
+    "baseline": "stage4-phase",
+    "variant": "s2-neck-s3-stage4-phase",
+    "baseline_ms": 19.182884998008376,
+    "variant_ms": 13.399470003787428,
+    "latency_reduction_percent": 30.148827951694436,
+    "speedup": 1.4316152051227575,
+    "wins": 6,
+    "rounds": 6
+  },
+  "cumulative_changes": {
+    "neck_head": {
+      "end_to_end": {
+        "run": "confirmation",
+        "baseline": "stage4-phase",
+        "variant": "neck-stage4-phase",
+        "baseline_ms": 19.182884998008376,
+        "variant_ms": 16.097622500819853,
+        "latency_reduction_percent": 16.08341236215952,
+        "speedup": 1.1916595135108548,
+        "wins": 6,
+        "rounds": 6
+      },
+      "target_dispatches_before": {
+        "model": "stage4-phase",
+        "kernels": [
+          "dbnet_dispatch_66_conv_48x80x64x3x3x256_f32",
+          "dbnet_dispatch_77_conv_48x80x64x3x3x256_f32"
+        ],
+        "ms": 4.8763570000000005
+      },
+      "matrix_product_dispatches_after": {
+        "model": "neck-stage4-phase",
+        "kernels": [
+          "dbnet_dispatch_75_matmul_64x3840x2304_f32",
+          "dbnet_dispatch_94_matmul_64x3840x2304_f32"
+        ],
+        "ms": 0.956844
+      }
+    },
+    "stage3": {
+      "end_to_end": {
+        "run": "confirmation",
+        "baseline": "neck-stage4-phase",
+        "variant": "neck-s3-stage4-phase",
+        "baseline_ms": 16.097622500819853,
+        "variant_ms": 14.791819998936262,
+        "latency_reduction_percent": 8.111772417430496,
+        "speedup": 1.0882786906531783,
+        "wins": 6,
+        "rounds": 6
+      },
+      "target_dispatches_before": {
+        "model": "neck-stage4-phase",
+        "kernels": [
+          "dbnet_dispatch_19_conv_12x20x256x3x3x256_f32",
+          "dbnet_dispatch_21_conv_12x20x256x3x3x256_f32",
+          "dbnet_dispatch_22_conv_12x20x256x3x3x256_f32"
+        ],
+        "ms": 3.330701
+      },
+      "matrix_product_dispatches_after": {
+        "model": "neck-s3-stage4-phase",
+        "kernels": [
+          "dbnet_dispatch_27_matmul_256x240x2304_f32",
+          "dbnet_dispatch_39_matmul_256x240x2304_f32",
+          "dbnet_dispatch_50_matmul_256x240x2304_f32"
+        ],
+        "ms": 1.5945019999999999
+      }
+    },
+    "stage2": {
+      "end_to_end": {
+        "run": "confirmation",
+        "baseline": "neck-s3-stage4-phase",
+        "variant": "s2-neck-s3-stage4-phase",
+        "baseline_ms": 14.791819998936262,
+        "variant_ms": 13.399470003787428,
+        "latency_reduction_percent": 9.412972813683263,
+        "speedup": 1.1039108259323152,
+        "wins": 6,
+        "rounds": 6
+      },
+      "target_dispatches_before": {
+        "model": "neck-s3-stage4-phase",
+        "kernels": [
+          "dbnet_dispatch_12_conv_24x40x128x3x3x128_f32",
+          "dbnet_dispatch_14_conv_24x40x128x3x3x128_f32",
+          "dbnet_dispatch_15_conv_24x40x128x3x3x128_f32"
+        ],
+        "ms": 2.32804
+      },
+      "matrix_product_dispatches_after": {
+        "model": "s2-neck-s3-stage4-phase",
+        "kernels": [
+          "dbnet_dispatch_20_matmul_128x960x1152_f32",
+          "dbnet_dispatch_32_matmul_128x960x1152_f32",
+          "dbnet_dispatch_43_matmul_128x960x1152_f32"
+        ],
+        "ms": 0.672378
+      }
+    }
+  },
+  "isolated_stage3": {
+    "run": "confirmation",
+    "baseline": "stage4-phase",
+    "variant": "s3-stage4-phase",
+    "baseline_ms": 19.182884998008376,
+    "variant_ms": 17.882740001368802,
+    "latency_reduction_percent": 6.777630146740488,
+    "speedup": 1.07270390312335,
+    "wins": 6,
+    "rounds": 6
+  },
+  "hardware_target_experiment": {
+    "run": "screen",
+    "baseline": "stage4-phase",
+    "variant": "turing-stage4-phase",
+    "baseline_ms": 19.141934999788646,
+    "variant_ms": 35.253022496181075,
+    "latency_reduction_percent": -84.16645180631068,
+    "speedup": 0.5429870588220421,
+    "wins": 0,
+    "rounds": 6
+  },
+  "winning_module_sha256": "9e8d82ad518347d902e963c2763106c69c970dfefd8185c17f258bb4139b71f5"
+}

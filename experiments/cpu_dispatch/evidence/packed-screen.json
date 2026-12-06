@@ -1,0 +1,110 @@
+{
+  "command": [
+    "experiments/cpu_dispatch/measure.py",
+    "--modules",
+    "results/cpu_dispatch/packed311",
+    "--fixture",
+    "artifacts/cpu_dispatch/fixture",
+    "--models",
+    "stock",
+    "packed",
+    "packed-stage4",
+    "packed-phase",
+    "--rounds",
+    "4",
+    "--warmups",
+    "1",
+    "--output",
+    "results/cpu_dispatch/packed-screen.json"
+  ],
+  "kernel": "6.6.87.1-microsoft-standard-WSL2",
+  "iree_runtime": "3.11.0",
+  "logical_cpus": [
+    0,
+    2
+  ],
+  "worker_count": 2,
+  "seed": 521,
+  "warmups_per_variant": 1,
+  "module_sha256": {
+    "stock": "7f742a3c3948873891140f13f6d2f7b43c1afb2b21d7cc0b32eaa7c628139217",
+    "packed": "e7c66cd8cd6f9ed0aa540dd4e5d8e1e5a89d17badaa59666b75af3ebfa63650b",
+    "packed-stage4": "235bd552a2672b978cc131d5c791360dd3b4f3948eba3dae7b48eb8740b47a9c",
+    "packed-phase": "fc363cd53177357a80cdd74030d54a0b605ec40b04710218a78489fa746935ea"
+  },
+  "fixture_max_abs": {
+    "stock": 3.5762786865234375e-06,
+    "packed": 3.5762786865234375e-06,
+    "packed-stage4": 3.874301910400391e-06,
+    "packed-phase": 3.5762786865234375e-06
+  },
+  "scope": "DBNet call on preloaded fixture through host-accessible output, wall clock",
+  "raw_rounds_ms": [
+    {
+      "stock": 1414.021186,
+      "packed-stage4": 1000.831234,
+      "packed": 1268.520664,
+      "packed-phase": 1176.37932
+    },
+    {
+      "packed-stage4": 997.661902,
+      "packed": 1274.137446,
+      "packed-phase": 1127.637392,
+      "stock": 1359.39643
+    },
+    {
+      "packed": 1306.998882,
+      "packed-phase": 1279.461893,
+      "stock": 1456.083718,
+      "packed-stage4": 1091.453581
+    },
+    {
+      "packed-phase": 1291.457457,
+      "stock": 1528.387945,
+      "packed-stage4": 1062.131909,
+      "packed": 1431.818181
+    }
+  ],
+  "summary": {
+    "stock": {
+      "median_ms": 1435.052452,
+      "p95_ms": 1517.54231095,
+      "paired_median_speedup": 1.0,
+      "paired_bootstrap_95pct": [
+        1.0,
+        1.0
+      ],
+      "rounds_faster_than_stock": 0
+    },
+    "packed": {
+      "median_ms": 1290.568164,
+      "p95_ms": 1413.09528615,
+      "paired_median_speedup": 1.0907560431221863,
+      "paired_bootstrap_95pct": [
+        1.0669150602767858,
+        1.1147009474336793
+      ],
+      "rounds_faster_than_stock": 4
+    },
+    "packed-stage4": {
+      "median_ms": 1031.4815715,
+      "p95_ms": 1087.0553302,
+      "paired_median_speedup": 1.3877145303128637,
+      "paired_bootstrap_95pct": [
+        1.334077548827979,
+        1.438981290411453
+      ],
+      "rounds_faster_than_stock": 4
+    },
+    "packed-phase": {
+      "median_ms": 1227.9206064999998,
+      "p95_ms": 1289.6581224,
+      "paired_median_speedup": 1.192735513854608,
+      "paired_bootstrap_95pct": [
+        1.1380438338697754,
+        1.205526208730049
+      ],
+      "rounds_faster_than_stock": 4
+    }
+  }
+}

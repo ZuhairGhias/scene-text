@@ -1,0 +1,25 @@
+--- a/hal/buffer_view_util.c
++++ b/hal/buffer_view_util.c
+@@ -296,6 +296,9 @@
+   // Generate using the callback directly into the buffer.
+   if (iree_status_is_ok(status)) {
+     status = callback(&buffer_mapping, user_data);
++    if (iree_status_is_ok(status)) {
++      status = iree_hal_buffer_mapping_flush_range(&buffer_mapping, 0, content_size);
++    }
+   }
+ 
+   status =
+--- a/tooling/function_io.c
++++ b/tooling/function_io.c
+@@ -1106,6 +1106,10 @@
+       buffer, IREE_HAL_MAPPING_MODE_SCOPED, IREE_HAL_MEMORY_ACCESS_READ, 0,
+       map_byte_length, &mapping);
+ 
++  if (iree_status_is_ok(status)) {
++    status = iree_hal_buffer_mapping_invalidate_range(&mapping, 0, byte_length);
++  }
++
+   // Write to the file from the mapped memory.
+   if (iree_status_is_ok(status)) {
+     if (IREE_UNLIKELY(host_byte_length > mapping.contents.data_length)) {

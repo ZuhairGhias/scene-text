@@ -1,0 +1,275 @@
+{
+  "started_utc": "20261205T004140072319Z",
+  "serial": "REDACTED_ADB_CONNECTION",
+  "remote": "/data/local/tmp/cs521-next-ed47eaa8f2f2449bb435f6477ac7fcd2",
+  "asset_sha256": {
+    "input.f32": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "pixel-fp16/tools/paired-runner-verified": "cc069453b6f9970d767b75d4d6271f05a63dd49c6f9b41bc39b240a314c6211c",
+    "pixel-next/legal320/stock.vmfb": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+    "pixel-next/measure.sh": "898e6bc6cdb13430a28af685957bc6be5e4a6ccc655f9dffeda2511a66ffb70f",
+    "pixel-next/reduction/head.vmfb": "b24b626ded37b18600479f8a92fce31565e17c0395469568f6c99b2bad2497dc",
+    "pixel-next/reduction/manifest.json": "f66101d84295138f6e26f59d98d2d4771b6a950ea7d4162dca11e08da9a9342d",
+    "pixel-next/storage-requirements.json": "ca58317aa60732895316ce362c8f0ef6c261cd2bca38747604512f879de38824",
+    "pixel-targets/runtime-flush/iree-benchmark-module": "14c8572693dd1a1d447205782bf6764057f3b1c830956588464e48c430ef10b7",
+    "pixel-targets/runtime-flush/iree-run-module": "468eff264f353b7bba87565aed188b97063d91bbaceb613f0cafb05eff8c921a",
+    "reference.f32": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085"
+  },
+  "blocks": 12,
+  "protocol": "ABBA/BAAB, two warm models, batch 1, synchronous whole-model invocation; median paired percent uses FP32 as denominator",
+  "tests": {
+    "dot": {
+      "width": 320,
+      "height": 192,
+      "fp32": "pixel-next/legal320/stock.vmfb",
+      "candidate": "pixel-next/reduction/head.vmfb",
+      "input": "input.f32",
+      "reference": "reference.f32",
+      "precision": "FP32",
+      "fp32_vs_reference": {
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7280494308001835e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "candidate_vs_pixel_fp32": {
+        "max_abs": 2.384185791015625e-07,
+        "mean_abs": 1.7174064392833088e-09,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "map_sha256": [
+        "ed1f18d156c4456b4fe0b9eb83adcfdcb4f2d9b31cdfed9e22a6effed700c4d7",
+        "85fa0cb5c32918b873e3d4eb8b1b1e3b6c2d78ef59882c14ae7d28c7a96b4a00"
+      ],
+      "candidate_vs_reference": {
+        "max_abs": 3.5762786865234375e-06,
+        "mean_abs": 2.7272907487940756e-08,
+        "outside_fp32_tolerance": 0,
+        "mask_flips_at_0.30": 0
+      },
+      "control_arm": "A",
+      "timing": {
+        "fp32_ms": 226.15906275,
+        "candidate_ms": 217.86889324999999,
+        "ms_saved": 8.812448000000003,
+        "percent_saved": 3.9209230694195663,
+        "faster_blocks": 11,
+        "blocks": 12,
+        "block_means": [
+          {
+            "fp32_ms": 211.667734,
+            "candidate_ms": 183.7819535,
+            "ms_saved": 27.88578050000001,
+            "percent_saved": 13.174318056430845
+          },
+          {
+            "fp32_ms": 226.06570299999998,
+            "candidate_ms": 224.47224,
+            "ms_saved": 1.5934629999999856,
+            "percent_saved": 0.7048672040269575
+          },
+          {
+            "fp32_ms": 226.21125,
+            "candidate_ms": 211.63227899999998,
+            "ms_saved": 14.578971000000024,
+            "percent_saved": 6.444847902126894
+          },
+          {
+            "fp32_ms": 216.19825600000001,
+            "candidate_ms": 153.679857,
+            "ms_saved": 62.51839900000002,
+            "percent_saved": 28.917161570443017
+          },
+          {
+            "fp32_ms": 230.2402995,
+            "candidate_ms": 223.65151049999997,
+            "ms_saved": 6.58878900000002,
+            "percent_saved": 2.8617010203289888
+          },
+          {
+            "fp32_ms": 223.551315,
+            "candidate_ms": 214.27380200000002,
+            "ms_saved": 9.27751299999997,
+            "percent_saved": 4.150059685401525
+          },
+          {
+            "fp32_ms": 228.3057945,
+            "candidate_ms": 181.6959505,
+            "ms_saved": 46.60984399999998,
+            "percent_saved": 20.41553264212047
+          },
+          {
+            "fp32_ms": 232.6908075,
+            "candidate_ms": 225.36170549999997,
+            "ms_saved": 7.329102000000034,
+            "percent_saved": 3.1497170338368585
+          },
+          {
+            "fp32_ms": 223.677774,
+            "candidate_ms": 224.181485,
+            "ms_saved": -0.5037110000000098,
+            "percent_saved": -0.2251949270561007
+          },
+          {
+            "fp32_ms": 229.797097,
+            "candidate_ms": 217.978294,
+            "ms_saved": 11.818803000000003,
+            "percent_saved": 5.143147217390654
+          },
+          {
+            "fp32_ms": 229.7713415,
+            "candidate_ms": 222.1979555,
+            "ms_saved": 7.573385999999999,
+            "percent_saved": 3.296053350500197
+          },
+          {
+            "fp32_ms": 226.1068755,
+            "candidate_ms": 217.75949249999996,
+            "ms_saved": 8.347383000000036,
+            "percent_saved": 3.6917864534376075
+          }
+        ]
+      },
+      "power_log": [
+        "power temporary partial wake lock acquired",
+        "power temporary partial wake lock released"
+      ],
+      "kernel_trace": {
+        "event": "dbnet_dispatch_92_matmul_61440x1x256_f32",
+        "scope": "GPU event time for this dot only, instrumented separately",
+        "protocol": "ABBA profiles, five invocations each, last three retained per profile",
+        "trace_dir": "dot-traces",
+        "captures": [
+          {
+            "role": "fp32",
+            "file": "dot-1-fp32.ireeprof",
+            "durations_ms": [
+              10.174893,
+              10.109424,
+              10.111611,
+              10.143878,
+              10.163123
+            ],
+            "retained_ms": [
+              10.111611,
+              10.143878,
+              10.163123
+            ],
+            "workgroup_count": [
+              240,
+              1,
+              1
+            ],
+            "workgroup_size": [
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "role": "candidate",
+            "file": "dot-2-candidate.ireeprof",
+            "durations_ms": [
+              2.359015,
+              2.303391,
+              0.011615,
+              2.375057,
+              2.32977
+            ],
+            "retained_ms": [
+              0.011615,
+              2.375057,
+              2.32977
+            ],
+            "workgroup_count": [
+              7680,
+              1,
+              1
+            ],
+            "workgroup_size": [
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "role": "candidate",
+            "file": "dot-3-candidate.ireeprof",
+            "durations_ms": [
+              2.336338,
+              2.337719,
+              2.397484,
+              2.345089,
+              2.363474
+            ],
+            "retained_ms": [
+              2.397484,
+              2.345089,
+              2.363474
+            ],
+            "workgroup_count": [
+              7680,
+              1,
+              1
+            ],
+            "workgroup_size": [
+              64,
+              1,
+              1
+            ]
+          },
+          {
+            "role": "fp32",
+            "file": "dot-4-fp32.ireeprof",
+            "durations_ms": [
+              10.247198,
+              10.043267,
+              10.030064,
+              10.22686,
+              10.005376
+            ],
+            "retained_ms": [
+              10.030064,
+              10.22686,
+              10.005376
+            ],
+            "workgroup_count": [
+              240,
+              1,
+              1
+            ],
+            "workgroup_size": [
+              64,
+              1,
+              1
+            ]
+          }
+        ],
+        "fp32_ms": 10.1277445,
+        "candidate_ms": 2.3542815,
+        "ms_saved": 7.7734630000000005
+      }
+    }
+  },
+  "gpu": {
+    "uri": "vulkan://GPU-37312032203234343820313231320000",
+    "type": "integrated-gpu",
+    "name": "PowerVR D-Series DXT-48-1536 MC1",
+    "vendor_id": "0x1010",
+    "device_id": "0x71061212",
+    "driver": "PowerVR D-Series Vulkan Driver",
+    "api": "1.4.317"
+  },
+  "vulkan_limits": {
+    "source": "adb shell cmd gpu vkjson",
+    "maxStorageBufferRange": 134217728,
+    "maxComputeWorkGroupCount": [
+      65536,
+      65536,
+      65536
+    ],
+    "maxMemoryAllocationSize": 8589934592,
+    "maxBufferSize": 4294967295
+  },
+  "device_cleanup": "complete"
+}

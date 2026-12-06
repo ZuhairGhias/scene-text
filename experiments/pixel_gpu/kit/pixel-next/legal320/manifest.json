@@ -1,0 +1,29 @@
+{
+  "compiler": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+  "legalize_grid_helper_sha256": "4eb876eac03ac46d52253baddfc545108b562746e2dfc706320ead7a530b66de",
+  "physical_limit_per_dim": 65535,
+  "mechanism": "For oversized 1D launches only, use a 2D physical grid with identical product and fold virtual group.x = physical.x + physical.y * physical_grid_width. Every workgroup visits exactly the same original logical coordinate; y,z remain logically zero.",
+  "workgroup_and_bindings_audit": "All linked VM dispatch axes including initializer launches checked; per-launch storage-binding extents, non-target shaders and parameter archive payloads match old binaries.",
+  "models": {
+    "stock": {
+      "sha256": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+      "grid_receipt": "stock-grids.json",
+      "output_receipt": "stock-quality.json"
+    },
+    "head": {
+      "sha256": "fd95de45da87b2f7293f96a065dac7f430ee2826255fc2401a374e2d2116053a",
+      "grid_receipt": "head-grids.json",
+      "output_receipt": "head-quality.json"
+    },
+    "stage4": {
+      "sha256": "8d1dbb2dbe918587d471eb1cc657561b2c71397dfe4be0f1156c6899ed11cd4c",
+      "grid_receipt": "stage4-grids.json",
+      "output_receipt": "stage4-quality.json"
+    },
+    "packed": {
+      "sha256": "44e42b87e76e6a44be6781d64cea2416bb34336070eae53254b4b372672fdb14",
+      "grid_receipt": "packed-grids.json",
+      "output_receipt": "packed-quality.json"
+    }
+  }
+}

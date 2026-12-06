@@ -1,0 +1,158 @@
+{
+  "scope": "Instrumented GPU dispatch durations only. Each observation sums the tail after dispatch 86 in one DBNet invocation.",
+  "protocol": "ABBA, five invocations each; first two omitted per capture",
+  "gpu_uri": "vulkan://GPU-37312032203234343820313231320000",
+  "input": "1x3x192x320xf32",
+  "model_sha256": {
+    "stock": "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+    "head": "fd95de45da87b2f7293f96a065dac7f430ee2826255fc2401a374e2d2116053a"
+  },
+  "benchmark_sha256": "14c8572693dd1a1d447205782bf6764057f3b1c830956588464e48c430ef10b7",
+  "captures": [
+    {
+      "role": "stock",
+      "file": "1-stock.ireeprof",
+      "samples": [
+        {
+          "before_tail_ms": 64.197834,
+          "tail_ms": 18.798061
+        },
+        {
+          "before_tail_ms": 70.532724,
+          "tail_ms": 17.819771
+        },
+        {
+          "before_tail_ms": 63.807626,
+          "tail_ms": 17.866568
+        },
+        {
+          "before_tail_ms": 71.993171,
+          "tail_ms": 17.406122
+        },
+        {
+          "before_tail_ms": 63.059022,
+          "tail_ms": 17.760369
+        }
+      ],
+      "tail_keys": [
+        "dbnet_dispatch_87_slow_memcpy",
+        "dbnet_dispatch_88_generic_96x160x2x2x64_f32",
+        "dbnet_dispatch_89_matmul_15360x64x256_f32",
+        "dbnet_dispatch_90_slow_memcpy",
+        "dbnet_dispatch_91_generic_192x320x2x2x64_f32",
+        "dbnet_dispatch_92_matmul_61440x1x256_f32",
+        "dbnet_dispatch_93_elementwise_61440_f32"
+      ]
+    },
+    {
+      "role": "head",
+      "file": "2-head.ireeprof",
+      "samples": [
+        {
+          "before_tail_ms": 71.326296,
+          "tail_ms": 0.176559
+        },
+        {
+          "before_tail_ms": 62.256367,
+          "tail_ms": 0.173018
+        },
+        {
+          "before_tail_ms": 63.560632,
+          "tail_ms": 0.17544
+        },
+        {
+          "before_tail_ms": 63.579611,
+          "tail_ms": 0.191818
+        },
+        {
+          "before_tail_ms": 62.608749,
+          "tail_ms": 0.173329
+        }
+      ],
+      "tail_keys": [
+        "dbnet_dispatch_87_matmul_3840x256x64_f32",
+        "dbnet_dispatch_88_elementwise_transpose_48x2x80x2x64_f32",
+        "dbnet_dispatch_89_matmul_15360x4x64_f32",
+        "dbnet_dispatch_90_elementwise_transpose_96x160x2x2_f32"
+      ]
+    },
+    {
+      "role": "head",
+      "file": "3-head.ireeprof",
+      "samples": [
+        {
+          "before_tail_ms": 63.442249,
+          "tail_ms": 0.174297
+        },
+        {
+          "before_tail_ms": 64.606275,
+          "tail_ms": 0.162264
+        },
+        {
+          "before_tail_ms": 65.47367,
+          "tail_ms": 0.17086
+        },
+        {
+          "before_tail_ms": 64.169592,
+          "tail_ms": 0.181927
+        },
+        {
+          "before_tail_ms": 64.90458,
+          "tail_ms": 0.169505
+        }
+      ],
+      "tail_keys": [
+        "dbnet_dispatch_87_matmul_3840x256x64_f32",
+        "dbnet_dispatch_88_elementwise_transpose_48x2x80x2x64_f32",
+        "dbnet_dispatch_89_matmul_15360x4x64_f32",
+        "dbnet_dispatch_90_elementwise_transpose_96x160x2x2_f32"
+      ]
+    },
+    {
+      "role": "stock",
+      "file": "4-stock.ireeprof",
+      "samples": [
+        {
+          "before_tail_ms": 68.423272,
+          "tail_ms": 17.688694
+        },
+        {
+          "before_tail_ms": 66.343625,
+          "tail_ms": 17.650307
+        },
+        {
+          "before_tail_ms": 67.538137,
+          "tail_ms": 18.21099
+        },
+        {
+          "before_tail_ms": 63.152854,
+          "tail_ms": 17.212233
+        },
+        {
+          "before_tail_ms": 66.293471,
+          "tail_ms": 18.01919
+        }
+      ],
+      "tail_keys": [
+        "dbnet_dispatch_87_slow_memcpy",
+        "dbnet_dispatch_88_generic_96x160x2x2x64_f32",
+        "dbnet_dispatch_89_matmul_15360x64x256_f32",
+        "dbnet_dispatch_90_slow_memcpy",
+        "dbnet_dispatch_91_generic_192x320x2x2x64_f32",
+        "dbnet_dispatch_92_matmul_61440x1x256_f32",
+        "dbnet_dispatch_93_elementwise_61440_f32"
+      ]
+    }
+  ],
+  "device_cleanup": "complete",
+  "median_ms": {
+    "stock": {
+      "before_tail_ms": 65.05054849999999,
+      "tail_ms": 17.8134685
+    },
+    "head": {
+      "before_tail_ms": 63.8746015,
+      "tail_ms": 0.1743845
+    }
+  }
+}

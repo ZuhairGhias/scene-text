@@ -1,0 +1,150 @@
+{
+  "repository": "ZuhairGhias/cs521-scene-text",
+  "commit": "80ad5d4cd8314f4d907c6455c4850680ccf84884",
+  "artifacts": {
+    "android_benchmark_apk.apk": {
+      "repo_path": "android_benchmark_apk/dist/android_benchmark_apk.apk",
+      "sha256": "188de32fb0b15310723919580cc32fee745adc11a558beb63ce1806002955301",
+      "size": 1197549
+    },
+    "package_model.py": {
+      "repo_path": "android_benchmark_apk/tools/package_model.py",
+      "sha256": "8e82f05b6c98d21b1f66f3369ba27b21edfda4bc296e30caac5fbdfd7e86a432",
+      "size": 2382
+    },
+    "upstream-README.md": {
+      "repo_path": "android_benchmark_apk/README.md",
+      "sha256": "a58a2c4a14bc13d35f13bdc0cf9f648817e97d124ddaa4012b4fac36808a4dc3",
+      "size": 23251
+    },
+    "USAGE.md": {
+      "repo_path": "android_benchmark_apk/docs/USAGE.md",
+      "sha256": "7dba22d9052c80b1a8c2ba0e4760e691f9657f1064b7071ed86bfeca1949b4fb",
+      "size": 8151
+    },
+    "VERIFICATION_3_13.md": {
+      "repo_path": "android_benchmark_apk/docs/VERIFICATION_3_13.md",
+      "sha256": "05d36b525ff4bbc1cb1cd9e9873373023534fbe8ab0ac9fb00354a8b41552ee7",
+      "size": 3499
+    },
+    "MIGRATION_3_13.md": {
+      "repo_path": "android_benchmark_apk/docs/MIGRATION_3_13.md",
+      "sha256": "36d29a0479b0c7741d5e5290ef8fc61aadbceecd8716592105fb8da21b29bcec",
+      "size": 5893
+    },
+    "BUNDLE_FORMAT.md": {
+      "repo_path": "android_benchmark_apk/docs/BUNDLE_FORMAT.md",
+      "sha256": "1e8c2912ea971e69c5efe6f27fc5d052ea4122de4bb785abb50e3a7388cc9664",
+      "size": 2942
+    }
+  },
+  "apk_fixture": {
+    "input.f32": {
+      "sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+      "bytes": 737280,
+      "identical_to_pixel_experiment": true
+    },
+    "reference.f32": {
+      "sha256": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085",
+      "bytes": 245760,
+      "identical_to_pixel_experiment": true
+    }
+  },
+  "native_libraries": {
+    "lib/arm64-v8a/libbenchmark.so": "527a766700b712efa96971cd99f0f0937987152bd3455a6fb9b17b128fcc5239",
+    "lib/x86_64/libbenchmark.so": "be0175c66c62532a49623cea817f299e09ea8abfd1694d836cd0263cd4339ee1"
+  },
+  "arm64_smoke": {
+    "format_version": 1,
+    "name": "Addition smoke",
+    "variant": "fp32",
+    "runtime_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
+    "target_abi": "arm64-v8a",
+    "cpu_target": "generic",
+    "entry_point": "module.add",
+    "fixture_id": "addition-v1",
+    "input_count": 2,
+    "input_shape": [
+      4
+    ],
+    "output_shape": [
+      4
+    ],
+    "input_dtype": "float32",
+    "output_dtype": "float32",
+    "model_sha256": "43f91256a78b1486537fc791bb2f4a2860ca41058cd3e0b7a9760c10e40cac69",
+    "compilation_settings": {
+      "compiler_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
+      "compiler_version": "IREE (https://iree.dev):\n  IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967\n  LLVM version 24.0.0git\n  Optimized build",
+      "source_mlir_sha256": "dc915406cbae76f2dbc12b62f3a1c604d4e94d1bad436bec192d39ebc9c50a00",
+      "flags": [
+        "--iree-hal-target-backends=llvm-cpu",
+        "--iree-llvmcpu-target-triple=aarch64-none-linux-android29",
+        "--iree-llvmcpu-target-cpu=generic"
+      ]
+    }
+  },
+  "asset_metadata": {
+    "model": "MMOCR DBNet ResNet18 FPNC ICDAR2015",
+    "source_version": "MMOCR v1.0.1",
+    "adapter": "inference-only; upstream inference-module checks are separate from dataset evaluation",
+    "checkpoint_url": "https://download.openmmlab.com/mmocr/textdet/dbnet/dbnet_resnet18_fpnc_1200e_icdar2015/dbnet_resnet18_fpnc_1200e_icdar2015_20220825_221614-7c0e94f2.pth",
+    "checkpoint_sha256": "7c0e94f2f52e014fa423f489e059640e10f765f3c34f38b80454d7b850174cfb",
+    "loaded_tensors": 143,
+    "excluded_training_branch_tensors": 15,
+    "image_url": "https://raw.githubusercontent.com/open-mmlab/mmocr/v1.0.1/demo/demo_text_det.jpg",
+    "image_sha256": "b3b83c612a0e05196b15ccf503563711267766cc6a47b5622c44e102ac4c6a92",
+    "original_hw": [
+      276,
+      460
+    ],
+    "resized_hw": [
+      192,
+      320
+    ],
+    "input_shape": [
+      1,
+      3,
+      192,
+      320
+    ],
+    "scale_xy": [
+      0.6956521739130435,
+      0.6956521739130435
+    ],
+    "precision": "float32",
+    "mask_threshold": 0.3,
+    "score_threshold": 0.3,
+    "unclip_ratio": 1.5,
+    "cpu": "Apple M1 Pro",
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "logical_cpus": 10,
+    "threads": 2,
+    "interop_threads": 1,
+    "opencv_threads": 1,
+    "mkldnn_enabled": true,
+    "versions": {
+      "torch": "2.8.0",
+      "torchvision": "0.23.0",
+      "numpy": "2.2.6",
+      "opencv-python": "4.12.0.88",
+      "iree-base-compiler": "3.11.0"
+    },
+    "warmups": 1,
+    "iterations": 3,
+    "profile_iterations": 1,
+    "timing_scope": "CPU warm inference; excludes downloads, model load and image decoding",
+    "profile_note": "Disjoint block inclusive times; profiler adds overhead. Use uninstrumented timing for latency.",
+    "accuracy_note": "Demo has no ground truth; no detection accuracy metric has been measured.",
+    "mobile_note": "Local development machine only; not mobile performance.",
+    "git_base_commit": "fadec4be8a5d4452e47c02ac2951f01fa6d6be3e",
+    "source_sha256": {
+      "dbnet.py": "f4d82d10905426c71911ccf95f2a45784a4d78a253de0d4ffdcc858cb6b647eb",
+      "profile_detector.py": "c131ae0df80c453e99ddfdb2117547bdaab8fe0f323414a5c2795922f3f1d8b0"
+    },
+    "created_utc": "2026-10-28T22:20:24.800339+00:00",
+    "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+    "reference_sha256": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085",
+    "fixture_id": "dbnet-small-v1"
+  }
+}
