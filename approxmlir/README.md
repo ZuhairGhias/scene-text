@@ -29,6 +29,7 @@ and the same weight names, and loads the same pretrained weights.
 | `iree_utils.py` | Shared helpers: export to StableHLO, compile with IREE, time, compare |
 | `run_precision.py` | Plain IREE: speed and output change for FP16 backbone stages |
 | `run_knob.py` | ApproxMLIR: swaps one stage for its FP16 version with function substitution |
+| `run_stacked.py` | ApproxMLIR: `precision_reduce` knobs on all four stages at once, one configuration per run |
 | `run_precision_reduce.py` | ApproxMLIR: lets `precision_reduce` generate the FP16 stage, compared with the hand-written one |
 
 ## Tool versions
@@ -178,6 +179,36 @@ run, so knob 0 varies by a few ms.
 - Converting all four stages would save roughly 130 ms (about 525 to 395 ms,
   1.33x) if the savings add up. That needs several knob functions in one
   module and is the next experiment.
+
+## S5: all four stages together (`run_stacked.py`)
+
+Every backbone stage is its own knob function, so one module carries four
+`precision_reduce` knobs. A configuration is four digits, stage 1 to 4
+(0 exact, 1 FP16, 2 FP16 with f32 accumulation). Whole detector, `img_5`,
+GH200 Grace CPU, IREE 3.13, `target-cpu=host`, December 9, 2026
+(`python approxmlir/run_stacked.py --device cpu`):
+
+| Config | Latency (ms) | Speedup | Max diff vs 0000 | Pixels changed |
+| --- | ---: | ---: | ---: | ---: |
+| 0000 | 538.38 | 1.00x | 0 | 0% |
+| 0110 | 444.09 | 1.21x | 9.33e-3 | 0% |
+| 1110 | 410.45 | 1.31x | 8.23e-3 | 0% |
+| 0111 | 410.40 | 1.31x | 1.18e-2 | 0% |
+| **1111** | **378.45** | **1.42x** | 1.18e-2 | 0% |
+| **2222** | 395.55 | 1.36x | **1.81e-3** | 0% |
+| 1221 | 400.74 | 1.34x | 5.58e-3 | 0% |
+| 2112 | 386.26 | 1.39x | 7.89e-3 | 0% |
+
+- All four stages in FP16 make the whole detector 1.42x faster on the Arm
+  CPU with no thresholded pixel changed on this image.
+- The single-stage savings above add up to about 1.33x; the combined run is
+  at least that. Part of the gap is run-to-run noise (this run's 0000 is
+  about 13 ms slower than the single-stage runs).
+- 2222 keeps 1.36x with about 6.5x less error than 1111, so FP32
+  accumulation is the first fallback if F1 drops too much.
+- The configurations form a speed/accuracy curve (1111, 2112, 1221, 2222)
+  for the F1-budget search. F1 on ICDAR 2015 for these configurations, and
+  timing on top of the PR #9 FP32 rewrite, are still to do.
 
 ## CUDA notes
 
