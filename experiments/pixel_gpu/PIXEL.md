@@ -1,6 +1,6 @@
 # Capture the original FP32 detector on a Pixel
 
-[Baseline dispatch timings](figures/baseline-dispatches.png) and [DBNet architecture](figures/dbnet-model.png) are separate Matplotlib figures. Run `python experiments/pixel_gpu/figures/plot.py` to regenerate both. The CSV contains the 94 GPU launches from inference 3 of the December 8 Pixel capture `baseline-20261208-231824`, sorted by command index. Labels follow the architecture in `approxmlir/dbnet_jax.py`.
+[Before and after dispatch timings](figures/dispatch-comparison.png) and [DBNet architecture](figures/dbnet-model.png) are separate Matplotlib figures. Run `python experiments/pixel_gpu/figures/plot.py` to regenerate both. The two CSV files contain inference 3 from the Pixel captures `baseline-20261208-231824` and `direct-20261209-163710`, sorted by command index. Labels follow the architecture in `approxmlir/dbnet_jax.py`.
 
 Run the commands from the repository root. Requirements are Python 3, Android platform-tools (adb), and an authorized Pixel 10 Pro. This uses the Android build of IREE's command-line benchmark. The earlier benchmark APK runs on the CPU. Both workflows use the same tracked input and PyTorch reference.
 

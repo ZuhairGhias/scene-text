@@ -16,32 +16,40 @@ STAGES = [
 
 
 def plot_dispatches():
-    with (HERE / "baseline-dispatches.csv").open() as stream:
-        rows = list(csv.DictReader(stream))
-    durations = [int(row["duration_ns"]) / 1_000_000 for row in rows]
-    fig, ax = plt.subplots(figsize=(11, 4.8))
-    fig.subplots_adjust(top=.76, bottom=.19, left=.08, right=.98)
-    fig.suptitle("Pixel 10 Pro: baseline DBNet GPU dispatches", x=.08,
-                 ha="left", weight="bold", fontsize=16)
-    for start, end, label, color in STAGES:
-        ax.bar(range(start, end + 1), durations[start:end + 1], width=.82, color=color)
-        ax.plot([start - .3, end + .3], [1.02, 1.02], transform=ax.get_xaxis_transform(),
-                clip_on=False, color=color, linewidth=2)
-        ax.text((start + end) / 2, 1.05, label, transform=ax.get_xaxis_transform(),
-                ha="center", fontsize=9)
-    labels = [(2, "Stem 7×7 conv", 7, .88), (52, "Stage 4 conv", 42, .72),
-              (68, "Neck smoothing conv", 59, .87), (86, "Head 3×3 conv", 77, .65),
-              (89, "First 2× upsampler", 76, .99), (92, "Final 2× upsampler", 78, 1.24)]
-    for i, name, x, y in labels:
-        ax.annotate(f"{name}\n#{i} · {durations[i]:.3f} ms", (i, durations[i]), (x, y),
-                    ha="center", fontsize=9, arrowprops={"arrowstyle": "-", "color": "#738391"})
-    ax.set(xlim=(-1, 94), ylim=(0, 1.34), xlabel="GPU launch in execution order",
-           ylabel="Reported GPU duration (ms)", xticks=list(range(0, 91, 10)))
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", alpha=.2)
-    fig.text(.08, .035, "One bar per launch in inference 3. Module boundaries inferred from execution order and tensor shapes.", fontsize=9)
-    fig.savefig(HERE / "baseline-dispatches.png", dpi=180)
+    fig, axes = plt.subplots(2, 1, figsize=(12, 8))
+    fig.subplots_adjust(top=.84, bottom=.21, left=.09, right=.98, hspace=.63)
+    fig.suptitle("DBNet on Pixel 10 Pro · before and after direct FP32 upsampling",
+                 x=.09, y=.975, ha="left", weight="bold", fontsize=17)
+    fig.text(.09, .916, "Third inference in each capture  |  Separate vertical scales  |  One bar per GPU launch", fontsize=10)
+    for ax, filename, title in zip(axes, ["baseline", "direct"], ["Before · original FP32", "After · direct FP32"]):
+        with (HERE / f"{filename}-dispatches.csv").open() as stream:
+            durations = [int(r["duration_ns"]) / 1e6 for r in csv.DictReader(stream)]
+        for start, stop, label, color in STAGES:
+            end = min(stop, len(durations) - 1)
+            ax.bar(range(start, end + 1), durations[start:end + 1], width=.82, color=color)
+            ax.plot([start-.3, end+.3], [1.015]*2, transform=ax.get_xaxis_transform(), clip_on=False, color=color)
+            ax.text((start+end)/2, 1.045, label, transform=ax.get_xaxis_transform(), ha="center", fontsize=9)
+        ax.set_title(f"{title}   |   {len(durations)} launches   |   upsampling region {sum(durations[87:]):.3f} ms",
+                     loc="left", pad=30, fontsize=12, weight="bold")
+        ax.set(xlim=(-1,94), ylim=(0,max(durations)*1.15), ylabel="Reported ms", xticks=range(0,91,10))
+        ax.spines[["top","right"]].set_visible(False)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", alpha=.2)
+        if filename == "baseline":
+            labels = [(89,"First upsampler",66,.79), (92,"Final upsampler",71,.95)]
+        else:
+            labels = [(2,"Stem convolution",12,.83), (58,"Stage 4 convolution",46,.54), (68,"Neck smoothing",64,.72), (83,"Layout transpose",79,.52)]
+        for i, name, x, fraction in labels:
+            ax.annotate(f"{name} · #{i}\n{durations[i]:.3f} ms", (i,durations[i]),
+                        (x,ax.get_ylim()[1]*fraction), ha="center", fontsize=9,
+                        arrowprops={"arrowstyle":"-", "color":"#738391"})
+    axes[1].set_xlabel("GPU launch in execution order")
+    steps = ["compute", "rearrange", "compute", "rearrange"]
+    tail = "     ".join(f"#{i} {step}: {durations[i]:.3f} ms" for i,step in enumerate(steps,87))
+    fig.text(.09,.105,"After · four launches in the upsampling region",weight="bold",fontsize=11)
+    fig.text(.09,.075,tail,fontsize=10)
+    fig.text(.09,.026,"An inconsistent timestamp elsewhere in the baseline capture limits absolute cross-capture comparisons.",fontsize=9)
+    fig.savefig(HERE / "dispatch-comparison.png", dpi=180)
     plt.close(fig)
 
 
