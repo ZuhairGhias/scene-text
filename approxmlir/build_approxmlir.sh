@@ -9,12 +9,14 @@
 #     module load cmake && pip3 install --user ninja
 #
 # The upstream repository does not build as checked in. This script applies
-# three fixes, each marked "Fix" below.
+# three fixes, each marked "Fix" below, and adds our precision_reduce
+# transform (S4, marked "Add").
 set -euo pipefail
 
 APPROXMLIR_COMMIT=2bb01c471951857b2cb97f9857d8bc2b9aa96a49  # April 23, 2026
 JOBS=${JOBS:-$(nproc)}
 ROOT="$PWD/approxMLIR"
+PATCHES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/patches"
 
 # Download one exact commit of a repository without its full history.
 fetch_commit() {  # arguments: folder, repository URL, commit
@@ -63,6 +65,16 @@ if ! grep -q MLIRRegisterAllDialects approx-opt/CMakeLists.txt; then
         approx-opt/CMakeLists.txt
 fi
 
+# Add: the precision_reduce transform, which generates the FP16 version of a
+# knob function (lib/approx/Passes/TransformApprox.cpp) plus its lit test.
+# Skipped if already applied, so the script can be rerun.
+if git apply --check "$PATCHES/precision_reduce.patch" 2>/dev/null; then
+    git apply "$PATCHES/precision_reduce.patch"
+elif ! git apply --reverse --check "$PATCHES/precision_reduce.patch" 2>/dev/null; then
+    echo "precision_reduce.patch does not apply to $ROOT" >&2
+    exit 1
+fi
+
 cmake -G Ninja -S . -B build \
     -DMLIR_DIR="$ROOT/llvm-project/build/lib/cmake/mlir" \
     -DLLVM_EXTERNAL_LIT="$ROOT/llvm-project/build/bin/llvm-lit" \
@@ -71,6 +83,7 @@ ninja -C build -j"$JOBS" approx-opt
 
 echo "== 4/4 Check the tool"
 "$ROOT/build/bin/approx-opt" --help | grep -E "emit-approx|transform-approx|finalize-approx"
+"$ROOT/llvm-project/build/bin/llvm-lit" -v "$ROOT/build/test/approxMLIR/precision_reduce.mlir"
 
 echo
 echo "Built: $ROOT/build/bin/approx-opt"

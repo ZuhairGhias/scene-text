@@ -1,0 +1,328 @@
+diff --git a/lib/approx/Passes/TransformApprox.cpp b/lib/approx/Passes/TransformApprox.cpp
+index 0d95799..37670ae 100644
+--- a/lib/approx/Passes/TransformApprox.cpp
++++ b/lib/approx/Passes/TransformApprox.cpp
+@@ -30,6 +30,8 @@
+ #include "mlir/IR/BuiltinTypes.h"
+ #include "mlir/IR/MLIRContext.h"
+ #include "mlir/IR/SymbolTable.h"
++#include "mlir/IR/TypeUtilities.h"
++#include "mlir/IR/Verifier.h"
+ #include "mlir/Interfaces/CallInterfaces.h"
+ #include "mlir/Interfaces/FunctionInterfaces.h"
+ #include "mlir/Support/LogicalResult.h"
+@@ -509,6 +511,229 @@ public:
+   }
+ };
+ 
++/**
++ * precision_reduce: generate a lower-precision copy of a knob region.
++ *
++ *   "approx.transform"() <{knob_val = K : i32, transform_type = "precision_reduce"}>
++ *
++ * Expects the same shape as func_substitute after pre-emit-transform: the
++ * transformOp sits next to a call to the exact function (__internal_<name>).
++ * Instead of looking up a hand-written approx_<name>_<K>, this pattern clones
++ * the callee and rewrites the clone to FP16, then points the call at it.
++ *
++ *   K = 0  exact (the transform is removed)
++ *   K = 1  every f32 value inside the function becomes f16, including
++ *          constants (weights) and the accumulators of convolutions/dots
++ *   K = 2  like K = 1, but stablehlo.convolution and stablehlo.dot_general
++ *          keep an f32 result (f16 inputs, f32 accumulation) followed by a
++ *          convert to f16
++ *
++ * The clone keeps the original f32 signature. Arguments are converted to f16
++ * on entry and results back to f32 before return, each behind a
++ * stablehlo.optimization_barrier so later passes cannot fold the casts into
++ * neighbouring ops (IREE otherwise miscompiles these boundaries).
++ */
++struct PrecisionReduce : public OpRewritePattern<approx::transformOp> {
++  using OpRewritePattern<approx::transformOp>::OpRewritePattern;
++
++private:
++  static Type lowerType(Type type, Type f32, Type f16) {
++    if (type == f32)
++      return f16;
++    if (auto tensorTy = dyn_cast<RankedTensorType>(type))
++      if (tensorTy.getElementType() == f32)
++        return tensorTy.clone(f16);
++    return type;
++  }
++
++  static Type withElementType(Type type, Type elementType) {
++    if (auto tensorTy = dyn_cast<RankedTensorType>(type))
++      return tensorTy.clone(elementType);
++    return elementType;
++  }
++
++  static Value barrier(OpBuilder &b, Location loc, Value v) {
++    return b.create<stablehlo::OptimizationBarrierOp>(
++                loc, TypeRange{v.getType()}, ValueRange{v})
++        ->getResult(0);
++  }
++
++  /// Rewrite a detached function in place. Returns failure (with a reason)
++  /// when the body contains something this transform does not handle.
++  static LogicalResult reduceToF16(func::FuncOp func, bool f32Accumulate,
++                                   std::string &reason) {
++    MLIRContext *ctx = func.getContext();
++    Type f32 = Float32Type::get(ctx);
++    Type f16 = Float16Type::get(ctx);
++    Block &entry = func.getBody().front();
++
++    // 1. Refuse bodies we cannot rewrite safely.
++    WalkResult check = func.walk([&](Operation *op) {
++      if (isa<CallOpInterface>(op)) {
++        reason = "the function calls another function; inline it first";
++        return WalkResult::interrupt();
++      }
++      if (isa<stablehlo::BitcastConvertOp>(op)) {
++        reason = "stablehlo.bitcast_convert depends on the bit width";
++        return WalkResult::interrupt();
++      }
++      for (NamedAttribute attr : op->getAttrs())
++        if (auto dense = dyn_cast<DenseResourceElementsAttr>(attr.getValue()))
++          if (dense.getType().getElementType() == f32) {
++            reason = "f32 constants stored as dense_resource are not supported";
++            return WalkResult::interrupt();
++          }
++      return WalkResult::advance();
++    });
++    if (check.wasInterrupted())
++      return failure();
++
++    // 2. Lower every f32 result, nested block argument and f32 constant.
++    func.walk([&](Operation *op) {
++      if (op == func.getOperation())
++        return;
++      for (OpResult result : op->getResults())
++        result.setType(lowerType(result.getType(), f32, f16));
++      for (Region &region : op->getRegions())
++        for (Block &block : region)
++          for (BlockArgument arg : block.getArguments())
++            arg.setType(lowerType(arg.getType(), f32, f16));
++      for (NamedAttribute attr : op->getAttrs()) {
++        auto dense = dyn_cast<DenseFPElementsAttr>(attr.getValue());
++        if (!dense || dense.getElementType() != f32)
++          continue;
++        DenseElementsAttr lowered =
++            dense.mapValues(f16, [](const APFloat &value) {
++              APFloat half = value;
++              bool losesInfo = false;
++              half.convert(APFloat::IEEEhalf(), APFloat::rmNearestTiesToEven,
++                           &losesInfo);
++              return half.bitcastToAPInt();
++            });
++        op->setAttr(attr.getName(), lowered);
++      }
++    });
++
++    OpBuilder b(ctx);
++
++    // 3. Optionally keep convolution / dot accumulation in f32.
++    if (f32Accumulate) {
++      SmallVector<Operation *> contractions;
++      func.walk([&](Operation *op) {
++        if (isa<stablehlo::ConvolutionOp, stablehlo::DotGeneralOp>(op))
++          contractions.push_back(op);
++      });
++      for (Operation *op : contractions) {
++        Value result = op->getResult(0);
++        Type lowered = result.getType();
++        if (getElementTypeOrSelf(lowered) != f16)
++          continue;
++        result.setType(withElementType(lowered, f32));
++        b.setInsertionPointAfter(op);
++        auto convert =
++            b.create<stablehlo::ConvertOp>(op->getLoc(), lowered, result);
++        result.replaceAllUsesExcept(convert.getResult(), convert);
++      }
++    }
++
++    // 4. f32 arguments enter as f16.
++    b.setInsertionPointToStart(&entry);
++    for (BlockArgument arg : entry.getArguments()) {
++      Type lowered = lowerType(arg.getType(), f32, f16);
++      if (lowered == arg.getType() || arg.use_empty())
++        continue;
++      auto convert = b.create<stablehlo::ConvertOp>(arg.getLoc(), lowered, arg);
++      Value inside = barrier(b, arg.getLoc(), convert.getResult());
++      arg.replaceAllUsesExcept(inside, convert);
++    }
++
++    // 5. Results leave as f32, matching the unchanged signature.
++    ArrayRef<Type> resultTypes = func.getFunctionType().getResults();
++    func.walk([&](func::ReturnOp ret) {
++      b.setInsertionPoint(ret);
++      for (OpOperand &operand : ret->getOpOperands()) {
++        Type wanted = resultTypes[operand.getOperandNumber()];
++        if (operand.get().getType() == wanted)
++          continue;
++        Value v = barrier(b, ret.getLoc(), operand.get());
++        operand.set(
++            b.create<stablehlo::ConvertOp>(ret.getLoc(), wanted, v).getResult());
++      }
++    });
++
++    if (failed(mlir::verify(func))) {
++      reason = "the rewritten function does not verify (see the error above)";
++      return failure();
++    }
++    return success();
++  }
++
++public:
++  LogicalResult matchAndRewrite(approx::transformOp transformOp,
++                                PatternRewriter &rewriter) const final {
++    if (transformOp.getTransformType() != "precision_reduce")
++      return failure();
++
++    int32_t knob = transformOp.getKnobVal();
++    if (knob == 0) {
++      rewriter.eraseOp(transformOp);
++      return success();
++    }
++    if (knob != 1 && knob != 2)
++      return transformOp.emitOpError(
++          "precision_reduce knob_val must be 0 (exact), 1 (f16) or 2 "
++          "(f16 with f32 accumulation)");
++
++    Operation *callOp = nullptr;
++    for (Operation &op : transformOp->getBlock()->getOperations())
++      if (isa<CallOpInterface>(op) && op.hasAttr("callee")) {
++        callOp = &op;
++        break;
++      }
++    if (!callOp)
++      return transformOp.emitOpError(
++          "precision_reduce requires a call op in the same block as "
++          "approx.transform (run pre-emit-transform with convert_to_call)");
++
++    auto calleeRef = callOp->getAttrOfType<FlatSymbolRefAttr>("callee");
++    auto module = transformOp->getParentOfType<ModuleOp>();
++    auto callee = module.lookupSymbol<func::FuncOp>(calleeRef.getAttr());
++    if (!callee || callee.isExternal())
++      return transformOp.emitOpError("precision_reduce: callee ")
++             << calleeRef << " is not a func.func with a body";
++
++    Operation *parentFunc = transformOp->getParentOp();
++    while (parentFunc && !isa<FunctionOpInterface>(parentFunc))
++      parentFunc = parentFunc->getParentOp();
++    std::string baseName =
++        parentFunc ? SymbolTable::getSymbolName(parentFunc).str()
++                   : calleeRef.getValue().str();
++    std::string newName = "approx_" + baseName + "_fp16_k" + std::to_string(knob);
++
++    // Reuse the copy if another call site already generated it.
++    auto reduced = module.lookupSymbol<func::FuncOp>(newName);
++    if (!reduced) {
++      func::FuncOp clone = callee.clone();
++      clone.setName(newName);
++      clone.setPrivate();
++      std::string reason;
++      if (failed(reduceToF16(clone, /*f32Accumulate=*/knob == 2, reason))) {
++        clone.erase();
++        return transformOp.emitOpError("precision_reduce: ") << reason;
++      }
++      rewriter.setInsertionPointAfter(callee);
++      rewriter.insert(clone);
++      reduced = clone;
++    }
++
++    rewriter.modifyOpInPlace(callOp, [&]() {
++      callOp->setAttr("callee", FlatSymbolRefAttr::get(reduced.getNameAttr()));
++    });
++    rewriter.eraseOp(transformOp);
++    return success();
++  }
++};
++
+ struct TransformApproxPass
+     : public impl::TransformApproxPassBase<TransformApproxPass> {
+   using TransformApproxPassBase::TransformApproxPassBase;
+@@ -518,9 +743,16 @@ struct TransformApproxPass
+     patterns.add<FunctionSubstitution>(&getContext());
+     patterns.add<LoopPerforation>(&getContext());
+     patterns.add<TaskSkipping>(&getContext());
++    patterns.add<PrecisionReduce>(&getContext());
+     GreedyRewriteConfig config;
+     config.setMaxIterations(1);
+     (void)(applyPatternsGreedily(getOperation(), std::move(patterns), config)); // apply the patterns to the operation
++    // precision_reduce reports why it could not apply; do not let the
++    // pipeline continue with the transform silently left in place.
++    getOperation()->walk([&](approx::transformOp op) {
++      if (op.getTransformType() == "precision_reduce")
++        signalPassFailure();
++    });
+   }
+ };
+ } // namespace
+diff --git a/test/approxMLIR/precision_reduce.mlir b/test/approxMLIR/precision_reduce.mlir
+new file mode 100644
+index 0000000..38a001b
+--- /dev/null
++++ b/test/approxMLIR/precision_reduce.mlir
+@@ -0,0 +1,62 @@
++// Tests for the precision_reduce transform: approx-opt generates the FP16
++// version of a knob function itself, so no hand-written approx_<name>_<k>.
++//
++// RUN: approx-opt %s --pre-emit-transform --emit-approx --emit-management --config-approx --transform-approx --finalize-approx > %t.k1
++// RUN: FileCheck %s --check-prefix=CALL1 < %t.k1
++// RUN: FileCheck %s --check-prefix=K1 < %t.k1
++// RUN: sed 's/knob_val = 1 : i32/knob_val = 2 : i32/' %s | approx-opt --pre-emit-transform --emit-approx --emit-management --config-approx --transform-approx --finalize-approx > %t.k2
++// RUN: FileCheck %s --check-prefix=K2 < %t.k2
++// RUN: sed 's/knob_val = 1 : i32/knob_val = 0 : i32/' %s | approx-opt --pre-emit-transform --emit-approx --emit-management --config-approx --transform-approx --finalize-approx | FileCheck %s --check-prefix=K0
++// RUN: sed 's/knob_val = 1 : i32/knob_val = 3 : i32/' %s | not approx-opt --pre-emit-transform --emit-approx --emit-management --config-approx --transform-approx --finalize-approx 2>&1 | FileCheck %s --check-prefix=BAD
++
++module {
++  "approx.util.annotation.convert_to_call"() <{func_name = "stage"}> : () -> ()
++  "approx.util.annotation.knob"() <{func_name = "stage"}> : () -> ()
++  "approx.util.annotation.transform"() <{func_name = "stage", transform_type = "precision_reduce", knob_val = 1 : i32}> : () -> ()
++
++  func.func @main(%x: tensor<1x4x8x8xf32>) -> tensor<1x4x8x8xf32> {
++    %0 = func.call @stage(%x) : (tensor<1x4x8x8xf32>) -> tensor<1x4x8x8xf32>
++    return %0 : tensor<1x4x8x8xf32>
++  }
++
++  // One conv + bias + ReLU block, the shape of a DBNet backbone layer.
++  func.func private @stage(%x: tensor<1x4x8x8xf32>) -> tensor<1x4x8x8xf32> {
++    %w = stablehlo.constant dense<5.000000e-01> : tensor<4x4x3x3xf32>
++    %b = stablehlo.constant dense<2.500000e-01> : tensor<1x4x8x8xf32>
++    %z = stablehlo.constant dense<0.000000e+00> : tensor<1x4x8x8xf32>
++    %c = stablehlo.convolution(%x, %w) dim_numbers = [b, f, 0, 1]x[o, i, 0, 1]->[b, f, 0, 1], window = {stride = [1, 1], pad = [[1, 1], [1, 1]]} {batch_group_count = 1 : i64, feature_group_count = 1 : i64} : (tensor<1x4x8x8xf32>, tensor<4x4x3x3xf32>) -> tensor<1x4x8x8xf32>
++    %a = stablehlo.add %c, %b : tensor<1x4x8x8xf32>
++    %r = stablehlo.maximum %a, %z : tensor<1x4x8x8xf32>
++    return %r : tensor<1x4x8x8xf32>
++  }
++}
++
++// The knob function now calls the generated FP16 copy.
++// CALL1: call @approx_stage_fp16_k1(
++
++// The copy keeps the f32 signature, casts at the edges, and is f16 inside.
++// K1-LABEL: func.func private @approx_stage_fp16_k1(
++// K1-SAME: tensor<1x4x8x8xf32>) -> tensor<1x4x8x8xf32>
++// K1: stablehlo.convert {{.*}} -> tensor<1x4x8x8xf16>
++// K1: stablehlo.optimization_barrier
++// K1-DAG: stablehlo.constant dense<5.000000e-01> : tensor<4x4x3x3xf16>
++// K1-DAG: stablehlo.constant dense<2.500000e-01> : tensor<1x4x8x8xf16>
++// K1: stablehlo.convolution{{.*}} -> tensor<1x4x8x8xf16>
++// K1: stablehlo.add {{.*}} : tensor<1x4x8x8xf16>
++// K1: stablehlo.maximum {{.*}} : tensor<1x4x8x8xf16>
++// K1: stablehlo.optimization_barrier
++// K1: stablehlo.convert {{.*}} -> tensor<1x4x8x8xf32>
++// K1: return
++
++// Knob 2: f16 inputs, f32 accumulation in the convolution, then f16 again.
++// K2-LABEL: func.func private @approx_stage_fp16_k2(
++// K2: stablehlo.convolution{{.*}}(tensor<1x4x8x8xf16>, tensor<4x4x3x3xf16>) -> tensor<1x4x8x8xf32>
++// K2-NEXT: stablehlo.convert {{.*}} -> tensor<1x4x8x8xf16>
++// K2: stablehlo.add {{.*}} : tensor<1x4x8x8xf16>
++
++// Knob 0 keeps the exact function and generates nothing.
++// K0-NOT: fp16
++// K0-NOT: xf16
++
++// Unsupported knob values are an error, not a silent no-op.
++// BAD: precision_reduce knob_val must be 0 (exact), 1 (f16) or 2
