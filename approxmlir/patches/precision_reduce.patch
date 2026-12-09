@@ -260,7 +260,7 @@ index 0d95799..37670ae 100644
  } // namespace
 diff --git a/test/approxMLIR/precision_reduce.mlir b/test/approxMLIR/precision_reduce.mlir
 new file mode 100644
-index 0000000..38a001b
+index 0000000..02f3463
 --- /dev/null
 +++ b/test/approxMLIR/precision_reduce.mlir
 @@ -0,0 +1,62 @@
@@ -303,10 +303,10 @@ index 0000000..38a001b
 +// The copy keeps the f32 signature, casts at the edges, and is f16 inside.
 +// K1-LABEL: func.func private @approx_stage_fp16_k1(
 +// K1-SAME: tensor<1x4x8x8xf32>) -> tensor<1x4x8x8xf32>
-+// K1: stablehlo.convert {{.*}} -> tensor<1x4x8x8xf16>
-+// K1: stablehlo.optimization_barrier
 +// K1-DAG: stablehlo.constant dense<5.000000e-01> : tensor<4x4x3x3xf16>
 +// K1-DAG: stablehlo.constant dense<2.500000e-01> : tensor<1x4x8x8xf16>
++// K1: stablehlo.convert {{.*}} -> tensor<1x4x8x8xf16>
++// K1: stablehlo.optimization_barrier
 +// K1: stablehlo.convolution{{.*}} -> tensor<1x4x8x8xf16>
 +// K1: stablehlo.add {{.*}} : tensor<1x4x8x8xf16>
 +// K1: stablehlo.maximum {{.*}} : tensor<1x4x8x8xf16>
