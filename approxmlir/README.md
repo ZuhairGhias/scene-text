@@ -21,13 +21,15 @@ and the same weight names, and loads the same pretrained weights.
 
 | File | Purpose |
 | --- | --- |
-| `build_approxmlir.sh` | Builds `approx-opt` from source, with three fixes the upstream repository needs |
+| `build_approxmlir.sh` | Builds `approx-opt` from source, with three fixes the upstream repository needs, and applies our `precision_reduce` patch |
+| `patches/precision_reduce.patch` | S4: new ApproxMLIR transform that generates the FP16 version of a knob function, plus a lit test |
 | `dbnet_jax.py` | DBNet (ResNet-18, FPNC, DB head) in JAX |
 | `convert_weights.py` | Saves the PyTorch checkpoint's weights as `.npz` for JAX |
 | `check_jax_port.py` | Checks JAX output against PyTorch on `img_5` and saves the prepared input |
 | `iree_utils.py` | Shared helpers: export to StableHLO, compile with IREE, time, compare |
 | `run_precision.py` | Plain IREE: speed and output change for FP16 backbone stages |
 | `run_knob.py` | ApproxMLIR: swaps one stage for its FP16 version with function substitution |
+| `run_precision_reduce.py` | ApproxMLIR: lets `precision_reduce` generate the FP16 stage, compared with the hand-written one |
 
 ## Tool versions
 
@@ -114,6 +116,49 @@ baseline itself is slow for a 4060. Before treating FP16 as the optimization,
 compare stock IREE against PyTorch on the same GPU (Z4/Z5) and profile the
 compiled dispatches (S3): the casts at each stage boundary may cost more than
 the FP16 convolutions save while stock IREE leaves the GPU underused.
+
+## S4: ApproxMLIR generates the FP16 stage (`precision_reduce`)
+
+`run_knob.py` needs an FP16 copy of the stage written by hand in JAX. The new
+`precision_reduce` transform (`patches/precision_reduce.patch`, in
+`lib/approx/Passes/TransformApprox.cpp`) removes that step. Given the knob
+function, `approx-opt` clones it, rewrites the copy and points the call at it:
+
+- every f32 value, constant (weights) and nested block argument becomes f16;
+- the copy keeps the f32 signature: arguments are converted to f16 on entry
+  and results back to f32 before return, each behind
+  `stablehlo.optimization_barrier`;
+- knob 0 keeps the exact function, knob 1 is FP16 throughout, knob 2 keeps
+  convolution and dot accumulation in f32 (f16 inputs, f32 result, then f16);
+- bodies it cannot rewrite safely (calls to other functions,
+  `bitcast_convert`, `dense_resource` constants) and other knob values are an
+  error, and the pass fails instead of leaving the transform in place.
+
+The lit test `test/approxMLIR/precision_reduce.mlir` covers knobs 0, 1 and 2,
+the redirected call and the error case (`llvm-lit -v
+build/test/approxMLIR/precision_reduce.mlir`, passes on the GH200 build).
+
+Whole detector, stage 3, `img_5` (1 x 3 x 736 x 1312), GH200 Grace CPU,
+IREE 3.13, `target-cpu=host`, December 9, 2026
+(`python approxmlir/run_precision_reduce.py --stage 3 --device cpu`):
+
+| Variant | Latency (ms) | Speedup | Max diff vs FP32 | Pixels changed |
+| --- | ---: | ---: | ---: | ---: |
+| knob 0: exact FP32 | 524.92 | 1.00x | 0 | 0% |
+| knob 1: generated FP16 | 485.14 | 1.08x | 6.35e-3 | 0% |
+| knob 2: generated FP16, f32 accumulation | 498.17 | 1.05x | 1.05e-3 | 0% |
+| manual: hand-written FP16 (`run_knob.py`) | 485.74 | 1.08x | 6.35e-3 | 0% |
+
+- The generated knob 1 matches the hand-written FP16 stage: same latency and
+  the same maximum difference, so the transform reproduces it without any
+  FP16 code written by hand.
+- Knob 2 has about 6x less error for a smaller speedup, which gives the tuner
+  a second accuracy point per stage.
+- The whole-detector speedup is smaller than the 1.78x stage-only speedup
+  from S3 because stage 3 is one part of the 525 ms. Converting more stages
+  is the next step (the Arm stage sweep in `T2_DECISION.md`).
+- "Pixels changed" is the share of probability-map pixels that cross the 0.3
+  threshold on this one image. It is not F1.
 
 ## CUDA notes
 
