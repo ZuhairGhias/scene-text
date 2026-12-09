@@ -160,6 +160,25 @@ IREE 3.13, `target-cpu=host`, December 9, 2026
 - "Pixels changed" is the share of probability-map pixels that cross the 0.3
   threshold on this one image. It is not F1.
 
+Same run for every stage (`--stage 1`, `2`, `4`; stage 3 from the table
+above). Latency saved is knob 0 minus the variant; each stage is its own
+run, so knob 0 varies by a few ms.
+
+| Stage | knob 0 (ms) | knob 1 saves | knob 1 max diff | knob 2 saves | knob 2 max diff | manual saves |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 535.57 | 30.2 ms (1.06x) | 5.44e-3 | 19.2 ms (1.04x) | 6.37e-4 | 33.4 ms |
+| 2 | 527.52 | 38.8 ms (1.08x) | 4.57e-3 | 23.2 ms (1.05x) | 8.39e-4 | 33.8 ms |
+| 3 | 524.92 | 39.8 ms (1.08x) | 6.35e-3 | 26.8 ms (1.05x) | 1.05e-3 | 39.2 ms |
+| 4 | 529.74 | 21.8 ms (1.04x) | 4.55e-3 | 7.9 ms (1.02x) | 5.22e-4 | 13.8 ms |
+
+- In every stage the generated knob 1 has exactly the hand-written stage's
+  maximum difference; latencies agree within run-to-run noise.
+- No stage changes any thresholded pixel on this image, with either knob.
+- Stages 2 and 3 save the most; stage 4 (smallest feature map) the least.
+- Converting all four stages would save roughly 130 ms (about 525 to 395 ms,
+  1.33x) if the savings add up. That needs several knob functions in one
+  module and is the next experiment.
+
 ## CUDA notes
 
 - **Casts need `optimization_barrier`.** Without it, an FP16 stage followed by
