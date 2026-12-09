@@ -40,3 +40,15 @@ Each output directory retains the benchmark JSON and FP32 probability map. The f
 | direct.vmfb | fd95de45da87b2f7293f96a065dac7f430ee2826255fc2401a374e2d2116053a |
 
 The Android runner includes the [mapped-buffer cache fix](runtime-flush.patch) used in the original captures. The release models are the measured builds. Source rebuilds can have different binary hashes.
+
+## Android runner source
+
+The project tracks IREE at commit `89ece87b89852100c0a4ac3d515e14842d090967` as the [third_party/iree](../../third_party/iree) Git submodule. The benchmark entry point is [tools/iree-benchmark-module-main.cc](https://github.com/iree-org/iree/blob/89ece87b89852100c0a4ac3d515e14842d090967/tools/iree-benchmark-module-main.cc#L1114). The local change applied to that source is [runtime-flush.patch](runtime-flush.patch).
+
+To **read** the source in a new checkout, run `git submodule update --init --depth 1 third_party/iree` from the repository root. To **build** the CLI on Linux or WSL, use Bash, Git, tar, patch, CMake, Make, a host C/C++ compiler and Android NDK r27c. Set `ANDROID_NDK_HOME` to the NDK directory and run:
+
+```sh
+bash experiments/pixel_gpu/build_pixel_runner.sh
+```
+
+The [build script](build_pixel_runner.sh) checks out IREE's pinned FlatCC, Google Benchmark and Vulkan-Headers sources, applies the cache patch to a build copy, builds the host code generators and cross-compiles the arm64 Vulkan executable. To profile with your build, pass `--runner artifacts/pixel-runner-build/android/tools/iree-benchmark-module` to `pixel.py`. The release checksum above identifies the published binary; toolchain and link settings can affect rebuild hashes.
