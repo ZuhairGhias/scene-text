@@ -1,0 +1,310 @@
+{
+  "results/stage3_fullsize_2026-12-09/assembly-summary.json": {
+    "bytes": 244,
+    "sha256": "e7063028c5131fe533ed8014faaa5048557adf4d9ee43aae5bc143bed59d43a5"
+  },
+  "results/stage3_fullsize_2026-12-09/compile-fullfp16.log": {
+    "bytes": 96,
+    "sha256": "225cc4630f77def1d96deb91d7ecdc093285569e1c27c2402bbab60741ccad63"
+  },
+  "results/stage3_fullsize_2026-12-09/device-info.txt": {
+    "bytes": 2632,
+    "sha256": "34d941a64942c9398dffa7f8a61b8882647f3d53f2f83e9b2fc5af2e89e41c5f"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/generic-0-a.json": {
+    "bytes": 7113,
+    "sha256": "875706873ed0c674ada9f3b47dab27c5c7acc85f16c1417f06c728830497e6cd"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/generic-0-a.log": {
+    "bytes": 2147,
+    "sha256": "588f09604f36490def9b296233cf3d37def2c1b5b3be388f1d7e9780c7e54853"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/generic-0-b.json": {
+    "bytes": 7111,
+    "sha256": "472701b16f974eb92d71f352054a2a1c67f127901c7ecd5b51e913178d540bd8"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/generic-0-b.log": {
+    "bytes": 2147,
+    "sha256": "b25820496e281060152e1647c5103c45dd4bfb47e4691c9d4c88a48b49b6d172"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/generic-1-a.json": {
+    "bytes": 7111,
+    "sha256": "cde6cee0f1edb26654fc31f72143c2a36d075e2f2d0eeb0eab943957eb0c6358"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/generic-1-a.log": {
+    "bytes": 2151,
+    "sha256": "c49d0423b2c46c4fe1e26e05fe88a976b61f319f0c0ef8fd2397e595aacbbef9"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/generic-1-b.json": {
+    "bytes": 7110,
+    "sha256": "ad4846e171301c19ffa047ea117aecc08d025dac8ae366dd1a238e67b0175538"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/generic-1-b.log": {
+    "bytes": 2151,
+    "sha256": "be42af9352610f4ec6e4a19f688175166f5e2e74944ba0ccf94eaaa0e46533a3"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/input.npy": {
+    "bytes": 11587712,
+    "sha256": "d2191cfce498fdcb02fc6241e975a811b46d482340c48d026a318734b1517ffb"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/knob0-output.npy": {
+    "bytes": 3862656,
+    "sha256": "19a7b5a3d663738bc301d88d7f4e915dc95abe036109eb0aa9240445fcce332f"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/knob0.vmfb": {
+    "bytes": 48824415,
+    "sha256": "02dd4c866eab844f87b02fc3bf94f6d9fe9269ccfde06677cb7c780dbf9a25fb"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/knob0_fullfp16.vmfb": {
+    "bytes": 48824839,
+    "sha256": "ea7a8ef874c0b5d3b55bba7775f2f60db1791a7fa8433acd70e7a3cda1389a10"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/knob1-output.npy": {
+    "bytes": 3862656,
+    "sha256": "8f906eb0af0f5caf9315c4290f23242cc2e49ee3de724440c492a3e93dc23d79"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/knob1.vmfb": {
+    "bytes": 44634439,
+    "sha256": "933fa903e4e2eacad348ff8149adb5ec9a4aa401bdefdedb8fb06f92eea7184f"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/knob1_fullfp16.vmfb": {
+    "bytes": 44627943,
+    "sha256": "4720b340a7b5b9745cf01485fa45417c51cae6418d83e4a43b7fc68074495594"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-0-a.json": {
+    "bytes": 4772,
+    "sha256": "9a70e19f9c9ec705f90eab5561d59360d97a402650e8d18466990a1647f5d917"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-0-a.log": {
+    "bytes": 1602,
+    "sha256": "68b9f62a755bb8217185bcd55aeab5be34501bd50cc6cbab17a55d0f341fab1d"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-0-b.json": {
+    "bytes": 4770,
+    "sha256": "643f58c7ae67fe88966660ff2f1011cb5aa05db2e6d7252b552188af77e4598c"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-0-b.log": {
+    "bytes": 1605,
+    "sha256": "1056538eb727d0e62677e5c5c1e4d5fdd4ff425aafcd5880800cfc65d5bf53e8"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-1-a.json": {
+    "bytes": 4772,
+    "sha256": "5a8508ab5ebe236a58bbc7a3e5ae0b7cec826586cf6d59b73135f2360af0b2e2"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-1-a.log": {
+    "bytes": 1605,
+    "sha256": "667122ba5d531260d8e7ca61c1512cf23c943f9c47ca1c84afba100495eadebb"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-1-b.json": {
+    "bytes": 4772,
+    "sha256": "478f4ed4c7109fa916e8e36847f70202174555f1dc0df6e60abe525bd90ab2ed"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-1-b.log": {
+    "bytes": 1605,
+    "sha256": "0f7dde766fd7b3486ee2070449802032a5cbb24418d6d48e1b3e5d20c8e5122f"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-knob0-output.npy": {
+    "bytes": 3862656,
+    "sha256": "19a7b5a3d663738bc301d88d7f4e915dc95abe036109eb0aa9240445fcce332f"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-knob1-output.npy": {
+    "bytes": 3862656,
+    "sha256": "f900fee635121980a89ab0151b5a37f33619b0a265918bd223e06657a0fc62a7"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/native-progress.log": {
+    "bytes": 308,
+    "sha256": "37707718fddcc1a35da8e052a7cb205aa442034fea7bbc30cff4fe45e3f76abe"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/pilot-fp32.json": {
+    "bytes": 930,
+    "sha256": "155b092bd9e3c1dd9d22b07bb9cdf3f778c50f6377ba9df6777394ffdc1030c6"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/progress.log": {
+    "bytes": 308,
+    "sha256": "12b19fc1c1a842c0cc0c1bb85b1130e61b73dfb57157bbed979b104a612720c0"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/run-generic.sh": {
+    "bytes": 557,
+    "sha256": "8119895d50d5a947c1f09838f70eb284b7890d2b4588a8dc2ebcf3bd69cfcd36"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209/run-native.sh": {
+    "bytes": 577,
+    "sha256": "8da2fca0db5fd64cbb3549df2467ac853af8b45b3aeef21bde7ef62e9b535db1"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/generic-0-a.json": {
+    "bytes": 7113,
+    "sha256": "875706873ed0c674ada9f3b47dab27c5c7acc85f16c1417f06c728830497e6cd"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/generic-0-a.log": {
+    "bytes": 2147,
+    "sha256": "588f09604f36490def9b296233cf3d37def2c1b5b3be388f1d7e9780c7e54853"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/generic-0-b.json": {
+    "bytes": 7111,
+    "sha256": "472701b16f974eb92d71f352054a2a1c67f127901c7ecd5b51e913178d540bd8"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/generic-0-b.log": {
+    "bytes": 2147,
+    "sha256": "b25820496e281060152e1647c5103c45dd4bfb47e4691c9d4c88a48b49b6d172"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/generic-1-a.json": {
+    "bytes": 7111,
+    "sha256": "cde6cee0f1edb26654fc31f72143c2a36d075e2f2d0eeb0eab943957eb0c6358"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/generic-1-a.log": {
+    "bytes": 2151,
+    "sha256": "c49d0423b2c46c4fe1e26e05fe88a976b61f319f0c0ef8fd2397e595aacbbef9"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/generic-1-b.json": {
+    "bytes": 7110,
+    "sha256": "ad4846e171301c19ffa047ea117aecc08d025dac8ae366dd1a238e67b0175538"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/generic-1-b.log": {
+    "bytes": 2151,
+    "sha256": "be42af9352610f4ec6e4a19f688175166f5e2e74944ba0ccf94eaaa0e46533a3"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/input.npy": {
+    "bytes": 11587712,
+    "sha256": "d2191cfce498fdcb02fc6241e975a811b46d482340c48d026a318734b1517ffb"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/knob0-output.npy": {
+    "bytes": 3862656,
+    "sha256": "19a7b5a3d663738bc301d88d7f4e915dc95abe036109eb0aa9240445fcce332f"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/knob0.vmfb": {
+    "bytes": 48824415,
+    "sha256": "02dd4c866eab844f87b02fc3bf94f6d9fe9269ccfde06677cb7c780dbf9a25fb"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/knob1-output.npy": {
+    "bytes": 3862656,
+    "sha256": "8f906eb0af0f5caf9315c4290f23242cc2e49ee3de724440c492a3e93dc23d79"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/knob1.vmfb": {
+    "bytes": 44634439,
+    "sha256": "933fa903e4e2eacad348ff8149adb5ec9a4aa401bdefdedb8fb06f92eea7184f"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/pilot-fp32.json": {
+    "bytes": 930,
+    "sha256": "155b092bd9e3c1dd9d22b07bb9cdf3f778c50f6377ba9df6777394ffdc1030c6"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/progress.log": {
+    "bytes": 308,
+    "sha256": "12b19fc1c1a842c0cc0c1bb85b1130e61b73dfb57157bbed979b104a612720c0"
+  },
+  "results/stage3_fullsize_2026-12-09/emulator-evidence/run-generic.sh": {
+    "bytes": 557,
+    "sha256": "8119895d50d5a947c1f09838f70eb284b7890d2b4588a8dc2ebcf3bd69cfcd36"
+  },
+  "results/stage3_fullsize_2026-12-09/input.npy": {
+    "bytes": 11587712,
+    "sha256": "d2191cfce498fdcb02fc6241e975a811b46d482340c48d026a318734b1517ffb"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0-output.npy": {
+    "bytes": 3862656,
+    "sha256": "19a7b5a3d663738bc301d88d7f4e915dc95abe036109eb0aa9240445fcce332f"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0.vmfb": {
+    "bytes": 48824415,
+    "sha256": "02dd4c866eab844f87b02fc3bf94f6d9fe9269ccfde06677cb7c780dbf9a25fb"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0_compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0_compile_command.json": {
+    "bytes": 662,
+    "sha256": "b33a75c1f60cabd36c56f5f787401beaf81b1cce67f4ade8fc18caedebff664a"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0_executables/module_module_linked_embedded_elf_arm_64.s": {
+    "bytes": 583804,
+    "sha256": "3b3bb55d3b5ae59a7ef22882c54739559104b52c5d7e2066646e0ffae9dd7343"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0_fullfp16.vmfb": {
+    "bytes": 48824839,
+    "sha256": "ea7a8ef874c0b5d3b55bba7775f2f60db1791a7fa8433acd70e7a3cda1389a10"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0_fullfp16_compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0_fullfp16_compile_command.json": {
+    "bytes": 730,
+    "sha256": "c125a35f142f423b5dc5a8309a4791d92f3c4ae8837709442992c4321188df39"
+  },
+  "results/stage3_fullsize_2026-12-09/knob0_fullfp16_executables/module_module_linked_embedded_elf_arm_64.s": {
+    "bytes": 584659,
+    "sha256": "e0258a93c44e140a6a7f10c64562e6245cecdd0d3cbf8fbead143d3a42b75e71"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1-output.npy": {
+    "bytes": 3862656,
+    "sha256": "8f906eb0af0f5caf9315c4290f23242cc2e49ee3de724440c492a3e93dc23d79"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1.vmfb": {
+    "bytes": 44634439,
+    "sha256": "933fa903e4e2eacad348ff8149adb5ec9a4aa401bdefdedb8fb06f92eea7184f"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1_compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1_compile_command.json": {
+    "bytes": 662,
+    "sha256": "e3ec308344b2f9e2a695e94fc9ce5738a8561d4c41956ac88918f1bd60690d8e"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1_executables/module_module_linked_embedded_elf_arm_64.s": {
+    "bytes": 609995,
+    "sha256": "744b85824ef7847f48ed20b5132de5a6521d7763afceff80378b63ef8d5be26e"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1_fullfp16.vmfb": {
+    "bytes": 44627943,
+    "sha256": "4720b340a7b5b9745cf01485fa45417c51cae6418d83e4a43b7fc68074495594"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1_fullfp16_compile.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1_fullfp16_compile_command.json": {
+    "bytes": 730,
+    "sha256": "80c9d064ca29f9e86386676441130f36a7d8d77efb30d004fac2db22d3147c49"
+  },
+  "results/stage3_fullsize_2026-12-09/knob1_fullfp16_executables/module_module_linked_embedded_elf_arm_64.s": {
+    "bytes": 574674,
+    "sha256": "5aeab17f998cae0eea4e2d8bbf7bdd2a78e7feebf04173c9b84d9cfa53e80fe7"
+  },
+  "results/stage3_fullsize_2026-12-09/manifest.json": {
+    "bytes": 614,
+    "sha256": "0713506858936c6464680bdeb2a56943cfd5da1552f560e8e3ba322953be574a"
+  },
+  "results/stage3_fullsize_2026-12-09/output-comparison.json": {
+    "bytes": 229,
+    "sha256": "86eccc44e0ff9493aaa2492aac91e786aec9cfdd2d7a358b5687efc9859ee8dd"
+  },
+  "results/stage3_fullsize_2026-12-09/pilot-fp32.json": {
+    "bytes": 930,
+    "sha256": "155b092bd9e3c1dd9d22b07bb9cdf3f778c50f6377ba9df6777394ffdc1030c6"
+  },
+  "results/stage3_fullsize_2026-12-09/prepare.log": {
+    "bytes": 215,
+    "sha256": "47716f0834629d38adaa394cc6c16bc51f041b0fe51e8c95f3d77473d55c0cd1"
+  },
+  "results/stage3_fullsize_2026-12-09/prepare.py": {
+    "bytes": 2856,
+    "sha256": "abdcb27be448dcf5f8d7cdf2629e2bb54390a6aa35b13a5ca0bb5aa2d9ac11e6"
+  },
+  "results/stage3_fullsize_2026-12-09/previous-stage3-assembly-summary.json": {
+    "bytes": 88,
+    "sha256": "b6ed8ac34e1d010359293aea3ce6a2f0eab4d21482112d03aade198daa89a087"
+  },
+  "results/stage3_fullsize_2026-12-09/previous-stage3-disassembly.txt": {
+    "bytes": 590776,
+    "sha256": "bca40f645eee7002ff1a79a9e2a8f8b2d4462b7e653cd885a5f559c72e932031"
+  },
+  "results/stage3_fullsize_2026-12-09/run-generic.sh": {
+    "bytes": 557,
+    "sha256": "8119895d50d5a947c1f09838f70eb284b7890d2b4588a8dc2ebcf3bd69cfcd36"
+  },
+  "results/stage3_fullsize_2026-12-09/run-native.sh": {
+    "bytes": 577,
+    "sha256": "8da2fca0db5fd64cbb3549df2467ac853af8b45b3aeef21bde7ef62e9b535db1"
+  }
+}

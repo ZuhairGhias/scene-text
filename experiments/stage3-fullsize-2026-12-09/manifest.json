@@ -1,0 +1,27 @@
+{
+  "input": "mini_icdar2015/test/img_2.jpg; teammate img_5 unavailable locally",
+  "preprocessing": {
+    "original_hw": [
+      720,
+      1280
+    ],
+    "resized_hw": [
+      736,
+      1308
+    ],
+    "input_shape": [
+      1,
+      3,
+      736,
+      1312
+    ],
+    "scale_xy": [
+      1.021875,
+      1.0222222222222221
+    ]
+  },
+  "image_sha256": "843a4fa6497b9ab94b63af825211b1c1ef579a8e98db3768d03a8f6c970f9a45",
+  "input_sha256": "d2191cfce498fdcb02fc6241e975a811b46d482340c48d026a318734b1517ffb",
+  "stage": 3,
+  "weights_sha256": "1e79066706128139df24c5df2972a9894eabc547f00df92e947c8ad2bfcc36c8"
+}

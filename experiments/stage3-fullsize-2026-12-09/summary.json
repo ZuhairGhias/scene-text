@@ -1,0 +1,279 @@
+{
+  "scope": "Whole DBNet with stage 3 exact or ApproxMLIR FP16; not whole-model FP16",
+  "input": {
+    "input": "mini_icdar2015/test/img_2.jpg; teammate img_5 unavailable locally",
+    "preprocessing": {
+      "original_hw": [
+        720,
+        1280
+      ],
+      "resized_hw": [
+        736,
+        1308
+      ],
+      "input_shape": [
+        1,
+        3,
+        736,
+        1312
+      ],
+      "scale_xy": [
+        1.021875,
+        1.0222222222222221
+      ]
+    },
+    "image_sha256": "843a4fa6497b9ab94b63af825211b1c1ef579a8e98db3768d03a8f6c970f9a45",
+    "input_sha256": "d2191cfce498fdcb02fc6241e975a811b46d482340c48d026a318734b1517ffb",
+    "stage": 3,
+    "weights_sha256": "1e79066706128139df24c5df2972a9894eabc547f00df92e947c8ad2bfcc36c8"
+  },
+  "compiler_runtime_revision": "89ece87b89852100c0a4ac3d515e14842d090967",
+  "workers": 2,
+  "sessions": {
+    "generic-0-a": {
+      "count": 10,
+      "median_ms": 9428.986233500013,
+      "mean_ms": 9494.572150300002,
+      "sample_stddev_ms": 163.61551497278805,
+      "min_ms": 9376.201212000013,
+      "max_ms": 9857.395129999986,
+      "p95_nearest_rank_ms": 9857.395129999986,
+      "reciprocal_median_inferences_per_second": 0.10605594018656266
+    },
+    "generic-0-b": {
+      "count": 10,
+      "median_ms": 9381.215192500065,
+      "mean_ms": 9400.725108500035,
+      "sample_stddev_ms": 66.23628512136487,
+      "min_ms": 9333.245420999901,
+      "max_ms": 9548.004629000046,
+      "p95_nearest_rank_ms": 9548.004629000046,
+      "reciprocal_median_inferences_per_second": 0.1065959984373307
+    },
+    "generic-1-a": {
+      "count": 10,
+      "median_ms": 9776.433420999865,
+      "mean_ms": 11855.746238599942,
+      "sample_stddev_ms": 6563.327362146717,
+      "min_ms": 9637.785170000028,
+      "max_ms": 30533.36126399995,
+      "p95_nearest_rank_ms": 30533.36126399995,
+      "reciprocal_median_inferences_per_second": 0.10228679078936816
+    },
+    "generic-1-b": {
+      "count": 10,
+      "median_ms": 9722.606775999964,
+      "mean_ms": 11389.725742999997,
+      "sample_stddev_ms": 3792.3734726845764,
+      "min_ms": 9638.209088000054,
+      "max_ms": 20917.485343000066,
+      "p95_nearest_rank_ms": 20917.485343000066,
+      "reciprocal_median_inferences_per_second": 0.10285307459605149
+    },
+    "native-0-a": {
+      "count": 5,
+      "median_ms": 9495.092630000045,
+      "mean_ms": 10837.86375499999,
+      "sample_stddev_ms": 3042.934590238926,
+      "min_ms": 9400.594670999908,
+      "max_ms": 16280.361757000037,
+      "p95_nearest_rank_ms": 16280.361757000037,
+      "reciprocal_median_inferences_per_second": 0.10531756128849849
+    },
+    "native-0-b": {
+      "count": 5,
+      "median_ms": 33729.3846839998,
+      "mean_ms": 24944.694328599962,
+      "sample_stddev_ms": 12674.701597309659,
+      "min_ms": 9358.470088000104,
+      "max_ms": 34905.316642000114,
+      "p95_nearest_rank_ms": 34905.316642000114,
+      "reciprocal_median_inferences_per_second": 0.029647739185540783
+    },
+    "native-1-a": {
+      "count": 5,
+      "median_ms": 32735.681639999937,
+      "mean_ms": 31875.503606599978,
+      "sample_stddev_ms": 1573.3958824528975,
+      "min_ms": 29916.21418099999,
+      "max_ms": 33221.86713999986,
+      "p95_nearest_rank_ms": 33221.86713999986,
+      "reciprocal_median_inferences_per_second": 0.030547706658354525
+    },
+    "native-1-b": {
+      "count": 5,
+      "median_ms": 28925.49026400002,
+      "mean_ms": 22102.870760599944,
+      "sample_stddev_ms": 12112.374318367394,
+      "min_ms": 8870.706170999938,
+      "max_ms": 32122.47172399998,
+      "p95_nearest_rank_ms": 32122.47172399998,
+      "reciprocal_median_inferences_per_second": 0.034571583432920286
+    }
+  },
+  "pooled": {
+    "generic-0": {
+      "count": 20,
+      "median_ms": 9414.130296000081,
+      "mean_ms": 9447.648629400019,
+      "sample_stddev_ms": 130.6767559026204,
+      "min_ms": 9333.245420999901,
+      "max_ms": 9857.395129999986,
+      "p95_nearest_rank_ms": 9731.864670999983,
+      "reciprocal_median_inferences_per_second": 0.10622330141583919
+    },
+    "generic-1": {
+      "count": 20,
+      "median_ms": 9745.958108999957,
+      "mean_ms": 11622.73599079997,
+      "sample_stddev_ms": 5222.522777571578,
+      "min_ms": 9637.785170000028,
+      "max_ms": 30533.36126399995,
+      "p95_nearest_rank_ms": 20917.485343000066,
+      "reciprocal_median_inferences_per_second": 0.10260663844599789
+    },
+    "native-0": {
+      "count": 10,
+      "median_ms": 11234.38656749994,
+      "mean_ms": 17891.279041799975,
+      "sample_stddev_ms": 11436.475360713697,
+      "min_ms": 9358.470088000104,
+      "max_ms": 34905.316642000114,
+      "p95_nearest_rank_ms": 34905.316642000114,
+      "reciprocal_median_inferences_per_second": 0.08901242573340935
+    },
+    "native-1": {
+      "count": 10,
+      "median_ms": 31047.400285999967,
+      "mean_ms": 26989.18718359996,
+      "sample_stddev_ms": 9635.015001899523,
+      "min_ms": 8870.706170999938,
+      "max_ms": 33221.86713999986,
+      "p95_nearest_rank_ms": 33221.86713999986,
+      "reciprocal_median_inferences_per_second": 0.03220881590047088
+    }
+  },
+  "outputs": {
+    "generic": {
+      "shape": [
+        1,
+        736,
+        1312
+      ],
+      "finite": true,
+      "max_abs_difference": 0.011523425579071045,
+      "mean_abs_difference": 4.59270313513116e-06,
+      "threshold_pixel_changes": 6,
+      "allclose_rtol_atol_1e4": false
+    },
+    "native": {
+      "shape": [
+        1,
+        736,
+        1312
+      ],
+      "finite": true,
+      "max_abs_difference": 0.011877894401550293,
+      "mean_abs_difference": 4.267062649887521e-06,
+      "threshold_pixel_changes": 3,
+      "allclose_rtol_atol_1e4": false
+    },
+    "fp32_feature_effect": {
+      "shape": [
+        1,
+        736,
+        1312
+      ],
+      "finite": true,
+      "max_abs_difference": 0.0,
+      "mean_abs_difference": 0.0,
+      "threshold_pixel_changes": 0,
+      "allclose_rtol_atol_1e4": true
+    },
+    "fp16_feature_effect": {
+      "shape": [
+        1,
+        736,
+        1312
+      ],
+      "finite": true,
+      "max_abs_difference": 0.004302233457565308,
+      "mean_abs_difference": 2.1935445602139225e-06,
+      "threshold_pixel_changes": 3,
+      "allclose_rtol_atol_1e4": false
+    }
+  },
+  "assembly": {
+    "generic-0": {
+      "half_arithmetic_instruction_sites": 0,
+      "fcvtl_sites": 0,
+      "fcvtn_sites": 0,
+      "half_arithmetic_examples": []
+    },
+    "generic-1": {
+      "half_arithmetic_instruction_sites": 0,
+      "fcvtl_sites": 561,
+      "fcvtn_sites": 365,
+      "half_arithmetic_examples": []
+    },
+    "native-0": {
+      "half_arithmetic_instruction_sites": 0,
+      "fcvtl_sites": 0,
+      "fcvtn_sites": 0,
+      "half_arithmetic_examples": []
+    },
+    "native-1": {
+      "half_arithmetic_instruction_sites": 107,
+      "fcvtl_sites": 1,
+      "fcvtn_sites": 1,
+      "half_arithmetic_examples": [
+        "fmla\tv1.8h, v3.8h, v4.h[0]",
+        "fmla\tv1.8h, v3.8h, v4.h[1]",
+        "fmla\tv1.8h, v3.8h, v4.h[2]",
+        "fmla\tv1.8h, v3.8h, v4.h[3]"
+      ]
+    },
+    "previous_small_stage3": {
+      "half_arithmetic_instruction_sites": 0,
+      "fcvtl_sites": 982,
+      "fcvtn_sites": 608
+    }
+  },
+  "artifacts": {
+    "knob0.vmfb": {
+      "bytes": 48824415,
+      "sha256": "02dd4c866eab844f87b02fc3bf94f6d9fe9269ccfde06677cb7c780dbf9a25fb"
+    },
+    "knob1.vmfb": {
+      "bytes": 44634439,
+      "sha256": "933fa903e4e2eacad348ff8149adb5ec9a4aa401bdefdedb8fb06f92eea7184f"
+    },
+    "knob0_fullfp16.vmfb": {
+      "bytes": 48824839,
+      "sha256": "ea7a8ef874c0b5d3b55bba7775f2f60db1791a7fa8433acd70e7a3cda1389a10"
+    },
+    "knob1_fullfp16.vmfb": {
+      "bytes": 44627943,
+      "sha256": "4720b340a7b5b9745cf01485fa45417c51cae6418d83e4a43b7fc68074495594"
+    }
+  },
+  "generic_latency_increase_percent": 3.5247845798444644,
+  "memory": {
+    "measurement_limit": "Sparse diagnostic snapshots, not per-variant peak RSS or allocator profiling; no measured RAM saving claim. Snapshots transcribed from tool outputs during the run.",
+    "guest_memtotal_kib": 2009436,
+    "guest_available_kib_observed_range": [
+      120748,
+      635476
+    ],
+    "generic_fp16_process_rss_kib_snapshot": 244624,
+    "native_fp16_process_rss_kib_snapshots": [
+      142892,
+      245680
+    ],
+    "host_core_placement": "Unrecorded; same P/E tier cannot be established",
+    "input_float32_bytes": 11587584,
+    "output_float32_bytes": 3862528
+  },
+  "raw_evidence_local_path": "results/stage3_fullsize_2026-12-09/emulator-evidence/dbnet-fullsize-20261209",
+  "native_pooled_warning": "Descriptive only: severe session drift in FP32 control prevents causal feature comparison."
+}
