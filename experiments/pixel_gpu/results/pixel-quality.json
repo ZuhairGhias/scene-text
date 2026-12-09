@@ -1,0 +1,64 @@
+{
+  "direct_fp32": {
+    "model_pair": [
+      "98bed287f0d010265a8bd2fe52752886f827d46a185cf7caeb8d2fe7ef6c492f",
+      "fd95de45da87b2f7293f96a065dac7f430ee2826255fc2401a374e2d2116053a"
+    ],
+    "input_archive_sha256": "ab244ff3021cc52c0e9df8a17b219f86e8ba4aa420cc9ceb21cba7d9555ee1a4",
+    "runner_sha256": "43f1867834939e346c821883b22da9fadf76218a2510a72291085e7663e8102d",
+    "images": 500,
+    "pixels": 30720000,
+    "bitwise_equal_maps": 500,
+    "max_abs": 0.0,
+    "mask_flips": 0,
+    "unpaired_boxes": 0,
+    "changed_matched_box_coordinates": 0,
+    "changed_box_confidence_threshold_decisions": 0,
+    "control_box_count": 821,
+    "candidate_box_count": 821,
+    "control_scores": {
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "hmean": 0.24752111641571795
+    },
+    "candidate_scores": {
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "hmean": 0.24752111641571795
+    },
+    "reference_archive": "outputs-500-018e5223e84049d58dc5107595382769.tar",
+    "candidate_archive": "outputs-500-018e5223e84049d58dc5107595382769.tar",
+    "scope": "320x192 Pixel 10 Pro Vulkan, ICDAR 2015 frozen test set"
+  },
+  "approxmlir_mixed": {
+    "model_pair": [
+      "b2f29e8bef5749c8ab734c34cf7457de30503bb258fbfc3f836b4e997226589e",
+      "3e1d0e222b65b4ff03340412aa2d147ae5d4f43c1c07e28d5aff4c4e4756e327"
+    ],
+    "input_archive_sha256": "ab244ff3021cc52c0e9df8a17b219f86e8ba4aa420cc9ceb21cba7d9555ee1a4",
+    "runner_sha256": "43f1867834939e346c821883b22da9fadf76218a2510a72291085e7663e8102d",
+    "images": 500,
+    "pixels": 30720000,
+    "bitwise_equal_maps": 0,
+    "max_abs": 0.00035503506660461426,
+    "mask_flips": 15,
+    "unpaired_boxes": 0,
+    "changed_matched_box_coordinates": 4,
+    "changed_box_confidence_threshold_decisions": 0,
+    "control_box_count": 821,
+    "candidate_box_count": 821,
+    "control_scores": {
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "hmean": 0.24752111641571795
+    },
+    "candidate_scores": {
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "hmean": 0.24752111641571795
+    },
+    "reference_archive": "outputs-500-678b10d9e62e40698a04375f3799cc1b.tar",
+    "candidate_archive": "outputs-500-678b10d9e62e40698a04375f3799cc1b.tar",
+    "scope": "320x192 Pixel 10 Pro Vulkan, ICDAR 2015 frozen test set"
+  }
+}
