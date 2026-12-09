@@ -1,0 +1,157 @@
+{
+  "pixel": {
+    "image": "img_260",
+    "input_shape": [
+      1,
+      3,
+      192,
+      320
+    ],
+    "scope": "warmed synchronous detector invocation, excludes preprocessing and polygon extraction",
+    "paired_protocol": "alternate ABBA and BAAB, mean within each block and median relative time saved; repeat reverses model load order",
+    "paired": [
+      {
+        "blocks": 12,
+        "loaded_first": "control",
+        "control_ms": 225.427845,
+        "mixed_ms": 223.89302125,
+        "median_paired_time_saved_pct": -0.43375434011213576,
+        "mixed_faster_blocks": 5,
+        "paired_savings_pct": [
+          -0.8285046934974893,
+          0.9950659735566636,
+          2.797203673523574,
+          -6.6385637454146496,
+          1.8000398683630903,
+          5.099435178963985,
+          1.6396132806842711,
+          -5.511764010806397,
+          -4.929491916748985,
+          -0.8150832687126686,
+          -4.881068975031866,
+          -0.05242541151160296
+        ],
+        "validation": "both standalone outputs matched byte-for-byte; outputs distinct, stable before/after"
+      },
+      {
+        "blocks": 24,
+        "loaded_first": "mixed",
+        "control_ms": 225.91584675000001,
+        "mixed_ms": 226.80511049999998,
+        "median_paired_time_saved_pct": -0.355319276794841,
+        "mixed_faster_blocks": 11,
+        "paired_savings_pct": [
+          -0.9454650924465735,
+          0.839732556274686,
+          1.0640758751298218,
+          4.328602955148786,
+          -5.414077402084727,
+          -34.77431066147416,
+          8.3082124147972,
+          -3.3127686921881727,
+          -1.6649768301007173,
+          -9.816502766003499,
+          0.8318066457784545,
+          -2.2920653162718407,
+          16.37151771461529,
+          -0.02493772290093066,
+          -76.82594575178857,
+          0.004285195752540272,
+          -0.6857008306887513,
+          -3.4841914611985603,
+          4.038033660936346,
+          2.633920516428434,
+          9.190966150074898,
+          -4.3498869505088855,
+          -5.198851384826808,
+          8.734109176860672
+        ],
+        "validation": "both standalone outputs matched byte-for-byte; outputs distinct, stable before/after"
+      }
+    ],
+    "standalone_protocol": "separate processes, control/mixed/mixed/control, median of six retained 5-invocation repeat means per model",
+    "standalone": {
+      "control_ms": 206.63619539118372,
+      "mixed_ms": 206.68225010449532,
+      "time_saved_pct": -0.022287824852962324
+    },
+    "standalone_processes": [
+      {
+        "role": "control",
+        "retained_ms": [
+          199.34071360039525,
+          235.172583401436,
+          206.24510939815082
+        ]
+      },
+      {
+        "role": "mixed",
+        "retained_ms": [
+          206.4519114093855,
+          229.85668759210967,
+          202.2228069952689
+        ]
+      },
+      {
+        "role": "mixed",
+        "retained_ms": [
+          206.91258879960515,
+          229.1175106074661,
+          203.19319260306656
+        ]
+      },
+      {
+        "role": "control",
+        "retained_ms": [
+          183.77435419824906,
+          230.69846920552664,
+          207.02728138421662
+        ]
+      }
+    ],
+    "android_thermal_status": {
+      "timing-thermal-start": 0,
+      "paired-12-thermal-end": 0,
+      "paired-24-thermal-end": 0,
+      "standalone-thermal-end": 0
+    }
+  },
+  "desktop": [
+    {
+      "variant": "control",
+      "model_sha256": "b2f29e8bef5749c8ab734c34cf7457de30503bb258fbfc3f836b4e997226589e",
+      "median_ms": 55.6857549934648,
+      "median_paired_time_saved_percent": 0.0,
+      "rounds_faster_of_ten": 0,
+      "initial_screen": {
+        "median_ms": 49.82884500641376,
+        "median_paired_saving_pct": 0.0,
+        "faster_rounds": 0
+      },
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "f1": 0.24752111641571795,
+      "mask_flips": 0,
+      "images_with_mask_flips": 0,
+      "polygons": 821
+    },
+    {
+      "variant": "both",
+      "model_sha256": "3e1d0e222b65b4ff03340412aa2d147ae5d4f43c1c07e28d5aff4c4e4756e327",
+      "median_ms": 52.98988497816026,
+      "median_paired_time_saved_percent": 5.10099749836842,
+      "rounds_faster_of_ten": 10,
+      "initial_screen": {
+        "median_ms": 46.86591999488883,
+        "median_paired_saving_pct": 5.304859989220379,
+        "faster_rounds": 8
+      },
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "f1": 0.24752111641571795,
+      "mask_flips": 49,
+      "images_with_mask_flips": 44,
+      "polygons": 821
+    }
+  ]
+}
