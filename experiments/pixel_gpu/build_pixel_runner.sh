@@ -25,5 +25,5 @@ cmake -S "$build/source" -B "$build/android" "${common[@]}" \
   -DIREE_HOST_BIN_DIR="$build/host/tools" -DIREE_BUILD_BENCHMARKS=ON \
   -DIREE_HAL_DRIVER_LOCAL_TASK=ON -DIREE_HAL_DRIVER_VULKAN=ON \
   -DIREE_HAL_EXECUTABLE_LOADER_DEFAULTS=OFF -DIREE_HAL_EXECUTABLE_LOADER_EMBEDDED_ELF=ON
-cmake --build "$build/android" --parallel 4 --target iree-benchmark-module
+cmake --build "$build/android" --parallel 4 --target iree-benchmark-module iree-run-module
 echo "$build/android/tools/iree-benchmark-module"

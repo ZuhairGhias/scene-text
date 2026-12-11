@@ -119,3 +119,28 @@ def fit_text_box(points, min_width=5):
     if min(rectangle[1]) < min_width:
         return None
     return cv2.boxPoints(rectangle)
+
+
+def extract_boxes(probability, meta, mask_thr=0.3, score_thr=0.3):
+    """The upstream quad postprocessor: contour score, unclip, rotated rectangle."""
+    mask = make_text_mask(probability, mask_thr)
+    contours = find_text_contours(mask)
+    detections = []
+    for index, contour in enumerate(contours):
+        if index > 3000:  # Preserve the upstream max_candidates convention.
+            break
+        points = approximate_contour(contour)
+        if len(points) < 4:
+            continue
+        score = score_polygon(probability, points)
+        if score < score_thr:
+            continue
+        expanded = expand_polygon(points)
+        if expanded is None:
+            continue
+        quad = fit_text_box(expanded)
+        if quad is None:
+            continue
+        quad /= np.asarray(meta["scale_xy"], dtype=np.float32)
+        detections.append({"score": score, "quad": quad.tolist()})
+    return detections, mask

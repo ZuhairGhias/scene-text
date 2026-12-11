@@ -11,7 +11,7 @@ import numpy as np
 import onnx
 import torch
 
-from dbnet import sha256
+from reference_assets import sha256
 
 
 class IreeDetector:

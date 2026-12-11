@@ -76,7 +76,10 @@ def capture(args):
 
 def score(args):
     sys.path.insert(0, str(args.evaluator))
-    from dbnet import extract_boxes
+    if (args.evaluator / "postprocess.py").exists():
+        from postprocess import extract_boxes
+    else:
+        from dbnet import extract_boxes  # Original frozen evaluator layout
     from detector_evaluation import evaluate_predictions
     import cv2
     cv2.setNumThreads(1)

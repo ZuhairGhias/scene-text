@@ -17,7 +17,7 @@ import numpy as np
 import torch
 from torch.profiler import ProfilerActivity, profile, record_function
 
-from dbnet import (
+from reference_assets import (
     IMAGE_PATH, IMAGE_URL, MODEL_PATH, MODEL_URL, ROOT,
     extract_boxes, fetch_assets, load_model, prepare_image, sha256,
 )

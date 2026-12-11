@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 from statistics import median
 import subprocess
@@ -17,17 +18,26 @@ def digest(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    for arg in ["kit", "models", "out"]:
+    for arg in ["models", "out"]:
         p.add_argument("--" + arg, type=Path, required=True)
+    p.add_argument("--tools", type=Path, help="Directory with host IREE CLIs")
+    p.add_argument("--input", type=Path, help="Preprocessed ICDAR img_260 tensor")
+    p.add_argument("--reference", type=Path, help="FP32 PyTorch output on img_260")
+    p.add_argument("--kit", type=Path, help="Original archived experiment kit")
     p.add_argument("--device", required=True, help="Exact Vulkan device URI")
     p.add_argument("--include-half", action="store_true", help="also test FP16 convolution results at both sites")
     args = p.parse_args()
+    if not args.kit and not all((args.tools, args.input, args.reference)):
+        p.error("provide --tools, --input and --reference, or --kit")
     out = args.out
     out.mkdir(parents=True, exist_ok=False)
-    tools = args.kit / "rtx-vulkan"
-    fixture = args.kit / "pixel-next/large/input-320.f32"
-    oracle = np.fromfile(args.kit / "pixel-next/large/reference-320.f32", dtype="<f4")
-    info = subprocess.check_output([tools/"iree-run-module.exe", "--dump_devices=vulkan"], text=True)
+    tools = args.tools or args.kit / "rtx-vulkan"
+    fixture = args.input or args.kit / "pixel-next/large/input-320.f32"
+    oracle = np.fromfile(args.reference or args.kit / "pixel-next/large/reference-320.f32", dtype="<f4")
+    suffix = ".exe" if os.name == "nt" else ""
+    run_module = tools / ("iree-run-module" + suffix)
+    benchmark = tools / ("iree-benchmark-module" + suffix)
+    info = subprocess.check_output([run_module, "--dump_devices=vulkan"], text=True)
     if args.device not in info:
         raise ValueError("Requested GPU missing")
     (out/"device.txt").write_text(info)
@@ -44,7 +54,7 @@ def main():
             raise ValueError("Model hash mismatch: " + name)
         flags[name] = ["--device="+args.device, "--module="+str(model), "--function=dbnet", "--input=1x3x192x320xf32=@"+str(fixture)]
         output = out / (name+".f32")
-        subprocess.run([tools/"iree-run-module.exe", *flags[name], "--output=@"+str(output)], check=True)
+        subprocess.run([run_module, *flags[name], "--output=@"+str(output)], check=True)
         data = np.fromfile(output, dtype="<f4")
         if data.shape != (61440,) or not np.isfinite(data).all() or data.min() < 0 or data.max() > 1:
             raise ValueError("Invalid probability map: "+name)
@@ -63,7 +73,7 @@ def main():
         row = {}
         for name in order:
             raw = out / f"round-{i+1:02d}-{name}.json"
-            subprocess.run([tools/"iree-benchmark-module.exe", *flags[name], "--batch_size=1", "--batch_concurrency=1", "--benchmark_min_time=10x", "--benchmark_repetitions=4", "--benchmark_out_format=json", "--benchmark_out="+str(raw)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True)
+            subprocess.run([benchmark, *flags[name], "--batch_size=1", "--batch_concurrency=1", "--benchmark_min_time=10x", "--benchmark_repetitions=4", "--benchmark_out_format=json", "--benchmark_out="+str(raw)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True)
             data = [r for r in json.loads(raw.read_text())["benchmarks"] if r.get("run_type") == "iteration"]
             if len(data) != 4 or any(r["iterations"] != 10 for r in data):
                 raise ValueError(f"Unexpected timing records: {raw}")

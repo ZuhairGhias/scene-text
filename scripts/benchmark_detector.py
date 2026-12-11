@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 import torch
 
-from dbnet import ROOT, extract_boxes, fetch_assets, load_model, prepare_image, sha256
+from reference_assets import ROOT, extract_boxes, fetch_assets, load_model, prepare_image, sha256
 from detector_evaluation import (
     PUBLISHED, compare_boxes, dataset_fingerprint, evaluate_predictions,
     prepare_dataset, quality_guard, require_evaluable_ground_truth,

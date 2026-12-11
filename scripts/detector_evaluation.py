@@ -11,7 +11,7 @@ from mmeval import HmeanIoU
 from scipy.optimize import linear_sum_assignment
 from shapely.geometry import Polygon
 
-from dbnet import ROOT, download, sha256
+from reference_assets import ROOT, download, sha256
 
 ARCHIVES = {
     "ch4_test_images.zip": "97e4c1ddcf074ffcc75feff2b63c35dd",

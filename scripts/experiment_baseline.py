@@ -17,7 +17,7 @@ from time import perf_counter
 import numpy as np
 from shapely.geometry import Polygon
 
-from dbnet import ROOT, extract_boxes, sha256
+from reference_assets import ROOT, extract_boxes, sha256
 
 SCALES = {"ns": 1e-6, "us": 1e-3, "ms": 1.0, "s": 1000.0}
 

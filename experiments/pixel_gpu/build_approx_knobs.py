@@ -9,6 +9,7 @@ from pathlib import Path
 
 from legalize_grid import grids_in_vm, remap
 
+REBUILT_HASH = "d8ddc513cd9ba172125175fc4f844bc67dc4c929c7f6e987e78bbeb7be7abfcc"
 MODEL_HASH = "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627"
 SITES = {"neck": "%129", "head": "%146"}
 A = "tensor<1x256x48x80xf32>"
@@ -23,9 +24,9 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def annotated(source, selected, half_sum=False):
+def annotated(source, selected, half_sum=False, sites=SITES):
     definitions = []
-    for site, value in SITES.items():
+    for site, value in sites.items():
         name = f"{site}_conv"
         signature = f"({A}, {B}) -> {C}"
         match, = re.finditer(
@@ -61,13 +62,15 @@ def annotated(source, selected, half_sum=False):
 
 
 def build(args):
-    if sha(args.model) != MODEL_HASH:
+    source_hash = sha(args.model)
+    if source_hash not in (MODEL_HASH, REBUILT_HASH):
         raise ValueError("This experiment requires the pinned 320x192 FP32 DBNet export.")
     out = args.out
     out.mkdir(parents=True, exist_ok=False)
     selected = set(SITES) if args.variant in ("both", "both-half") else {args.variant} & SITES.keys()
     annotated_path = out / "annotated.mlir"
-    annotated_path.write_text(annotated(args.model.read_text(), selected, args.variant == "both-half"))
+    sites = {"neck": "%163", "head": "%180"} if source_hash == REBUILT_HASH else SITES
+    annotated_path.write_text(annotated(args.model.read_text(), selected, args.variant == "both-half", sites))
     transformed = out / "transformed.mlir"
     commands = []
     def run(argv, log, stdout=None):
@@ -106,7 +109,7 @@ def build(args):
     grids = grids_in_vm(disasm)
     if not grids or any(min(e["grid"]) < 1 or max(e["grid"]) > 65535 for e in grids):
         raise ValueError("Illegal or unverified Vulkan dispatch grid")
-    rec = {"variant": args.variant, "selected": sorted(selected), "input_sha256": MODEL_HASH,
+    rec = {"variant": args.variant, "selected": sorted(selected), "input_sha256": source_hash,
            "approx_sha256": sha(args.approx), "module_sha256": sha(model), "calls": calls,
            "transformed_sha256": sha(transformed), "remapped_grids": changes, "dispatches": len(grids),
            "max_binding_bytes": max(n for e in grids for n in e["binding_sizes"]),
