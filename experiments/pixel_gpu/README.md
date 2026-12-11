@@ -1,8 +1,8 @@
-# DBNet GPU experiments
+# Scene-text GPU experiments
 
-Start with [capturing the baseline on your Pixel](PIXEL.md).
+See the [cross-device repeat instructions](REPRODUCE.md), or start with [capturing the baseline on your Pixel](PIXEL.md).
 
-Both experiments use DBNet at 320 x 192. Timing covers warmed detector invocation on a preloaded image. Quality covers all 500 ICDAR 2015 test images.
+DBNet uses 320 x 192 inputs. The CRAFT pilot uses 160 x 96 inputs. Timing covers warmed detector invocation on a preloaded image. Quality covers all 500 ICDAR 2015 test images.
 
 ## Direct FP32 upsampling
 
@@ -16,7 +16,16 @@ The four [standalone Pixel captures](results/upsampling) are in baseline, direct
 
 The [timing measurements](results/precision-timing.json) show 5.1% median paired time saved on the RTX 2080 SUPER. Pixel standalone latency was 206.64 ms for control and 206.68 ms for mixed precision. Four boxes shifted and F1 remained 24.75%.
 
-## Rebuild the FP32 models
+## CRAFT mixed precision
+
+Seven VGG backbone convolutions use FP16 operands and FP32 accumulation. The
+[paired runs](results/craft/results.json) show a 9.1% median latency reduction
+on the RTX and 0.4% on the Pixel, where only two of four pairs improved.
+Both variants returned the same 82 boxes on ICDAR. Recall was 1.83% at this
+input size. The [reproduction guide](REPRODUCE.md#craft-selective-fp16) covers
+the model export, trace, timing and quality checks.
+
+## Rebuild the DBNet FP32 models
 
 From the repository root, use the project Python environment and pretrained checkpoint from `models/download_model.sh`. With the pinned host IREE compiler on PATH:
 
@@ -26,4 +35,4 @@ python experiments/pixel_gpu/export_fp32.py models/dbnet_resnet18_weights.npz ar
 python experiments/pixel_gpu/build_fp32.py artifacts/pixel-original.mlir artifacts/pixel-rebuilt
 ```
 
-The mixed-precision builder requires the original frozen ApproxMLIR export. Repeating the full dataset evaluation requires ICDAR 2015 and the prepared inputs. Codex assisted with experiment implementation and analysis.
+The mixed-precision builder accepts the archived graph and the pinned source rebuild. The reproduction guide includes ICDAR input preparation and scoring. Codex assisted with experiment implementation and analysis.
