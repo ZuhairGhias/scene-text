@@ -166,8 +166,11 @@ def main():
     try:
         snapshots = output / "scripts_used"
         snapshots.mkdir()
-        for name in ("dbnet.py", "detector_evaluation.py", "benchmark_detector.py",
-                     "iree_detector.py", "profile_detector.py"):
+        for name in (
+            "dbnet.py", "preprocess.py", "postprocess.py", "reference_assets.py",
+            "detector_evaluation.py", "benchmark_detector.py", "iree_detector.py",
+            "profile_detector.py",
+        ):
             (snapshots / name).write_bytes((ROOT / "scripts" / name).read_bytes())
         for source in sorted((ROOT / "tests").glob("test_*.py")):
             (snapshots / source.name).write_bytes(source.read_bytes())

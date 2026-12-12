@@ -19,7 +19,7 @@ Run the commands from the repository root. Requirements are Python 3, Android pl
    python experiments/pixel_gpu/show_dispatches.py results/baseline-trace/events.jsonl
    ```
 
-The table ranks the third inference by GPU duration. Capture and decode the direct model the same way, using a new output directory. Compare the final dispatches.
+The table ranks the third inference by GPU duration. The figure illustrates a single inference with a timestamp anomaly in the baseline. Use the [matched traces](results/upsampling/trace.json) for the timing comparison. Capture and decode the direct model the same way, using a new output directory. Compare the final dispatches.
 
 ## Time the detector
 

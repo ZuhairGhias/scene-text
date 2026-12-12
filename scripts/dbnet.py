@@ -148,6 +148,21 @@ class DBNet(nn.Module):
         del self.backbone.avgpool
         del self.backbone.fc
 
+    def profile_blocks(self):
+        """Report disjoint blocks so parent and child times never overlap."""
+        return {
+            "stem.conv": self.backbone.conv1,
+            "stem.bn": self.backbone.bn1,
+            "stem.relu": self.backbone.relu,
+            "stem.pool": self.backbone.maxpool,
+            "backbone.layer1": self.backbone.layer1,
+            "backbone.layer2": self.backbone.layer2,
+            "backbone.layer3": self.backbone.layer3,
+            "backbone.layer4": self.backbone.layer4,
+            "neck": self.neck,
+            "head": self.det_head,
+        }
+
     def forward(self, x):
         """Produce a text probability map.
 

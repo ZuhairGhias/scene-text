@@ -1,85 +1,133 @@
-"""Factor oversized static X grids in IREE executable-targets IR without changing logical work or shader indexing."""
+"""Keep static Vulkan launches within the Pixel limits without changing shader indexing."""
 import argparse
-from collections import Counter
-import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 
-LIMIT=65535
-BLOCK=re.compile(r'(?=^  hal\.executable (?:private |public )?@)',re.M)
+LIMIT = 65535
+BLOCK = re.compile(r"(?=^  hal\.executable (?:private |public )?@)", re.M)
+
+
+def factor_grid(count):
+    """Split X exactly, since rounding up would introduce extra workgroups."""
+    for y in range((count + LIMIT - 1) // LIMIT, LIMIT + 1):
+        if count % y == 0:
+            return count // y, y
+    raise ValueError(f"Cannot factor {count} workgroups into a legal 2D launch")
+
+
+def flatten_ids(shader, width):
+    """Replace reads of WorkgroupId with (x + y * width, 0, 0)."""
+    builtins = set(re.findall(r'built_in\("([^"]+)"\)', shader.split("    }\n  }\n", 1)[0]))
+    if builtins - {"WorkgroupId", "LocalInvocationId", "LocalInvocationIndex", "WorkgroupSize"}:
+        raise ValueError(f"Check indexing before remapping these builtins: {builtins}")
+
+    refs = re.findall(r"^\s*(%\w+) = spirv\.mlir\.addressof @__builtin__WorkgroupId__ :", shader, re.M)
+    count = 0
+
+    def replace_load(match):
+        nonlocal count
+        indent, result, load = match.groups()
+        prefix = f"%cs521_grid_{count}_"
+        count += 1
+        lines = [
+            f"{prefix}raw = {load}",
+            f"{prefix}x = spirv.CompositeExtract {prefix}raw[0 : i32] : vector<3xi32>",
+            f"{prefix}y = spirv.CompositeExtract {prefix}raw[1 : i32] : vector<3xi32>",
+            f"{prefix}stride = spirv.Constant {width} : i32",
+            f"{prefix}zero = spirv.Constant 0 : i32",
+            f"{prefix}row = spirv.IMul {prefix}y, {prefix}stride : i32",
+            f"{prefix}logical = spirv.IAdd {prefix}x, {prefix}row : i32",
+            f"{result} = spirv.CompositeConstruct {prefix}logical, {prefix}zero, {prefix}zero : (i32, i32, i32) -> vector<3xi32>",
+        ]
+        return "\n".join(indent + line for line in lines)
+
+    if not refs:
+        raise ValueError("Missing WorkgroupId reference")
+    for ref in sorted(set(refs)):
+        pattern = rf'^([ ]*)(%\w+) = (spirv\.Load "Input" {re.escape(ref)} : vector<3xi32>)$'
+        shader, reads = re.subn(pattern, replace_load, shader, flags=re.M)
+        if not reads:
+            raise ValueError(f"Could not rewrite WorkgroupId read for {ref}")
+    return shader, count
+
+
 def remap(text):
-    edits=[]
-    parts=BLOCK.split(text)
-    assert len(parts)>1
-    for j,d in enumerate(parts[1:],1):
-        header=d.split('      builtin.module ',1)[0]
-        ret=re.findall(r'^        hal\.return (%\w+), (%\w+), (%\w+) : index, index, index$',header,re.M)
-        if not ret:continue
-        assert len(ret)==1
-        const=dict(re.findall(r'^        (%\w+) = arith.constant (\d+) : index$',header,re.M))
-        # Some variants compute a dynamic count. The final VM validation independently
-        # verifies every invocation, including any missing from this static map.
-        if not all(k in const for k in ret[0]):continue
-        grid=[int(const[k]) for k in ret[0]]
-        if max(grid)<=LIMIT:continue
-        n,oy,oz=grid
-        assert n>LIMIT and oy==oz==1,grid
-        y=next(y for y in range((n+LIMIT-1)//LIMIT,LIMIT+1) if n%y==0)
-        x=n//y
-        assert x*y==n and 0<x<=LIMIT and 0<y<=LIMIT
-        symbol=re.search(r'hal\.executable\.export public @(\w+)',header)[1]
-        assert set(re.findall(r'built_in\("([^"]+)"\)',d.split('    }\n  }\n',1)[0]))<={'WorkgroupId','LocalInvocationId','LocalInvocationIndex','WorkgroupSize'}
-        old='        hal.return '+', '.join(ret[0])+' : index, index, index'
-        assert d.count(old)==1
-        replacement=(f'        %cs521_x = arith.constant {x} : index\n'
-                     f'        %cs521_y = arith.constant {y} : index\n'
-                     f'        hal.return %cs521_x, %cs521_y, {ret[0][2]} : index, index, index')
-        d=d.replace(old,replacement)
-        refs=re.findall(r'^\s*(%\w+) = spirv\.mlir\.addressof @__builtin__WorkgroupId__ : !spirv\.ptr<vector<3xi32>, Input>$',d,re.M)
-        assert refs,(symbol,'workgroup read missing')
-        count=0
-        for ref in set(refs):
-            read=re.compile(r'^([ ]*)(%\w+) = spirv\.Load "Input" '+re.escape(ref)+r' : vector<3xi32>$',re.M)
-            def fold(m):
-                nonlocal count
-                indent,res=m.groups();prefix=f'%cs521_grid_{count}_';count+=1
-                lines=[f'{prefix}raw = spirv.Load "Input" {ref} : vector<3xi32>',
-                       f'{prefix}x = spirv.CompositeExtract {prefix}raw[0 : i32] : vector<3xi32>',
-                       f'{prefix}y = spirv.CompositeExtract {prefix}raw[1 : i32] : vector<3xi32>',
-                       f'{prefix}stride = spirv.Constant {x} : i32',
-                       f'{prefix}zero = spirv.Constant 0 : i32',
-                       f'{prefix}row = spirv.IMul {prefix}y, {prefix}stride : i32',
-                       f'{prefix}logical = spirv.IAdd {prefix}x, {prefix}row : i32',
-                       f'{res} = spirv.CompositeConstruct {prefix}logical, {prefix}zero, {prefix}zero : (i32, i32, i32) -> vector<3xi32>']
-                return '\n'.join(indent+l for l in lines)
-            d,k=read.subn(fold,d)
-            assert k>=1,(symbol,ref)
-        assert count>0
-        parts[j]=d
-        edits.append(dict(export=symbol,original=grid,physical=[x,y,1],workgroup_reads=count))
-    assert edits
-    return ''.join(parts),edits
-def grids_in_vm(path):
-    const={};out=[]
-    with path.open() as f:
-        for line in f:
-            if line.startswith('vm.func '):const.clear()
-            m=re.match(r'\s*(%i\d+)(?::\d+)? = (.*)',line)
-            if m:
-                key,rhs=m.groups();const.pop(key,None)
-                c=re.match(r'vm.const.i(?:32|64)(?:\.zero|( (-?\d+)))',rhs)
-                if c:const[key]=int(c[2] or 0)
-            if line.strip().startswith('vm.call.variadic @hal.command_buffer.dispatch segments'):
-                argv=[s.strip() for s in line[line.index('](')+2:].strip().strip(')').split(',')]
-                seg=[int(s) for s in line.split('segments[',1)[1].split(']',1)[0].split(',')]
-                sizes=argv[7+seg[-2]:];assert len(sizes)==seg[-1]*5
-                grid=[const[k] for k in argv[3:6]]
-                out.append({'grid':grid,'binding_sizes':[const[s] for s in sizes[4::5]]})
-    assert out
-    return out
-if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('input',type=Path);p.add_argument('output',type=Path);p.add_argument('--receipt',type=Path)
-    a=p.parse_args();out,changes=remap(a.input.read_text());a.output.write_text(out)
-    if a.receipt:a.receipt.write_text(json.dumps(changes,indent=2)+'\n')
-    print(json.dumps(changes),flush=True)
+    parts = BLOCK.split(text)
+    edits = []
+    for index, shader in enumerate(parts[1:], 1):
+        header = shader.split("      builtin.module ", 1)[0]
+        returns = re.findall(r"^        hal\.return (%\w+), (%\w+), (%\w+) : index, index, index$", header, re.M)
+        if not returns:
+            continue
+        (args,) = returns
+        constants = dict(re.findall(r"^        (%\w+) = arith.constant (\d+) : index$", header, re.M))
+        if not all(arg in constants for arg in args):
+            continue  # The linked module check covers dynamic counts.
+        grid = [int(constants[arg]) for arg in args]
+        if max(grid) <= LIMIT:
+            continue
+        if grid[1:] != [1, 1]:
+            raise ValueError(f"Only linear dispatches can be split: {grid}")
+
+        x, y = factor_grid(grid[0])
+        symbol = re.search(r"hal\.executable\.export public @(\w+)", header)[1]
+        old = "        hal.return " + ", ".join(args) + " : index, index, index"
+        new = (
+            f"        %cs521_x = arith.constant {x} : index\n"
+            f"        %cs521_y = arith.constant {y} : index\n"
+            f"        hal.return %cs521_x, %cs521_y, {args[2]} : index, index, index"
+        )
+        parts[index], reads = flatten_ids(shader.replace(old, new, 1), x)
+        edits.append(dict(export=symbol, original=grid, physical=[x, y, 1], workgroup_reads=reads))
+    return "".join(parts), edits
+
+
+def validate_module(compiler, model):
+    """Read actual dispatch dimensions and buffer lengths from the linked VM."""
+    dump = Path(compiler).with_name("iree-dump-module")
+    assembly = subprocess.check_output([dump, "--output=disassembly", model], text=True)
+    constants = {}
+    launches = []
+    for line in assembly.splitlines():
+        if line.startswith("vm.func "):
+            constants.clear()
+        assignment = re.match(r"\s*(%i\d+)(?::\d+)? = (.*)", line)
+        if assignment:
+            register, rhs = assignment.groups()
+            constants.pop(register, None)  # VM registers are reused.
+            value = re.match(r"vm.const.i(?:32|64)(?:\.zero| (-?\d+))", rhs)
+            if value:
+                constants[register] = int(value[1] or 0)
+        if not line.strip().startswith("vm.call.variadic @hal.command_buffer.dispatch segments"):
+            continue
+
+        segments, operands = line.split("segments[", 1)[1].split("](", 1)
+        args = [arg.strip() for arg in operands.strip().rstrip(")").split(",")]
+        grid = [constants[arg] for arg in args[3:6]]
+        # Bindings follow the push constants. Each five-operand binding ends in its byte length.
+        pushes, bindings = map(int, segments.split(",")[-2:])
+        buffers = args[7 + pushes:]
+        if len(buffers) != bindings * 5:
+            raise ValueError("Unexpected IREE dispatch binding layout")
+        sizes = [constants[arg] for arg in buffers[4::5]]
+        if min(grid) < 1 or max(grid) > LIMIT or max(sizes) > 128 * 1024**2:
+            raise ValueError(f"Launch exceeds Pixel limits: grid {grid}, binding sizes {sizes}")
+        launches.append({"grid": grid, "binding_sizes": sizes})
+    if not launches:
+        raise ValueError(f"No Vulkan launches found in {model}")
+    return launches
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--receipt", type=Path)
+    args = parser.parse_args()
+    output, changes = remap(args.input.read_text())
+    args.output.write_text(output)
+    if args.receipt:
+        args.receipt.write_text(json.dumps(changes, indent=2) + "\n")
+    print(json.dumps(changes))

@@ -1,8 +1,8 @@
 # GPU optimization for scene text detection
 
 This CS 521 project measures how compiler transformations affect DBNet and CRAFT
-on a Pixel 10 Pro and an RTX 2080 SUPER. In the original runs, selective FP16 reduced paired RTX latency
-by 5.1% for DBNet and 9.1% for CRAFT. Neither model showed a consistent Pixel
+on a Pixel 10 Pro and an RTX 2080 SUPER. In the original runs, selective FP16 reduced
+median paired RTX latency by 5.1% for DBNet and 9.1% for CRAFT. Neither model showed a consistent Pixel
 speedup. On the Pixel, rewriting two FP32 DBNet upsampling layers reduced median
 inference from 179 to 89 ms with identical maps on all 500 ICDAR 2015 test images.
 

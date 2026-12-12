@@ -1,5 +1,6 @@
 """Prepare, capture, or score detector maps for all 500 ICDAR 2015 Challenge 4 images."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -36,11 +37,26 @@ def prepare(args):
     (args.inputs / "metadata.json").write_text(json.dumps(metadata))
 
 
+def tensor_digest(folder):
+    """Hash the 500 fixed-size tensors in image ID order."""
+    digest = hashlib.sha256()
+    for name in NAMES:
+        digest.update((folder / f"{name}.f32").read_bytes())
+    return digest.hexdigest()
+
+
 def capture(args):
-    """Use the patched Android run-module CLI; model load time is outside the quality metric."""
+    """Run one model per image. This path measures quality only."""
     args.maps.mkdir(parents=True, exist_ok=False)
     function = "main" if args.detector == "craft" else "dbnet"
     files = {"model.vmfb": args.model, "inputs": args.inputs}
+    receipt = {
+        "detector": args.detector,
+        "device": args.device,
+        "model_sha256": hashlib.sha256(args.model.read_bytes()).hexdigest(),
+        "runner_sha256": hashlib.sha256(args.runner.read_bytes()).hexdigest(),
+        "inputs_sha256": tensor_digest(args.inputs),
+    }
     with runner(args.runner, args.serial, files) as (binary, paths, adb):
         if adb:
             remote = paths["model.vmfb"].rsplit("/", 1)[0]
@@ -54,41 +70,65 @@ def capture(args):
             subprocess.run([*adb, "pull", remote + "/maps/.", str(args.maps)], check=True)
         else:
             for name in NAMES:
-                filename = name + ".f32"
-                subprocess.run([binary, "--device=vulkan", "--module=" + paths["model.vmfb"],
-                                "--function=" + function, "--input=" + SHAPES[args.detector] +
-                                "=@" + str(args.inputs / filename), "--output=@" + str(args.maps / filename)],
-                               stdout=subprocess.DEVNULL, check=True)
+                filename = f"{name}.f32"
+                subprocess.run([
+                    binary, f"--device={args.device}", f"--module={args.model}",
+                    f"--function={function}", f"--input={SHAPES[args.detector]}=@{args.inputs / filename}",
+                    f"--output=@{args.maps / filename}",
+                ], stdout=subprocess.DEVNULL, check=True)
+    receipt["outputs_sha256"] = tensor_digest(args.maps)
+    (args.maps / "capture.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
 
 def score(args):
+    if args.baseline.samefile(args.candidate):
+        raise ValueError("Choose separate baseline and candidate map directories.")
+
     from detector_evaluation import evaluate_predictions, parse_gt
     from postprocess import extract_boxes
 
     if args.detector == "craft":
         sys.path.insert(0, str(args.easyocr / "easyocr"))
         from craft_utils import getDetBoxes_core
+
     metadata = json.loads((args.inputs / "metadata.json").read_text())
     records, first, second = [], {}, {}
-    max_error, equal_maps, changed_boxes = 0.0, 0, 0
+    max_error, equal_maps, mask_flips = 0.0, 0, 0
+    changed_images = []
     for name in NAMES:
-        records.append({"id": name, "gt": parse_gt((args.gt / ("gt_" + name + ".txt")).read_text(encoding="utf-8-sig"))})
-        maps = [np.fromfile(folder / (name + ".f32"), "<f4") for folder in (args.baseline, args.candidate)]
-        max_error = max(max_error, float(np.max(np.abs(maps[0] - maps[1]))))
-        equal_maps += int(maps[0].tobytes() == maps[1].tobytes())
-        for raw, predictions in zip(maps, (first, second)):
-            assert np.isfinite(raw).all()
+        annotation = (args.gt / f"gt_{name}.txt").read_text(encoding="utf-8-sig")
+        records.append({"id": name, "gt": parse_gt(annotation)})
+        baseline, candidate = [
+            np.fromfile(folder / f"{name}.f32", "<f4") for folder in (args.baseline, args.candidate)
+        ]
+        for raw, predictions in ((baseline, first), (candidate, second)):
+            if not np.isfinite(raw).all():
+                raise ValueError(f"Nonfinite {args.detector} output for {name}")
             if args.detector == "craft":
                 oh, ow, rh, rw = metadata[name]
-                scores = raw.reshape(48, 80, 2)[:(rh+1)//2, :(rw+1)//2]
+                scores = raw.reshape(48, 80, 2)[:(rh + 1) // 2, :(rw + 1) // 2]
                 boxes, _, _ = getDetBoxes_core(scores[:, :, 0], scores[:, :, 1], 0.7, 0.4, 0.4)
-                predictions[name] = [{"quad": (box * [2*ow/rw, 2*oh/rh]).tolist(), "score": 1.0} for box in boxes]
+                scale = [2 * ow / rw, 2 * oh / rh]
+                predictions[name] = [{"quad": (box * scale).tolist(), "score": 1.0} for box in boxes]
             else:
+                if raw.min() < 0 or raw.max() > 1:
+                    raise ValueError(f"Invalid DBNet probabilities for {name}")
                 height, width = metadata[name]["resized_hw"]
                 predictions[name], _ = extract_boxes(raw.reshape(192, 320)[:height, :width], metadata[name])
-        changed_boxes += int([b["quad"] for b in first[name]] != [b["quad"] for b in second[name]])
-    result = {"images": len(records), "identical_maps": equal_maps, "max_abs": max_error,
-              "images_with_changed_boxes": changed_boxes}
+
+        max_error = max(max_error, float(np.max(np.abs(baseline - candidate))))
+        equal_maps += baseline.tobytes() == candidate.tobytes()
+        if args.detector == "dbnet":
+            mask_flips += int(np.count_nonzero((baseline > 0.3) != (candidate > 0.3)))
+        if sorted(b["quad"] for b in first[name]) != sorted(b["quad"] for b in second[name]):
+            changed_images.append(name)
+
+    result = {
+        "images": len(records), "identical_maps": equal_maps, "max_abs": max_error,
+        "images_with_changed_boxes": len(changed_images), "changed_images": changed_images,
+    }
+    if args.detector == "dbnet":
+        result["mask_flips"] = mask_flips
     for label, predictions in (("baseline", first), ("candidate", second)):
         result[label] = {"boxes": sum(map(len, predictions.values())),
                          "scores": evaluate_predictions(records, predictions)["fixed"]}
@@ -106,7 +146,9 @@ if __name__ == "__main__":
         for flag in ["inputs", *paths]:
             cmd.add_argument("--" + flag, type=Path, required=True)
         if name == "capture":
-            cmd.add_argument("--serial", help="ADB serial for physical Android capture")
+            target = cmd.add_mutually_exclusive_group()
+            target.add_argument("--serial", help="ADB serial for physical Android capture")
+            target.add_argument("--device", default="vulkan", help="Desktop Vulkan device URI")
         if name == "score":
             cmd.add_argument("--easyocr", type=Path, help="Pinned source checkout for CRAFT box decoding")
     args = parser.parse_args()

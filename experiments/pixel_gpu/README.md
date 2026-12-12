@@ -1,38 +1,21 @@
 # Scene-text GPU experiments
 
-See the [cross-device repeat instructions](REPRODUCE.md), or start with [capturing the baseline on your Pixel](PIXEL.md).
+Start with the [Pixel fixture check](PIXEL.md) or the [source and evaluation workflow](REPRODUCE.md). Run commands from the repository root. Use a fresh output directory per run.
 
-DBNet uses 320 x 192 inputs. The CRAFT pilot uses 160 x 96 inputs. Timing covers warmed detector invocation on a preloaded image. Quality covers all 500 ICDAR 2015 test images.
+## What changed
 
-## Direct FP32 upsampling
+- **DBNet upsampling** — [phase_conv.py](phase_conv.py) replaces two non-overlapping stride-two transposed convolutions. It computes four projections at the original resolution, then interleaves them. Both variants stay in FP32.
+- **DBNet mixed precision** — [build_approx_knobs.py](build_approx_knobs.py) uses ApproxMLIR to switch two convolutions to FP16 operands with FP32 accumulation. Compare `control` and `both` within the five-variant [desktop benchmark](benchmark_approx_knobs.py).
+- **CRAFT pilot** — [craft/build.py](craft/build.py) uses JAX StableHLO to change seven VGG convolutions. Recall at 160 × 96 was only 1.83%, which limits the accuracy conclusions.
 
-[phase_conv.py](phase_conv.py) rewrites the two nonoverlapping stride-two transposed convolutions. Run `python phase_conv.py original.mlir direct.mlir` on the frozen detector export. The four learned projections operate at input resolution, then interleave into the output image.
+## What to check
 
-The four [standalone Pixel captures](results/upsampling) are in baseline, direct, direct, baseline order. In each file select the five iteration records, discard the first two and convert real_time using time_unit. Pool the six retained measurements per model and take their median. Baseline took 178.88 ms and direct took 89.38 ms. The [GPU dispatch trace summary](results/upsampling/trace.json) measures the upsampling region separately. The [Pixel quality comparison](results/pixel-quality.json) records byte-identical output maps and identical boxes on all 500 images.
+| Experiment | Original finding | Evidence |
+| --- | --- | --- |
+| DBNet FP32 on Pixel | 178.88 → 89.38 ms, 500/500 maps byte-identical | [Retained means](results/upsampling/timing.json), [original logs](https://github.com/ZuhairGhias/cs521-scene-text/tree/6e09609a1d87177bf06081a10d937e73f8cc7fd4/experiments/pixel_gpu/kit/pixel-next/results/20261205T004526927162Z-standalone-head), [matched traces](results/upsampling/trace.json) |
+| DBNet mixed precision | 5.10% median paired saving on RTX, 206.64 → 206.68 ms on Pixel | [Timing](results/precision-timing.json), [Pixel quality](results/pixel-quality.json), [RTX repeats](results/dbnet-rtx.json) |
+| CRAFT mixed precision | 9.11% median paired saving on RTX, 2/4 pairs faster on Pixel | [Original runs](results/craft/results.json), [repeats and rescoring](results/verification.json) |
 
-## Selective mixed precision
+Timing covers warmed batch-one invocation on one prepared image. Quality uses all 500 ICDAR 2015 test images. Use [dataset.py](dataset.py) for new captures and scoring. The [original grouped runner](https://github.com/ZuhairGhias/cs521-scene-text/blob/99a73c57cf77160120c5bfa858512e47aba6edd0/experiments/pixel_gpu/quality_approx_knobs.py) requires the archived `prepared.json` cache and matching manifest.
 
-[build_approx_knobs.py](build_approx_knobs.py) applies the ApproxMLIR passes, then compiles Vulkan modules with bounded launch dimensions. Compare variants `control` and `both` for FP16 operands and FP32 accumulation at the selected convolutions. [benchmark_approx_knobs.py](benchmark_approx_knobs.py) times the desktop variants. [quality_approx_knobs.py](quality_approx_knobs.py) captures maps and scores detections with the repository's scripts directory as the evaluator. Each script accepts `--help`.
-
-The [timing measurements](results/precision-timing.json) show 5.1% median paired time saved on the RTX 2080 SUPER. Pixel standalone latency was 206.64 ms for control and 206.68 ms for mixed precision. Four boxes shifted and F1 remained 24.75%.
-
-## CRAFT mixed precision
-
-Seven VGG backbone convolutions use FP16 operands and FP32 accumulation. The
-[paired runs](results/craft/results.json) show a 9.1% median latency reduction
-on the RTX and 0.4% on the Pixel, where only two of four pairs improved.
-Both variants returned the same 82 boxes on ICDAR. Recall was 1.83% at this
-input size. The [reproduction guide](REPRODUCE.md#craft-selective-fp16) covers
-the model export, trace, timing and quality checks.
-
-## Rebuild the DBNet FP32 models
-
-From the repository root, use the project Python environment and pretrained checkpoint from `models/download_model.sh`. With the pinned host IREE compiler on PATH:
-
-```sh
-python approxmlir/convert_weights.py
-python experiments/pixel_gpu/export_fp32.py models/dbnet_resnet18_weights.npz artifacts/pixel-original.mlir
-python experiments/pixel_gpu/build_fp32.py artifacts/pixel-original.mlir artifacts/pixel-rebuilt
-```
-
-The mixed-precision builder accepts the archived graph and the pinned source rebuild. The reproduction guide includes ICDAR input preparation and scoring. Codex assisted with experiment implementation and analysis.
+Codex assisted with implementation, analysis and review.

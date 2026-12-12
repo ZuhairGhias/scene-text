@@ -8,7 +8,7 @@ experiments and the DBNet upsampling comparison. It uses no training.
 | --- | --- | --- | --- |
 | DBNet, FP16 operands at two convolutions | 206.64 → 206.68 ms standalone | 5.10% median paired saving | [Timing](results/precision-timing.json), [quality](results/pixel-quality.json) |
 | CRAFT, FP16 operands at seven convolutions | 0.44% paired saving, 2/4 pairs faster | 9.11% paired saving, 4/4 faster | [Summary](results/craft/results.json), [Pixel pairs](results/craft/pixel-timing.json), [RTX pairs](results/craft/rtx-timing.json) |
-| DBNet, direct FP32 upsampling | 178.88 → 89.38 ms standalone | | [Wall time and matched GPU traces](results/upsampling) |
+| DBNet, direct FP32 upsampling | 178.88 → 89.38 ms standalone | | [Pixel timing](results/upsampling/timing.json), [matched GPU traces](results/upsampling/trace.json) |
 
 Timing measures warmed batch-one invocation with prepared input. The DBNet
 quality comparison covers 500 ICDAR 2015 Challenge 4 images at 320 × 192.
@@ -26,19 +26,32 @@ repeat had one faster pair out of four and a median paired saving of -14.95%.
 Its pooled medians were 138.90 and 138.64 ms. The variation across pairs
 limits the precision of a phone speedup or slowdown estimate.
 
+The separate [DBNet RTX verification](results/dbnet-rtx.json) records the original
+driver and new measurements. The FP32 desktop check used source rebuilds on the
+same demo image as the phone. All eight desktop outputs were byte-identical to
+one another and within tolerance of PyTorch. The precision reruns used the
+original five module hashes and a newly prepared `img_260`. DBNet mixed
+precision saved 5.10% on driver 581.42 (10/10 rounds faster). Two separate
+runs on 610.88 saved 5.37% and 8.21% (7/10 faster in each). Driver version
+and session both changed, so these runs cannot isolate a driver effect.
+Direct FP32 upsampling on 610.88 took 9.39 ms versus 52.15 ms for the baseline
+on the demo fixture. This desktop check covers one image.
+
 ## Environment and inputs
 
 Run the shell examples from the repository root in Bash. Build on Linux x86-64
 or WSL with the project's Python 3.12 environment. The Android tools require a
 physical, ADB-authorized Vulkan device. The source build of the arm64 tools
 requires Android NDK r27c, Git, CMake, Make, a host C/C++ compiler, tar and patch.
+The download scripts use curl and unzip.
 The build script expects `ANDROID_NDK_HOME` to point to the NDK directory.
 
 ```sh
 uv sync --locked --group evaluation
 source .venv/bin/activate
+python -m unittest discover -s tests
 exp=experiments/pixel_gpu
-work=artifacts/gpu-study
+work=artifacts/gpu-study  # Choose a new directory for each repeat.
 mkdir -p "$work"
 (cd data && sh download_icdar2015.sh)
 (cd models && sh download_model.sh)
@@ -70,7 +83,10 @@ done
 The baseline includes IREE's im2col pass and the same Vulkan launch corrections
 as the direct variant. Pool the last three iteration records in each timing JSON
 per model, with the unit converted to ms, to reproduce the reported standalone
-statistic. Replace `benchmark` by `profile` and choose fresh output directories
+statistic. Check the [retained means](results/upsampling/timing.json) and
+[original four logs](https://github.com/ZuhairGhias/cs521-scene-text/tree/6e09609a1d87177bf06081a10d937e73f8cc7fd4/experiments/pixel_gpu/kit/pixel-next/results/20261205T004526927162Z-standalone-head).
+The hashes refer to the original files with their original line endings.
+Replace `benchmark` by `profile` and choose fresh output directories
 to reproduce the four matched traces. Export each bundle as described in
 [PIXEL.md](PIXEL.md). Per retained submission, sum valid device durations for
 dispatch IDs above 86, then take the median of the six sums per model.
@@ -78,7 +94,9 @@ dispatch IDs above 86, then take the median of the six sums per model.
 ## DBNet mixed precision
 
 Build the pinned `approx-opt` with [the project recipe](../../approxmlir/README.md)
-and set `APPROX_OPT` to its absolute executable path. The five-model desktop
+and set `APPROX_OPT` to its absolute executable path. This workflow calls the
+binary directly. If the project recipe set `APPROX_OPT_ML`, use
+`export APPROX_OPT="$APPROX_OPT_ML"`. The five-model desktop
 protocol uses two single-layer variants, a two-layer variant and an additional
 FP16-result control. The report compares `both` against `control`.
 
@@ -101,9 +119,16 @@ On Linux with a native Vulkan GPU, set `HOST_TOOLS="$(dirname "$(command -v iree
 On Windows, run the GPU commands with native Python and point `HOST_TOOLS` at
 the directory containing the matching Windows executables. The measured RTX
 binaries are the native tools in the Windows runtime wheel, under
-`iree/_runtime_libs/`. Set `GPU_URI` to the RTX device URI printed by
-`iree-run-module --list_devices=vulkan`. The RTX protocol runs ten
-counterbalanced rounds and stores each raw repetition.
+`iree/_runtime_libs/`. Run `iree-run-module --dump_devices=vulkan` on the
+benchmark host and match the name and type to the physical GPU. Set `GPU_URI`
+to that device's full `vulkan://GPU-...` URI. A WSL device named llvmpipe
+runs on the CPU. Use the native Windows tools for the RTX in that case.
+The five-variant benchmark saves the device report and raw repetitions.
+
+Each of ten counterbalanced rounds launches each model in a fresh process.
+Discard the first of four ten-invocation means, then take the median of the
+other three. Compute `100 × (1 − both/control)` per round and take the median
+of those ten percentages. Positive values mean lower latency.
 
 ```sh
 python "$exp/benchmark_approx_knobs.py" --tools "$HOST_TOOLS" --device "$GPU_URI" --include-half \
@@ -204,12 +229,20 @@ score dbnet dbnet-stock dbnet-direct
 score dbnet dbnet-control dbnet-mixed
 ```
 
+Each capture writes `capture.json` beside the maps. It records the model and
+runner hashes, device argument, and SHA-256 of the input and output tensors
+concatenated in image ID order. Save these receipts with the run. Use separate
+map directories for the two models. For desktop captures, replace
+`--serial "$SERIAL" --runner "$android/iree-run-module"` with
+`--device "$GPU_URI" --runner "$HOST_TOOLS/iree-run-module"` and use the
+native executable extension when needed.
+
 The original phone capture grouped independent calls to amortize model loading.
 This quality-only runner loads one model per image and records its two CRAFT
 score channels or its DBNet probability map. Timing comes from the dedicated
 benchmark runs. The final JSON reports the number of byte-identical maps, the
 largest absolute map difference, box counts, images with changed box
-coordinates, precision, recall and F1. Existing checkouts with the older dataset layout
+coordinates, their IDs, precision, recall and F1. DBNet also reports mask flips. Existing checkouts with the older dataset layout
 can use `--gt data/icdar2015/annotations` in place of `--gt data/icdar2015/gt`.
 
 Codex assisted with implementation, execution and analysis.

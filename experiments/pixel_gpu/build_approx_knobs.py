@@ -4,10 +4,9 @@ import hashlib
 import json
 import re
 import subprocess
-import sys
 from pathlib import Path
 
-from legalize_grid import grids_in_vm, remap
+from legalize_grid import remap, validate_module
 
 REBUILT_HASH = "d8ddc513cd9ba172125175fc4f844bc67dc4c929c7f6e987e78bbeb7be7abfcc"
 MODEL_HASH = "14b5aa24ab4d3a4bf5bfac9bc133ac3f549e8d6e80d5f43aa37a1beeb3050627"
@@ -103,12 +102,7 @@ def build(args):
     model = out / "dbnet.vmfb"
     run([args.iree, portable, *flags, "--compile-from=executable-targets",
          f"--iree-hal-dump-executable-binaries-to={out / 'shaders'}", "-o", model], "link.log")
-    disasm = out / "module.dis"
-    with disasm.open("w") as stream:
-        run([args.iree.with_name("iree-dump-module"), "--output=disassembly", model], "dump.log", stream)
-    grids = grids_in_vm(disasm)
-    if not grids or any(min(e["grid"]) < 1 or max(e["grid"]) > 65535 for e in grids):
-        raise ValueError("Illegal or unverified Vulkan dispatch grid")
+    grids = validate_module(args.iree, model)
     rec = {"variant": args.variant, "selected": sorted(selected), "input_sha256": source_hash,
            "approx_sha256": sha(args.approx), "module_sha256": sha(model), "calls": calls,
            "transformed_sha256": sha(transformed), "remapped_grids": changes, "dispatches": len(grids),

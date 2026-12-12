@@ -2,20 +2,34 @@
 import argparse
 from contextlib import contextmanager
 import json
+import math
 from pathlib import Path
 from statistics import median
 import subprocess
 from uuid import uuid4
 
-import numpy as np
+MS = {"s": 1000, "ms": 1, "us": 0.001, "ns": 0.000001}
+
+
+def retained_ms(path, repetitions=5, iterations=5, discard=2):
+    """Use repetition means only. Google Benchmark also includes aggregate rows."""
+    rows = json.loads(path.read_text())["benchmarks"]
+    runs = [row for row in rows if row["run_type"] == "iteration"]
+    if len(runs) != repetitions or any(row["iterations"] != iterations for row in runs):
+        raise ValueError(f"Unexpected repetition or iteration count in {path}")
+    times = [row["real_time"] * MS[row["time_unit"]] for row in runs[discard:]]
+    if not all(math.isfinite(ms) and ms > 0 for ms in times):
+        raise ValueError(f"Invalid timing in {path}")
+    return times
 
 
 @contextmanager
 def runner(binary, serial, files):
+    """None runs locally. An empty serial lets ADB select the only connected device."""
     if serial is None:
         yield str(binary.resolve()), {key: str(path.resolve()) for key, path in files.items()}, None
         return
-    adb = ["adb", "-s", serial]
+    adb = ["adb"] + (["-s", serial] if serial else [])
     remote = "/data/local/tmp/scene-text-" + uuid4().hex
     subprocess.run([*adb, "shell", "mkdir", remote], check=True)
     try:
@@ -29,6 +43,8 @@ def runner(binary, serial, files):
 
 
 def measure(args):
+    import numpy as np
+
     files = {"baseline.vmfb": args.baseline, "candidate.vmfb": args.candidate, "input.f32": args.input}
     args.out.mkdir(parents=True, exist_ok=False)
     references = [np.fromfile(path, "<f4") for path in (args.baseline_reference, args.candidate_reference)]
@@ -53,11 +69,7 @@ def measure(args):
                         subprocess.run([*adb, "pull", dest + ext, local.with_suffix(ext)], check=True)
                 actual = np.fromfile(local.with_suffix(".f32"), "<f4")
                 np.testing.assert_allclose(actual, references[index], rtol=args.tolerance, atol=args.tolerance)
-                rows = [r for r in json.loads(local.with_suffix(".json").read_text())["benchmarks"]
-                        if r["run_type"] == "iteration"]
-                assert len(rows) == 5 and all(r["iterations"] == 5 for r in rows)
-                scale = {"s": 1000, "ms": 1, "us": .001, "ns": .000001}
-                times[variant] = [r["real_time"] * scale[r["time_unit"]] for r in rows[2:]]
+                times[variant] = retained_ms(local.with_suffix(".json"))
             pairs.append(times)
     savings = [100 * (1 - median(p["candidate"]) / median(p["baseline"])) for p in pairs]
     summary = {"pairs_ms": pairs, "paired_savings_percent": savings,

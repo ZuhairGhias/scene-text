@@ -13,7 +13,7 @@ import onnx
 from shapely.geometry import Polygon
 import torch
 
-from dbnet import MODEL_PATH, ROOT, extract_boxes, load_model, sha256
+from reference_assets import MODEL_PATH, ROOT, extract_boxes, load_model, sha256
 
 
 def run(command, log):

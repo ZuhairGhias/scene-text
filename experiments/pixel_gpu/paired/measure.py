@@ -37,7 +37,8 @@ def main():
             (args.out / f"paired-{count}.log").write_text(raw)
             rows = [json.loads(line) for line in raw.splitlines() if line.startswith("{")]
             samples = [row for row in rows if "elapsed_ns" in row]
-            assert len(samples) == 4 * count
+            if len(samples) != 4 * count:
+                raise ValueError(f"Incomplete paired run for {count} blocks")
             changes = []
             for block in range(1, count + 1):
                 a, b = [mean(r["elapsed_ns"] for r in samples if r["block"] == block and r["arm"] == arm)

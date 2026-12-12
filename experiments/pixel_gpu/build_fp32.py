@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from legalize_grid import remap
+from legalize_grid import remap, validate_module
 from phase_conv import rewrite
 
 
@@ -26,9 +26,12 @@ def main():
                             "-o", targets], check=True)
             bounded, _ = remap(targets.read_text())
             targets.write_text(bounded)
+            model = args.out / (name + ".vmfb")
             subprocess.run([args.compiler, targets, "--compile-from=executable-targets",
-                            "--iree-hal-target-backends=vulkan-spirv", "-o", args.out / (name + ".vmfb")],
+                            "--iree-hal-target-backends=vulkan-spirv", "-o", model],
                            check=True)
+            launches = validate_module(args.compiler, model)
+            print(f"{model}: {len(launches)} verified Vulkan launches")
 
 
 if __name__ == "__main__":

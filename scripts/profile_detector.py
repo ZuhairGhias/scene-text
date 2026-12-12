@@ -211,7 +211,8 @@ def main():
             ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
         ).strip(),
         "source_sha256": {name: sha256(ROOT / "scripts" / name)
-                          for name in ("dbnet.py", "profile_detector.py")},
+                          for name in ("dbnet.py", "preprocess.py", "postprocess.py",
+                                       "reference_assets.py", "profile_detector.py")},
         "created_utc": datetime.now(timezone.utc).isoformat(),
     }
     timing = {name: stats(values) for name, values in samples.items()}

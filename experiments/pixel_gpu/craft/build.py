@@ -16,7 +16,7 @@ import torch
 from torch import nn
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from legalize_grid import grids_in_vm, remap
+from legalize_grid import remap, validate_module
 from inputs import prepare_image
 
 SELECTED = {
@@ -28,7 +28,8 @@ WEIGHT_SHA256 = "8dc6a1c703a89ed56308ef742d26ebd45c656248cbbbda6e7fe60e569f873e6
 
 def export(model, selected, image, destination):
     names = {layer: name for name, layer in model.named_modules()}
-    assert selected <= set(names.values())
+    if not selected <= set(names.values()):
+        raise ValueError("Selected convolutions do not match the CRAFT backbone")
 
     def array(tensor):
         return jnp.asarray(tensor.detach().numpy())
@@ -86,20 +87,15 @@ def compile_model(source, model, compiler):
         subprocess.run([compiler, *flags, source, "--compile-to=global-optimization", "-o", global_ir], check=True)
         ir = global_ir.read_text()
         old = "compute = fp32|int32, storage = b32,"
-        assert ir.count(old) == 1
+        if ir.count(old) != 1:
+            raise ValueError("Unrecognized Vulkan target capabilities")
         global_ir.write_text(ir.replace(old, "compute = fp16|fp32|int32, storage = b16|b32,"))
         subprocess.run([compiler, *flags, global_ir, "--compile-from=global-optimization",
                         "--compile-to=executable-targets", "-o", target], check=True)
         ir, _ = remap(target.read_text())
         target.write_text(ir)
         subprocess.run([compiler, *flags, target, "--compile-from=executable-targets", "-o", model], check=True)
-        dump = path / "module.dis"
-        with dump.open("w") as stream:
-            subprocess.run([Path(compiler).with_name("iree-dump-module"), "--output=disassembly", model],
-                           stdout=stream, check=True)
-        for launch in grids_in_vm(dump):
-            assert max(launch["grid"]) <= 65535
-            assert max(launch["binding_sizes"]) <= 128 * 1024**2
+        validate_module(compiler, model)
 
 
 def main():
@@ -117,7 +113,8 @@ def main():
     sys.modules["easyocr"] = package
     from easyocr.craft import CRAFT
 
-    assert hashlib.sha256(args.weights.read_bytes()).hexdigest() == WEIGHT_SHA256
+    if hashlib.sha256(args.weights.read_bytes()).hexdigest() != WEIGHT_SHA256:
+        raise ValueError("CRAFT weight archive checksum mismatch")
     torch.set_num_threads(3)
     with zipfile.ZipFile(args.weights) as archive:
         weights = torch.load(io.BytesIO(archive.read(archive.namelist()[0])), map_location="cpu", weights_only=True)
