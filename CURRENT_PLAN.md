@@ -323,6 +323,7 @@ subject to the compatibility evidence, not a claim of completed work.
 | November 3 | Pretrained model and data fixed; local single-image detection and profiling work | Source snapshot through 44e0986; reproduce with setup_assets.sh, scripts/infer.py, scripts/benchmark.py |
 | November 3 | Main baseline accuracy checklist temporarily paused to choose a target | PyTorch neck/head profile is preliminary; confirm compiled/device costs in S3/M4 |
 | November 3 | Primary mobile backend, exact ApproxMLIR route, final target, and F1 budget remain open | Fill in M1, S2, T2; link task evidence and PRs as they land |
+| November 27 | T2 provisional: FP16 backbone stages (stage 3 first) on Arm CPU via ApproxMLIR func_substitute; S4 adds a transform that generates the FP16 region automatically; GPU not targeted | approxmlir/T2_DECISION.md; S3 profile in approxmlir/README.md (Grace Arm CPU 1.78x, casts small everywhere). Open: Arm stage sweep, F1 budget from Z3, Pixel rerun targeting its CPU |
 
 References: [MMOCR model config](https://github.com/open-mmlab/mmocr/blob/v1.0.1/configs/textdet/dbnet/_base_dbnet_resnet18_fpnc.py),
 [ApproxMLIR](https://github.com/uiuc-arc/approxMLIR),

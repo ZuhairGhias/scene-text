@@ -29,6 +29,7 @@ and the same weight names, and loads the same pretrained weights.
 | `run_precision.py` | Plain IREE: speed and output change for FP16 backbone stages |
 | `run_knob.py` | ApproxMLIR: swaps one stage for its FP16 version with function substitution |
 | `profile_dispatches.py` | Times every compiled IREE kernel in the FP32 and FP16 versions (S3) |
+| `T2_DECISION.md` | Provisional target and design for the FP16 approximation (T2) |
 
 ## Tool versions
 
