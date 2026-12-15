@@ -1,0 +1,43 @@
+{
+  "images": 500,
+  "prepared_input_sha256": "9782d9f77f222e31dcb202f67ba964c0408759421ee91c7c6639b1f38c9655e1",
+  "models": {
+    "128-0000": {
+      "boxes": 821,
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "hmean": 0.24752111641571795,
+      "output_sha256": "c07c42ded32cc7002e3e45e41ecc81faaadc4c84dbcb5d70b52a2cbb997ad9b0"
+    },
+    "128-1111": {
+      "boxes": 822,
+      "precision": 0.5192604006163328,
+      "recall": 0.16225324987963408,
+      "hmean": 0.24724871606749815,
+      "output_sha256": "438b9b32092abe6880e7ec2611736f47bbe02dc224017fdb9e52f145b4749001",
+      "images_with_changed_boxes": 90,
+      "mask_flips": 345,
+      "max_abs": 0.01529666781425476
+    },
+    "128-2222": {
+      "boxes": 821,
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "hmean": 0.24752111641571795,
+      "output_sha256": "06de29af362b7c300fa60f3529c52e889c2e7fe93ebd45b9f8ba38ad03455a87",
+      "images_with_changed_boxes": 29,
+      "mask_flips": 113,
+      "max_abs": 0.006245791912078857
+    },
+    "128-whole": {
+      "boxes": 817,
+      "precision": 0.521671826625387,
+      "recall": 0.16225324987963408,
+      "hmean": 0.24752111641571795,
+      "output_sha256": "8e7e4a61d68a9ec85247ccedd6561a9f5c227eeb05586cccceffcb825312c1c2",
+      "images_with_changed_boxes": 176,
+      "mask_flips": 804,
+      "max_abs": 0.035832881927490234
+    }
+  }
+}

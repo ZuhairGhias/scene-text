@@ -24,9 +24,9 @@ CONV = re.compile(
 WINDOW = {
     "pad = [[1, 1], [1, 1]]",
     "lhs_dilate = [2, 2]",
-    "stride = [1, 1]",
-    "rhs_dilate = [1, 1]",
 }
+# StableHLO may omit these attributes when they have their default values.
+DEFAULTS = {"stride = [1, 1]", "rhs_dilate = [1, 1]", "reverse = [false, false]"}
 
 
 def tensor(*dims):
@@ -77,7 +77,7 @@ def rewrite(source, destination):
         for line in src:
             if "stablehlo.convolution(" in line and "lhs_dilate = [2, 2]" in line:
                 match = CONV.fullmatch(line.rstrip())
-                if match and set(re.split(r", (?=\w+ =)", match["window"])) - {"reverse = [false, false]"} == WINDOW:
+                if match and set(re.split(r", (?=\w+ =)", match["window"])) - DEFAULTS == WINDOW:
                     line = lower(match)
                     count += 1
             output.append(line)

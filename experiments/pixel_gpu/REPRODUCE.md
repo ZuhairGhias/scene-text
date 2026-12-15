@@ -1,5 +1,8 @@
 # Reproduce the GPU experiments
 
+For the follow-up on whole-model FP16, ApproxMLIR stages and GPU subgroup
+settings, see [Pixel profiles and offline timing checks](PROFILES.md).
+
 Start with the three published files and [Pixel quick start](PIXEL.md) to inspect one
 DBNet dispatch trace. The source workflow below reproduces the two precision
 experiments and the DBNet upsampling comparison. It uses no training.

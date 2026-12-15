@@ -1,0 +1,173 @@
+{
+  "compiler": "IREE compiler version 3.13.0rc20261016 @ 89ece87b89852100c0a4ac3d515e14842d090967",
+  "export_commit": "44fb610a8b7c5225a9329ca11a836688bdf0e582",
+  "weights_sha256": "1e79066706128139df24c5df2972a9894eabc547f00df92e947c8ad2bfcc36c8",
+  "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+  "reference_sha256": "05b2470ac735b676cd27cc7fcce46b6f6888070edf9b858d68e00fb979cce085",
+  "paired_runner_sha256": "3f7e528966649616edbd3a9a5cbdf13eb81c8c901470533d8e5a18c5d2872c70",
+  "quality_runner_sha256": "48a80dbb7a2380233451f77a8b0cd3e9b63ee33ed0a14a411678a6da8d450d96",
+  "models": {
+    "android-0000": {
+      "module_sha256": "00bc334af12419f3959c100b81851201e3b868161cb17665871309371b217b15",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        0,
+        0
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "android-whole": {
+      "module_sha256": "7e66eeed2067148ffcc32ea43caf1a4e8ee6edef279a62576843c6521b7c4f09",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        10,
+        10
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "late-0000": {
+      "module_sha256": "72a4b42f53197fef634fb23df356b65db2d363c540ed38dcb9435262cce9ebe1",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        0,
+        0
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "late-1111-fused": {
+      "module_sha256": "a45e1aee086d13c2b49cd88cb26bcea56ecc749ff90adedb856ece61cb82d559",
+      "repeat_identical": false,
+      "mask_flips_vs_reference": [
+        2385,
+        2339
+      ],
+      "mask_flips_between_runs": 90
+    },
+    "late-2222-fused": {
+      "module_sha256": "55e897a200b4e542bffe2c74e319321819f436462ae38998bb08a335ab1e1c3c",
+      "repeat_identical": false,
+      "mask_flips_vs_reference": [
+        2334,
+        2333
+      ],
+      "mask_flips_between_runs": 5
+    },
+    "late-whole": {
+      "module_sha256": "339ce445d7e83df541a44aa029731960d0150ea9e2e3be69a87be63a5c337b2c",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        10,
+        10
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "128-1111": {
+      "module_sha256": "aa358f2b4e6f0574b8525fdeab0327b4dab2b13e8bf6831908f95cd693770fa3",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        4,
+        4
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "128-2222": {
+      "module_sha256": "4dea7cc3931f608d81a6081c9ff6a5e74373be2c9b60a4b5437aec646ce08c4b",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        0,
+        0
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "128-0000": {
+      "module_sha256": "527400d1d3029c5c4f16d46a22354a539df8a64ee8ad9b89d32ff237c4f6edb9",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        0,
+        0
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "128-1111-fused": {
+      "module_sha256": "dcd7e154541370473a1c3640faec8fab463812c93bbed9a0863714f7beebbfdf",
+      "repeat_identical": false,
+      "mask_flips_vs_reference": [
+        2347,
+        2344
+      ],
+      "mask_flips_between_runs": 13
+    },
+    "128-2222-fused": {
+      "module_sha256": "f53b600e88c5274959caf2fb4e20d1d742be3f163b8d0226e3f7bb48d85b2a34",
+      "repeat_identical": false,
+      "mask_flips_vs_reference": [
+        2331,
+        2346
+      ],
+      "mask_flips_between_runs": 15
+    },
+    "128-whole": {
+      "module_sha256": "e7889c93eb5f3a781046e0724a189a85ac75bd921027b6a84da0cf029394250f",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        10,
+        10
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "32-0000": {
+      "module_sha256": "eba4604ca7499fea39af7b1002433ddabdff374d82535265f2c49644b6fb3c8f",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        0,
+        0
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "32-whole": {
+      "module_sha256": "d2392af7d27491d35a628a877fa0c75f79b76ca9cae7b28bf05f27731b618412",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        10,
+        10
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "64-0000": {
+      "module_sha256": "a8775171ecea755592ae2005365bc7782c94f3806bb036629777aab3831c07f1",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        0,
+        0
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "64-whole": {
+      "module_sha256": "8201276d53254d0e41b5319dd283cc4b337274db33cebb975217bedb3ad2c47d",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        10,
+        10
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "late-1111": {
+      "module_sha256": "9872f46694b82e6e6d9d01361ce86ef402ab99a7b29884043dad9042c0534d56",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        4,
+        4
+      ],
+      "mask_flips_between_runs": 0
+    },
+    "late-2222": {
+      "module_sha256": "74583d1f80adb07ae03c37739fa867aa5af7f2333441ed5cf1963673ec1ded4a",
+      "repeat_identical": true,
+      "mask_flips_vs_reference": [
+        0,
+        0
+      ],
+      "mask_flips_between_runs": 0
+    }
+  }
+}

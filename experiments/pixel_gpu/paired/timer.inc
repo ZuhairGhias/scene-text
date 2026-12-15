@@ -221,7 +221,7 @@ static iree_status_t pair_run(iree_vm_instance_t* instance,
     printf(
         "{\"kind\":\"metadata\",\"device_uri\":\"%.*s\",\"blocks\":%d,"
         "\"warmups_per_arm\":%d,\"clock\":\"CLOCK_MONOTONIC\",\"validation\":"
-        "\"both standalone outputs matched byte-for-byte; outputs distinct, "
+        "\"both standalone outputs matched byte-for-byte; buffers disjoint, "
         "stable before/after\"}\n",
         (int)uri.size, uri.data, FLAG_pair_blocks, FLAG_pair_warmups);
     for (int b = 0; b < FLAG_pair_blocks; ++b)
