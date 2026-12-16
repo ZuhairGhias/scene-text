@@ -21,7 +21,8 @@ and the same weight names, and loads the same pretrained weights.
 
 | File | Purpose |
 | --- | --- |
-| `build_approxmlir.sh` | Builds `approx-opt` from source, with three fixes the upstream repository needs |
+| `build_approxmlir.sh` | Builds `approx-opt` from source, with three fixes the upstream repository needs, and applies our `precision_reduce` patch |
+| `patches/precision_reduce.patch` | S4: new ApproxMLIR transform that generates the FP16 version of a knob function, plus a lit test |
 | `dbnet_jax.py` | DBNet (ResNet-18, FPNC, DB head) in JAX |
 | `convert_weights.py` | Saves the PyTorch checkpoint's weights as `.npz` for JAX |
 | `check_jax_port.py` | Checks JAX output against PyTorch on `img_5` and saves the prepared input |
@@ -30,6 +31,8 @@ and the same weight names, and loads the same pretrained weights.
 | `run_knob.py` | ApproxMLIR: swaps one stage for its FP16 version with function substitution |
 | `profile_dispatches.py` | Times every compiled IREE kernel in the FP32 and FP16 versions (S3) |
 | `T2_DECISION.md` | Provisional target and design for the FP16 approximation (T2) |
+| `run_stacked.py` | ApproxMLIR: `precision_reduce` knobs on all four stages at once, one configuration per run |
+| `run_precision_reduce.py` | ApproxMLIR: lets `precision_reduce` generate the FP16 stage, compared with the hand-written one |
 
 ## Tool versions
 
@@ -126,6 +129,98 @@ Only stage 4 alone is faster (1.06x); every choice that includes stage 1 is
 0.56x to 0.70x. No choice changes more than 0.032% of mask pixels. The FP32
 baseline is also slow for a 4060. "Where the FP16 time goes" below profiles
 the compiled kernels: on CPU the casts are a small part of the cost.
+
+## S4: ApproxMLIR generates the FP16 stage (`precision_reduce`)
+
+`run_knob.py` needs an FP16 copy of the stage written by hand in JAX. The new
+`precision_reduce` transform (`patches/precision_reduce.patch`, in
+`lib/approx/Passes/TransformApprox.cpp`) removes that step. Given the knob
+function, `approx-opt` clones it, rewrites the copy and points the call at it:
+
+- every f32 value, constant (weights) and nested block argument becomes f16;
+- the copy keeps the f32 signature: arguments are converted to f16 on entry
+  and results back to f32 before return, each behind
+  `stablehlo.optimization_barrier`;
+- knob 0 keeps the exact function, knob 1 is FP16 throughout, knob 2 keeps
+  convolution and dot accumulation in f32 (f16 inputs, f32 result, then f16);
+- bodies it cannot rewrite safely (calls to other functions,
+  `bitcast_convert`, `dense_resource` constants) and other knob values are an
+  error, and the pass fails instead of leaving the transform in place.
+
+The lit test `test/approxMLIR/precision_reduce.mlir` covers knobs 0, 1 and 2,
+the redirected call and the error case (`llvm-lit -v
+build/test/approxMLIR/precision_reduce.mlir`, passes on the GH200 build).
+
+Whole detector, stage 3, `img_5` (1 x 3 x 736 x 1312), GH200 Grace CPU,
+IREE 3.13, `target-cpu=host`, December 9, 2026
+(`python approxmlir/run_precision_reduce.py --stage 3 --device cpu`):
+
+| Variant | Latency (ms) | Speedup | Max diff vs FP32 | Pixels changed |
+| --- | ---: | ---: | ---: | ---: |
+| knob 0: exact FP32 | 524.92 | 1.00x | 0 | 0% |
+| knob 1: generated FP16 | 485.14 | 1.08x | 6.35e-3 | 0% |
+| knob 2: generated FP16, f32 accumulation | 498.17 | 1.05x | 1.05e-3 | 0% |
+| manual: hand-written FP16 (`run_knob.py`) | 485.74 | 1.08x | 6.35e-3 | 0% |
+
+- The generated knob 1 matches the hand-written FP16 stage: same latency and
+  the same maximum difference, so the transform reproduces it without any
+  FP16 code written by hand.
+- Knob 2 has about 6x less error for a smaller speedup, which gives the tuner
+  a second accuracy point per stage.
+- The whole-detector speedup is smaller than the 1.78x stage-only speedup
+  from S3 because stage 3 is one part of the 525 ms. Converting more stages
+  is the next step (the Arm stage sweep in `T2_DECISION.md`).
+- "Pixels changed" is the share of probability-map pixels that cross the 0.3
+  threshold on this one image. It is not F1.
+
+Same run for every stage (`--stage 1`, `2`, `4`; stage 3 from the table
+above). Latency saved is knob 0 minus the variant; each stage is its own
+run, so knob 0 varies by a few ms.
+
+| Stage | knob 0 (ms) | knob 1 saves | knob 1 max diff | knob 2 saves | knob 2 max diff | manual saves |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 535.57 | 30.2 ms (1.06x) | 5.44e-3 | 19.2 ms (1.04x) | 6.37e-4 | 33.4 ms |
+| 2 | 527.52 | 38.8 ms (1.08x) | 4.57e-3 | 23.2 ms (1.05x) | 8.39e-4 | 33.8 ms |
+| 3 | 524.92 | 39.8 ms (1.08x) | 6.35e-3 | 26.8 ms (1.05x) | 1.05e-3 | 39.2 ms |
+| 4 | 529.74 | 21.8 ms (1.04x) | 4.55e-3 | 7.9 ms (1.02x) | 5.22e-4 | 13.8 ms |
+
+- In every stage the generated knob 1 has exactly the hand-written stage's
+  maximum difference; latencies agree within run-to-run noise.
+- No stage changes any thresholded pixel on this image, with either knob.
+- Stages 2 and 3 save the most; stage 4 (smallest feature map) the least.
+- Converting all four stages would save roughly 130 ms (about 525 to 395 ms,
+  1.33x) if the savings add up. That needs several knob functions in one
+  module and is the next experiment.
+
+## S5: all four stages together (`run_stacked.py`)
+
+Every backbone stage is its own knob function, so one module carries four
+`precision_reduce` knobs. A configuration is four digits, stage 1 to 4
+(0 exact, 1 FP16, 2 FP16 with f32 accumulation). Whole detector, `img_5`,
+GH200 Grace CPU, IREE 3.13, `target-cpu=host`, December 9, 2026
+(`python approxmlir/run_stacked.py --device cpu`):
+
+| Config | Latency (ms) | Speedup | Max diff vs 0000 | Pixels changed |
+| --- | ---: | ---: | ---: | ---: |
+| 0000 | 538.38 | 1.00x | 0 | 0% |
+| 0110 | 444.09 | 1.21x | 9.33e-3 | 0% |
+| 1110 | 410.45 | 1.31x | 8.23e-3 | 0% |
+| 0111 | 410.40 | 1.31x | 1.18e-2 | 0% |
+| **1111** | **378.45** | **1.42x** | 1.18e-2 | 0% |
+| **2222** | 395.55 | 1.36x | **1.81e-3** | 0% |
+| 1221 | 400.74 | 1.34x | 5.58e-3 | 0% |
+| 2112 | 386.26 | 1.39x | 7.89e-3 | 0% |
+
+- All four stages in FP16 make the whole detector 1.42x faster on the Arm
+  CPU with no thresholded pixel changed on this image.
+- The single-stage savings above add up to about 1.33x; the combined run is
+  at least that. Part of the gap is run-to-run noise (this run's 0000 is
+  about 13 ms slower than the single-stage runs).
+- 2222 keeps 1.36x with about 6.5x less error than 1111, so FP32
+  accumulation is the first fallback if F1 drops too much.
+- The configurations form a speed/accuracy curve (1111, 2112, 1221, 2222)
+  for the F1-budget search. F1 on ICDAR 2015 for these configurations, and
+  timing on top of the PR #9 FP32 rewrite, are still to do.
 
 ## CUDA notes
 
