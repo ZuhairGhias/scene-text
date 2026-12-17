@@ -1,0 +1,51 @@
+{
+  "source": "https://github.com/ZuhairGhias/cs521-scene-text/tree/6e09609a1d87177bf06081a10d937e73f8cc7fd4/experiments/pixel_gpu/kit/pixel-next/results/20261205T004526927162Z-standalone-head",
+  "protocol": "Pixel 10 Pro, four fresh processes, five repetitions of five invocations per process. Pool the last three means from each run per model.",
+  "input_sha256": "4aa3aaac2ca701c0527c3fd629f15566dab856f86fcb71f9536007f01b1d5bb0",
+  "captures": [
+    {
+      "file": "1-stock.txt",
+      "variant": "baseline",
+      "source_sha256": "12449df67098b3cfe5af1fb7fe45ec357c71abe5ec7a45033a130422f9f75560",
+      "retained_ms": [
+        189.90481260116212,
+        164.6212864005065,
+        167.85085479932604
+      ]
+    },
+    {
+      "file": "2-head.txt",
+      "variant": "direct",
+      "source_sha256": "8296695182492b91876105f9d0a0aa047c984a5067db59d1badcee6c39d215fd",
+      "retained_ms": [
+        88.77745300051174,
+        83.31843720079632,
+        90.29035399944405
+      ]
+    },
+    {
+      "file": "3-head.txt",
+      "variant": "direct",
+      "source_sha256": "610b1637293f05e9ececbdb8d41ef76d3daf524a69a2e08f474fd72286f180dd",
+      "retained_ms": [
+        92.919437999808,
+        89.98746319994098,
+        76.5637443997548
+      ]
+    },
+    {
+      "file": "4-stock.txt",
+      "variant": "baseline",
+      "source_sha256": "58f328de534e0d1841676843a9062cd54933a2638708d7a8883bd163fff6bb53",
+      "retained_ms": [
+        164.49931259921868,
+        216.8085476012493,
+        192.55419280016213
+      ]
+    }
+  ],
+  "median_ms": {
+    "baseline": 178.87783370024408,
+    "direct": 89.38245810022636
+  }
+}

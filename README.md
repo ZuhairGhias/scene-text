@@ -1,27 +1,17 @@
-# Selective Reduced-Precision Compilation for Mobile Scene-Text Detection
+# GPU optimization for scene text detection
 
-This CS 521 project investigates whether one detector block can run at lower
-numerical precision through a compiler transformation, reducing inference latency
-while preserving useful detection accuracy. IREE is the initial compiler/runtime;
-ApproxMLIR provides relevant background and is optional infrastructure.
+On a Pixel 10 Pro, rewriting two DBNet upsampling layers in FP32 cut median
+inference from **178.88 to 89.38 ms**. All 500 ICDAR 2015 test images produced
+byte-identical probability maps. In a separate matched study, whole-model FP16
+increased median paired latency by 3.32–5.52% across three GPU subgroup settings.
 
-The current reference is pretrained MMOCR DBNet with a ResNet-18 backbone.
-The compiler transformation and primary mobile backend remain to be selected
-from compatibility checks and measurements.
-Training, text recognition, translation, tracking, and application development
-are outside the current scope.
+On an RTX 2080 SUPER, selective FP16 reduced median paired latency by 5.1% for
+DBNet and 9.1% for CRAFT in the original runs. The CRAFT pilot had 1.83% recall
+at 160 × 96. Both studies measure text detection, with OCR excluded.
 
-## Current Status
-
-This branch includes pretrained DBNet inference, ICDAR2015 test-data setup,
-single-image detections, CPU/CUDA latency measurement, and GPU module profiling.
-The ONNX-to-IREE CPU setup smoke test has also passed. Upstream agreement,
-full-test-set accuracy, actual DBNet execution through IREE, ApproxMLIR
-integration, and mobile execution still need reproducible evidence on this branch.
-
-See [CURRENT_PLAN.md](CURRENT_PLAN.md) for the active project plan and team
-checklist, including provisional owners, dependencies, completion criteria, and
-course milestones. The exact compiler contribution remains to be confirmed.
+- [Replay the Pixel timings with Python and inspect the accuracy results](experiments/pixel_gpu/PROFILES.md)
+- [Reproduce the original compiler and precision experiments](experiments/pixel_gpu/REPRODUCE.md)
+- [Capture a DBNet baseline on Android](experiments/pixel_gpu/PIXEL.md)
 
 ## Getting Started
 
@@ -33,7 +23,7 @@ uv sync --locked
 uv run --locked python scripts/smoke_test.py
 ```
 
-The environment pins CPU PyTorch 2.8.0, TorchVision 0.23.0, and IREE 3.13.0.
+The environment pins PyTorch 2.8.0, TorchVision 0.23.0, and IREE 3.13.0.
 The first sync downloads packages. The existing smoke test checks a tiny
 ONNX-to-IREE computation. No CUDA or Android setup is required for local work.
 
@@ -215,6 +205,4 @@ host-compiled artifacts are not portable phone binaries.
 
 AI assistance produced the initial scaffold, this pretrained inference adapter,
 profiling/validation code, and documentation with explicit task-specific permission.
-These are baseline support work. The compiler contribution remains upcoming;
-subsequent implementation follows AGENTS.md. Preserve assistance records and
-acknowledge their use in course submissions.
+The GPU experiment code, measurements, and analysis also used Codex with task-specific permission.

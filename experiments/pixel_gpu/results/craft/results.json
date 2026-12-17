@@ -1,0 +1,93 @@
+{
+  "model": "EasyOCR CRAFT MLT 25k",
+  "source": "https://github.com/JaidedAI/EasyOCR/releases/download/pre-v1.1.6/craft_mlt_25k.zip",
+  "source_architecture": "EasyOCR v1.7.2",
+  "iree": "89ece87b89852100c0a4ac3d515e14842d090967",
+  "input_nchw": [
+    1,
+    3,
+    96,
+    160
+  ],
+  "timing_image": "ICDAR2015 img_1",
+  "timing_protocol": "four pairs (AB,BA,BA,AB), 5 repetitions x 5 inferences; retain final 3 repetition means per fresh process",
+  "selected": [
+    "basenet.slice1.3",
+    "basenet.slice3.27",
+    "basenet.slice4.30",
+    "basenet.slice1.10",
+    "basenet.slice2.17",
+    "basenet.slice3.20",
+    "basenet.slice1.7"
+  ],
+  "precision": "FP16 convolution operands, FP32 result and accumulation, emitted via JAX StableHLO",
+  "timings": {
+    "rtx": {
+      "pooled_median_ms": {
+        "baseline": 9.837519997381605,
+        "mixed": 8.969070002785884
+      },
+      "median_paired_latency_reduction_pct": 9.113944920387162,
+      "pairwise_reduction_pct": [
+        4.409992899468218,
+        9.435909359671124,
+        10.358118191043818,
+        8.7919804811032
+      ],
+      "mixed_faster_pairs": 4
+    },
+    "pixel": {
+      "pooled_median_ms": {
+        "baseline": 139.74981000064872,
+        "mixed": 136.74311459981254
+      },
+      "median_paired_latency_reduction_pct": 0.4448159663111795,
+      "pairwise_reduction_pct": [
+        -0.1317151535422001,
+        -0.8945349518036272,
+        1.021347086164559,
+        5.038136855961961
+      ],
+      "mixed_faster_pairs": 2
+    }
+  },
+  "quality_on_physical_pixel": {
+    "baseline": {
+      "scores": {
+        "precision": 0.5,
+        "recall": 0.0182956186807896,
+        "hmean": 0.03529958197863447
+      },
+      "boxes": 82
+    },
+    "mixed": {
+      "scores": {
+        "precision": 0.5,
+        "recall": 0.0182956186807896,
+        "hmean": 0.03529958197863447
+      },
+      "boxes": 82
+    },
+    "images_with_changed_boxes": 0
+  },
+  "quality_settings": {
+    "text_threshold": 0.7,
+    "low_text": 0.4,
+    "link_threshold": 0.4,
+    "polygon_match_iou": 0.5,
+    "images": 500
+  },
+  "max_absolute_map_change": 0.0009878277778625488,
+  "map_threshold_flips_at_0.4": {
+    "text": 1,
+    "link": 0
+  },
+  "hashes": {
+    "craft.zip": "8dc6a1c703a89ed56308ef742d26ebd45c656248cbbbda6e7fe60e569f873e65",
+    "baseline.vmfb": "1ec9231d40098189847578b2e2a5d801a3f9c2361974831723e157a9ee7d69c2",
+    "mixed.vmfb": "20444524209c6b5d25a783743b528a22b7799b18ca2e6d81e562990e9353aa55",
+    "input.f32": "c174f2f1b099c70184615c754b07e2c02d8ae9814fc55d7059221c0a9f4d3474",
+    "reference.f32": "c8531e1fc29e5a46c479132a6b47b6c7d626fb4e3842d04b7f7603fc92c8e42c",
+    "mixed-reference.f32": "42273cb938625b53cc8eba33ab3e63ee10d36d507d32082617a18bae798a5cbb"
+  }
+}

@@ -17,7 +17,7 @@ import numpy as np
 import torch
 from torch.profiler import ProfilerActivity, profile, record_function
 
-from dbnet import (
+from reference_assets import (
     IMAGE_PATH, IMAGE_URL, MODEL_PATH, MODEL_URL, ROOT,
     extract_boxes, fetch_assets, load_model, prepare_image, sha256,
 )
@@ -211,7 +211,8 @@ def main():
             ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
         ).strip(),
         "source_sha256": {name: sha256(ROOT / "scripts" / name)
-                          for name in ("dbnet.py", "profile_detector.py")},
+                          for name in ("dbnet.py", "preprocess.py", "postprocess.py",
+                                       "reference_assets.py", "profile_detector.py")},
         "created_utc": datetime.now(timezone.utc).isoformat(),
     }
     timing = {name: stats(values) for name, values in samples.items()}

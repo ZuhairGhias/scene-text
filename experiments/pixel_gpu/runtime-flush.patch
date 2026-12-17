@@ -1,0 +1,18 @@
+--- a/hal/buffer_view_util.c
++++ b/hal/buffer_view_util.c
+@@ -298,2 +298,5 @@
+     status = callback(&buffer_mapping, user_data);
++    if (iree_status_is_ok(status)) {
++      status = iree_hal_buffer_mapping_flush_range(&buffer_mapping, 0, content_size);
++    }
+   }
+--- a/tooling/function_io.c
++++ b/tooling/function_io.c
+@@ -1107,3 +1107,6 @@
+       map_byte_length, &mapping);
+-
++  if (iree_status_is_ok(status)) {
++    status = iree_hal_buffer_mapping_invalidate_range(&mapping, 0, byte_length);
++  }
++
+   // Write to the file from the mapped memory.

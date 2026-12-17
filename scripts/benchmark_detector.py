@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 import torch
 
-from dbnet import ROOT, extract_boxes, fetch_assets, load_model, prepare_image, sha256
+from reference_assets import ROOT, extract_boxes, fetch_assets, load_model, prepare_image, sha256
 from detector_evaluation import (
     PUBLISHED, compare_boxes, dataset_fingerprint, evaluate_predictions,
     prepare_dataset, quality_guard, require_evaluable_ground_truth,
@@ -166,8 +166,11 @@ def main():
     try:
         snapshots = output / "scripts_used"
         snapshots.mkdir()
-        for name in ("dbnet.py", "detector_evaluation.py", "benchmark_detector.py",
-                     "iree_detector.py", "profile_detector.py"):
+        for name in (
+            "dbnet.py", "preprocess.py", "postprocess.py", "reference_assets.py",
+            "detector_evaluation.py", "benchmark_detector.py", "iree_detector.py",
+            "profile_detector.py",
+        ):
             (snapshots / name).write_bytes((ROOT / "scripts" / name).read_bytes())
         for source in sorted((ROOT / "tests").glob("test_*.py")):
             (snapshots / source.name).write_bytes(source.read_bytes())

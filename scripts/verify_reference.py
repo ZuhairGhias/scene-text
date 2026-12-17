@@ -26,7 +26,7 @@ from torch import nn
 from torch.nn import functional as F
 from torch.utils import checkpoint as cp
 
-from dbnet import (
+from reference_assets import (
     IMAGE_PATH, MEAN, MODEL_PATH, ROOT, STD, download, extract_boxes,
     load_model, prepare_image, sha256,
 )
